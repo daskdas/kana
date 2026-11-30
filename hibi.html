@@ -355,7 +355,16 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
 .reading-practice #romaji-info{min-width:20px;min-height:20px;border:1px solid var(--practice-muted);border-radius:50%;color:var(--practice-muted);font-size:12px}
 @media(max-height:550px){.reading-practice .prompt-stage{min-height:100px}.reading-practice #glyph:not(.word-prompt){font-size:64px}}
 @media(prefers-reduced-motion:reduce){.star{display:none}}
-.star{position:absolute;left:50%;top:50%;width:var(--size);aspect-ratio:1;background:var(--color);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 38%);opacity:0;animation:burst var(--life) ease-out var(--delay) both}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(.25)}22%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--end-x),var(--end-y)) rotate(var(--turn)) scale(.5)}}</style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
+.star{position:absolute;left:50%;top:50%;width:var(--size);aspect-ratio:1;background:var(--color);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 38%);opacity:0;animation:burst var(--life) ease-out var(--delay) both}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(.25)}22%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--end-x),var(--end-y)) rotate(var(--turn)) scale(.5)}}@media(prefers-reduced-motion:no-preference){
+ #reading-card.reading-practice #combo-meter:not([data-tier="0"]) .combo-fill{
+  background-image:linear-gradient(105deg,#ae4735 0%,#e28241 17%,#ffd886 25%,#d4683c 36%,#ae4735 50%,#e28241 67%,#ffd886 75%,#d4683c 86%,#ae4735 100%);
+  background-size:200% 100%;
+  animation:stacked-shimmer var(--flow-speed) linear infinite;
+ }
+ @keyframes stacked-shimmer{from{background-position:0% 0}to{background-position:100% 0}}
+}
+.reading-practice #prompt-burst{z-index:2}
+</style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
 <defs><path id="stem" d="M29 0 L3.9 0 3.9 -3.5 C4.7 -3.6 5.5 -3.6 6.4 -3.7 7.3 -3.8 8 -3.9 8.6 -4.1 9.6 -4.4 10.4 -5 10.8 -5.8 11.3 -6.6 11.5 -7.6 11.5 -8.9 L11.5 -40.9 C11.5 -42.1 11.3 -43.1 10.8 -44 10.3 -44.9 9.6 -45.7 8.6 -46.4 8 -46.8 7 -47.1 5.7 -47.4 4.5 -47.7 3.3 -47.9 2.3 -48 L2.3 -51.5 20.6 -52.6 21.4 -51.9 21.4 -9.5 C21.4 -8.3 21.6 -7.2 22.1 -6.4 22.5 -5.6 23.3 -5 24.3 -4.6 25.1 -4.3 25.8 -4.1 26.5 -3.9 27.3 -3.7 28.1 -3.6 29 -3.5 Z"/></defs>
@@ -934,10 +943,12 @@ function burst(n){
 function updateCombo(value){
  combo=value;
  const fill=Math.min(combo,comboTarget);
+ const nextMilestone=comboMilestones.find(target=>target>combo)||comboTarget;
+ comboProgress.setAttribute('aria-valuemax',nextMilestone);
  byId('combo-count').textContent=combo;
  comboProgress.setAttribute('aria-valuenow',fill);
  comboProgress.setAttribute('aria-valuetext',combo+' correct in a row');
- comboMeter.style.setProperty('--combo-fill',Math.min(100,100*fill/(comboMilestones.find(target=>target>combo)||comboTarget))+'%');
+ comboMeter.style.setProperty('--combo-fill',100*fill/nextMilestone+'%');
  comboMeter.dataset.tier=String(Math.floor(fill/10));
  const milestone=byId('combo-milestone');
  const reachedMilestone=comboMilestones.includes(combo);
