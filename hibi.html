@@ -364,6 +364,7 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
  @keyframes stacked-shimmer{from{background-position:0% 0}to{background-position:100% 0}}
 }
 .reading-practice #prompt-burst{z-index:2}
+#word-cards .word-caption{display:grid;gap:2px;min-width:0}#word-cards .word-caption small{font:400 .8rem/1.3 system-ui,sans-serif;color:var(--muted);overflow-wrap:anywhere}
 </style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
@@ -521,6 +522,263 @@ const wordLevels={
   ['Small ッ','ベッド:beddo チケット:chiketto バッグ:baggu カップ:kappu ポケット:poketto'],
   ['Loanword combinations','ファイル:fairu チェス:chesu シャツ:shatsu ジュース:juusu パーティー:paatii']
  ]
+};
+// English meanings written for the existing Hibi vocabulary.
+const wordMeanings={
+ "いぬ:inu": "dog",
+ "ねこ:neko": "cat",
+ "すし:sushi": "sushi",
+ "いえ:ie": "house",
+ "やま:yama": "mountain",
+ "あさ:asa": "morning",
+ "よる:yoru": "night",
+ "ひる:hiru": "midday",
+ "はる:haru": "spring",
+ "なつ:natsu": "summer",
+ "あき:aki": "autumn",
+ "ふゆ:fuyu": "winter",
+ "そら:sora": "sky",
+ "あめ:ame": "rain",
+ "ゆき:yuki": "snow",
+ "くも:kumo": "cloud",
+ "つき:tsuki": "moon",
+ "ほし:hoshi": "star",
+ "うみ:umi": "sea",
+ "かわ:kawa": "river",
+ "いけ:ike": "pond",
+ "はな:hana": "flower",
+ "くさ:kusa": "grass",
+ "き:ki": "tree",
+ "たね:tane": "seed",
+ "み:mi": "fruit",
+ "もり:mori": "forest",
+ "しま:shima": "island",
+ "みち:michi": "road",
+ "はし:hashi": "bridge",
+ "まち:machi": "town",
+ "むら:mura": "village",
+ "えき:eki": "station",
+ "にわ:niwa": "garden",
+ "へや:heya": "room",
+ "まど:mado": "window",
+ "と:to": "door",
+ "いす:isu": "chair",
+ "つくえ:tsukue": "desk",
+ "ほん:hon": "book",
+ "かみ:kami": "paper",
+ "え:e": "picture",
+ "うた:uta": "song",
+ "おと:oto": "sound",
+ "こえ:koe": "voice",
+ "ことば:kotoba": "word",
+ "なまえ:namae": "name",
+ "て:te": "hand",
+ "あし:ashi": "foot / leg",
+ "め:me": "eye",
+ "みみ:mimi": "ear",
+ "くち:kuchi": "mouth",
+ "は:ha": "tooth",
+ "かお:kao": "face",
+ "かた:kata": "shoulder",
+ "ひざ:hiza": "knee",
+ "むね:mune": "chest",
+ "せなか:senaka": "back",
+ "ゆび:yubi": "finger",
+ "のど:nodo": "throat",
+ "ほね:hone": "bone",
+ "ち:chi": "blood",
+ "ひと:hito": "person",
+ "こども:kodomo": "child",
+ "うま:uma": "horse",
+ "うし:ushi": "cow",
+ "とり:tori": "bird",
+ "むし:mushi": "insect",
+ "かめ:kame": "turtle",
+ "さる:saru": "monkey",
+ "くま:kuma": "bear",
+ "しか:shika": "deer",
+ "きつね:kitsune": "fox",
+ "たぬき:tanuki": "raccoon dog",
+ "うさぎ:usagi": "rabbit",
+ "りす:risu": "squirrel",
+ "かに:kani": "crab",
+ "たこ:tako": "octopus",
+ "いか:ika": "squid",
+ "こめ:kome": "uncooked rice",
+ "しお:shio": "salt",
+ "みそ:miso": "miso",
+ "なす:nasu": "aubergine",
+ "まめ:mame": "bean",
+ "いも:imo": "potato / tuber",
+ "のり:nori": "seaweed",
+ "もち:mochi": "rice cake",
+ "かき:kaki": "persimmon",
+ "もも:momo": "peach",
+ "なし:nashi": "pear",
+ "うめ:ume": "Japanese plum",
+ "みかん:mikan": "mandarin",
+ "ちかい:chikai": "near",
+ "とおい:tooi": "far",
+ "あか:aka": "red",
+ "あお:ao": "blue",
+ "しろ:shiro": "white",
+ "くろ:kuro": "black",
+ "みぎ:migi": "right",
+ "ひだり:hidari": "left",
+ "うえ:ue": "above",
+ "した:shita": "below",
+ "なか:naka": "inside",
+ "そと:soto": "outside",
+ "まえ:mae": "before / front",
+ "あと:ato": "after",
+ "いま:ima": "now",
+ "さかな:sakana": "fish",
+ "たましい:tamashii": "soul",
+ "あさひ:asahi": "morning sun",
+ "おなか:onaka": "belly",
+ "たのしい:tanoshii": "fun",
+ "かぜ:kaze": "wind / a cold",
+ "みず:mizu": "water",
+ "くだもの:kudamono": "fruit",
+ "たまご:tamago": "egg",
+ "ぶた:buta": "pig",
+ "きって:kitte": "postage stamp",
+ "きっぷ:kippu": "ticket",
+ "ざっし:zasshi": "magazine",
+ "まっすぐ:massugu": "straight ahead",
+ "ちょっと:chotto": "a little",
+ "しゃしん:shashin": "photo",
+ "おちゃ:ocha": "tea",
+ "りょこう:ryokou": "trip",
+ "びょういん:byouin": "hospital",
+ "じてんしゃ:jitensha": "bicycle",
+ "カメラ:kamera": "camera",
+ "テレビ:terebi": "television",
+ "メモ:memo": "memo",
+ "バス:basu": "bus",
+ "ペン:pen": "pen",
+ "パン:pan": "bread",
+ "ハム:hamu": "ham",
+ "チキン:chikin": "chicken",
+ "ハンバーグ:hanbaagu": "Hamburg steak",
+ "サラダ:sarada": "salad",
+ "トースト:toosuto": "toast",
+ "カレー:karee": "curry",
+ "ライス:raisu": "cooked rice",
+ "パスタ:pasuta": "pasta",
+ "ピザ:piza": "pizza",
+ "ラーメン:raamen": "ramen",
+ "スープ:suupu": "soup",
+ "ソース:soosu": "sauce",
+ "バター:bataa": "butter",
+ "ミルク:miruku": "milk",
+ "ココア:kokoa": "cocoa",
+ "コーラ:koora": "cola",
+ "ソーダ:sooda": "soda",
+ "ワイン:wain": "wine",
+ "ビール:biiru": "beer",
+ "ラム:ramu": "rum",
+ "ウイスキー:uisukii": "whisky",
+ "カクテル:kakuteru": "cocktail",
+ "アイス:aisu": "ice cream",
+ "プリン:purin": "custard pudding",
+ "ゼリー:zerii": "jelly",
+ "グミ:gumi": "gummy candy",
+ "ガム:gamu": "chewing gum",
+ "クッキー:kukkii": "cookie",
+ "ドーナツ:doonatsu": "doughnut",
+ "メロン:meron": "melon",
+ "レモン:remon": "lemon",
+ "オレンジ:orenji": "orange",
+ "キウイ:kiui": "kiwi",
+ "パイン:pain": "pineapple",
+ "マンゴー:mangoo": "mango",
+ "アボカド:abokado": "avocado",
+ "キャベツ:kyabetsu": "cabbage",
+ "レタス:retasu": "lettuce",
+ "ピーマン:piiman": "green pepper",
+ "コーン:koon": "corn",
+ "ポテト:poteto": "potato / fries",
+ "テーブル:teeburu": "table",
+ "ソファ:sofa": "sofa",
+ "ベンチ:benchi": "bench",
+ "デスク:desuku": "desk",
+ "ドア:doa": "door",
+ "カーテン:kaaten": "curtain",
+ "ライト:raito": "light",
+ "ランプ:ranpu": "lamp",
+ "タオル:taoru": "towel",
+ "ブラシ:burashi": "brush",
+ "シャンプー:shanpuu": "shampoo",
+ "コップ:koppu": "cup",
+ "グラス:gurasu": "drinking glass",
+ "ボウル:bouru": "bowl",
+ "スプーン:supuun": "spoon",
+ "ナイフ:naifu": "knife",
+ "フォーク:fooku": "fork",
+ "トレー:toree": "tray",
+ "ノート:nooto": "notebook",
+ "カード:kaado": "card",
+ "シール:shiiru": "sticker",
+ "テープ:teepu": "tape",
+ "ページ:peeji": "page",
+ "インク:inku": "ink",
+ "シャープ:shaapu": "sharp sign (♯)",
+ "ハサミ:hasami": "scissors",
+ "ポスター:posutaa": "poster",
+ "バイク:baiku": "motorcycle",
+ "トラック:torakku": "truck",
+ "ボート:booto": "boat",
+ "フェリー:ferii": "ferry",
+ "モーター:mootaa": "motor",
+ "ガソリン:gasorin": "petrol",
+ "タイヤ:taiya": "tyre",
+ "ブレーキ:bureeki": "brake",
+ "コート:kooto": "coat",
+ "セーター:seetaa": "sweater",
+ "スカート:sukaato": "skirt",
+ "ズボン:zubon": "trousers",
+ "ベルト:beruto": "belt",
+ "マフラー:mafuraa": "scarf",
+ "ブーツ:buutsu": "boots",
+ "サンダル:sandaru": "sandals",
+ "スーツ:suutsu": "suit",
+ "ネクタイ:nekutai": "necktie",
+ "ピアス:piasu": "pierced earrings",
+ "ボタン:botan": "button",
+ "テレビゲーム:terebigeemu": "video game",
+ "ラジオ:rajio": "radio",
+ "ビデオ:bideo": "video",
+ "マスク:masuku": "mask",
+ "ゲーム:geemu": "game",
+ "ピアノ:piano": "piano",
+ "ギター:gitaa": "guitar",
+ "ドラム:doramu": "drums",
+ "ダンス:dansu": "dance",
+ "テニス:tenisu": "tennis",
+ "サッカー:sakkaa": "football (soccer)",
+ "ゴルフ:gorufu": "golf",
+ "ヨガ:yoga": "yoga",
+ "アニメ:anime": "anime",
+ "トマト:tomato": "tomato",
+ "ホテル:hoteru": "hotel",
+ "バナナ:banana": "banana",
+ "レストラン:resutoran": "restaurant",
+ "ケーキ:keeki": "cake",
+ "コーヒー:koohii": "coffee",
+ "タクシー:takushii": "taxi",
+ "チーズ:chiizu": "cheese",
+ "スーパー:suupaa": "supermarket",
+ "ベッド:beddo": "bed",
+ "チケット:chiketto": "ticket",
+ "バッグ:baggu": "bag",
+ "カップ:kappu": "cup",
+ "ポケット:poketto": "pocket",
+ "ファイル:fairu": "file",
+ "チェス:chesu": "chess",
+ "シャツ:shatsu": "shirt",
+ "ジュース:juusu": "juice",
+ "パーティー:paatii": "party"
 };
 // Index ranges keep the original word IDs and saved selections intact.
 const starterThemes={
@@ -741,7 +999,7 @@ const wordCards=wordLevels.Hiragana.map((_,index)=>{
  card.bulk.onclick=()=>toggleRows(levelWordKeys(script,index),selectedWords[script]);
  return {...card,index};
 });
-function appendWord(grid,word,key){
+function appendWord(grid,[word,reading],key){
    const label=document.createElement('label'), box=document.createElement('input'), text=document.createElement('span');
    label.className='row';
    box.type='checkbox';
@@ -754,7 +1012,12 @@ function appendWord(grid,word,key){
     save();
    };
    text.lang='ja';text.textContent=word;
-   label.append(box,text);
+   const caption=document.createElement('span'), meaning=document.createElement('small');
+   caption.className='word-caption';
+   meaning.lang='en';
+   meaning.textContent=wordMeanings[word+':'+reading];
+   caption.append(text,meaning);
+   label.append(box,caption);
    grid.append(label);
 }
 function render(){
@@ -765,7 +1028,7 @@ function render(){
   grid.replaceChildren();
   grid.classList.toggle('theme-list',index===0);
   if(index!==0){
-   words.forEach(([word],i)=>appendWord(grid,word,wordKey(index,i)));
+   words.forEach((word,i)=>appendWord(grid,word,wordKey(index,i)));
    continue;
   }
   themeCards=starterThemes[script].map(([title,ranges],themeIndex)=>{
@@ -775,7 +1038,7 @@ function render(){
     for(let i=start;i<end;i++){
      const key=wordKey(index,i);
      indices.push(key);
-     appendWord(card.grid,words[i][0],key);
+     appendWord(card.grid,words[i],key);
     }
    }
    card.bulk.onclick=()=>toggleRows(indices,selectedWords[script]);
@@ -975,13 +1238,18 @@ function updateCombo(value){
   burst(combo);
  }
 }
+function readingFeedback(card){
+ const [word,reading,,level]=card;
+ const meaning=level&&wordMeanings[word+':'+reading];
+ return meaning?displayCard(card)+' · '+reading+' · '+meaning:displayCard(card)+' = '+reading;
+}
 function showCorrectReading(){
  const mark=document.createElement('span');
  mark.className='correct-mark';
  mark.setAttribute('aria-hidden','true');
  mark.textContent='✓';
  feedback.className='success';
- feedback.replaceChildren(mark,'Correct · '+displayCard(current)+' = '+current[1]);
+ feedback.replaceChildren(mark,'Correct · '+readingFeedback(current));
 }
 function score(){total++;if(!missed)correct++;else{queue=queue.filter(q=>q.card!==current);queue.push({card:current,after:total+2})}byId('stats').textContent=correct+' / '+total+' first try'}
 function readings([base,r,,word]){
@@ -1013,11 +1281,11 @@ answerForm.onsubmit=event=>{
    if(!trial.missed.has(current))trial.firstTry++;
    updateTrialProgress();
    if(trial.solved===deck.length){finishTrial();return;}
-   message('Correct · '+displayCard(current)+' = '+current[1]);
+   message('Correct · '+readingFeedback(current));
   }else{
    trial.missed.add(current);
    bag.push(current);
-   message('Review later · '+displayCard(current)+' = '+current[1],true);
+   message('Review later · '+readingFeedback(current),true);
   }
   next();
   return;
@@ -1041,7 +1309,7 @@ answer.oninput=event=>{
  }
  if(answer.getAttribute('aria-invalid')==='true'){answer.setAttribute('aria-invalid','false');message('')}
 };
-byId('reveal').onclick=()=>{if(revealed){message('');next();return}updateCombo(0);missed=true;score();revealed=true;message(displayCard(current)+' = '+current[1]);answer.disabled=true;byId('reveal').textContent='Next kana';byId('reveal').focus()};
+byId('reveal').onclick=()=>{if(revealed){message('');next();return}updateCombo(0);missed=true;score();revealed=true;message(readingFeedback(current));answer.disabled=true;byId('reveal').textContent='Next kana';byId('reveal').focus()};
 function referenceGroup(label){
  const section=document.createElement('details'), heading=document.createElement('summary');
  heading.textContent=label;
@@ -1261,7 +1529,7 @@ function revealQuick(){
  const pauseFocused=document.activeElement===byId('qr-pause');
  quick.revealed=true;
  const card=quick.cards[quick.index];
- byId('qr-reading').textContent=card[1];
+ byId('qr-reading').textContent=card[3]?readingFeedback(card):card[1];
  pronounceCard(card);
  byId('qr-next').textContent=quick.handsFree?'Next item':'Skip rating';
  byId('qr-got').hidden=byId('qr-missed').hidden=quick.handsFree;
