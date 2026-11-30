@@ -1,0 +1,107 @@
+Numbers
+一|one|イチ|ひと.つ|一つ,ひとつ,one thing;一月,いちがつ,January
+二|two|ニ|ふた.つ|二つ,ふたつ,two things;二月,にがつ,February
+三|three|サン|みっ.つ|三つ,みっつ,three things;三月,さんがつ,March
+四|four|シ|よん・よっ.つ|四つ,よっつ,four things;四月,しがつ,April
+五|five|ゴ|いつ.つ|五つ,いつつ,five things;五月,ごがつ,May
+六|six|ロク|むっ.つ|六つ,むっつ,six things;六月,ろくがつ,June
+七|seven|シチ|なな・なな.つ|七つ,ななつ,seven things;七月,しちがつ,July
+八|eight|ハチ|やっ.つ|八つ,やっつ,eight things;八月,はちがつ,August
+九|nine|キュウ・ク|ここの.つ|九つ,ここのつ,nine things;九月,くがつ,September
+十|ten|ジュウ|とお|十,じゅう,ten;十月,じゅうがつ,October
+百|hundred|ヒャク||百,ひゃく,one hundred;三百,さんびゃく,three hundred
+千|thousand|セン|ち|千,せん,one thousand;三千,さんぜん,three thousand
+万|ten thousand|マン・バン||一万,いちまん,ten thousand;百万,ひゃくまん,one million
+円|yen/round|エン|まる.い|百円,ひゃくえん,one hundred yen;円,えん,yen
+半|half|ハン|なか.ば|半分,はんぶん,half;一時半,いちじはん,half past one
+Time
+日|day/sun|ニチ・ジツ|ひ・か|日本,にほん,Japan;日曜日,にちようび,Sunday
+月|moon/month|ゲツ・ガツ|つき|月,つき,moon;月曜日,げつようび,Monday
+火|fire|カ|ひ|火,ひ,fire;火曜日,かようび,Tuesday
+水|water|スイ|みず|水,みず,water;水曜日,すいようび,Wednesday
+木|tree/wood|モク・ボク|き|木,き,tree;木曜日,もくようび,Thursday
+金|gold/money|キン|かね|お金,おかね,money;金曜日,きんようび,Friday
+土|soil/earth|ド・ト|つち|土,つち,soil;土曜日,どようび,Saturday
+曜|weekday/day of the week|ヨウ||曜日,ようび,day of the week;何曜日,なんようび,what day of the week
+年|year|ネン|とし|今年,ことし,this year;来年,らいねん,next year
+時|time/hour|ジ|とき|時間,じかん,time;一時,いちじ,one o’clock
+分|minute/part/divide|ブン・フン|わ.ける|五分,ごふん,five minutes;分ける,わける,to divide
+今|now/present|コン|いま|今,いま,now;今日,きょう,today
+前|front/before|ゼン|まえ|前,まえ,front;午前,ごぜん,morning or a.m.
+後|after/behind|ゴ・コウ|あと・うし.ろ|後ろ,うしろ,behind;午後,ごご,afternoon or p.m.
+毎|every/each|マイ||毎日,まいにち,every day;毎週,まいしゅう,every week
+Nature
+山|mountain|サン|やま|山,やま,mountain;火山,かざん,volcano
+川|river|セン|かわ|川,かわ,river;小川,おがわ,stream
+田|rice field/rice paddy|デン|た|田んぼ,たんぼ,rice field;水田,すいでん,rice paddy
+空|sky/empty|クウ|そら・あ.く|空,そら,sky;空気,くうき,air
+雨|rain|ウ|あめ|雨,あめ,rain;大雨,おおあめ,heavy rain
+天|heaven/sky|テン|あめ・あま|天気,てんき,weather;天井,てんじょう,ceiling
+気|spirit/mood/air|キ・ケ||元気,げんき,well or energetic;気持ち,きもち,feeling
+海|sea/ocean|カイ|うみ|海,うみ,sea;海外,かいがい,overseas
+花|flower|カ|はな|花,はな,flower;花火,はなび,fireworks
+草|grass|ソウ|くさ|草,くさ,grass;草花,くさばな,flowering plants
+森|forest|シン|もり|森,もり,forest;森林,しんりん,forest
+林|woods/grove|リン|はやし|林,はやし,woods;竹林,ちくりん,bamboo grove
+石|stone/rock|セキ・シャク|いし|石,いし,stone;石油,せきゆ,petroleum
+犬|dog|ケン|いぬ|犬,いぬ,dog;子犬,こいぬ,puppy
+魚|fish|ギョ|さかな・うお|魚,さかな,fish;金魚,きんぎょ,goldfish
+People and body
+人|person/people|ジン・ニン|ひと|人,ひと,person;一人,ひとり,one person
+男|man/male|ダン・ナン|おとこ|男,おとこ,man;男の子,おとこのこ,boy
+女|woman/female|ジョ・ニョ|おんな|女,おんな,woman;女の子,おんなのこ,girl
+子|child|シ・ス|こ|子ども,こども,child;親子,おやこ,parent and child
+母|mother|ボ|はは|母,はは,my mother;お母さん,おかあさん,mother
+父|father|フ|ちち|父,ちち,my father;お父さん,おとうさん,father
+友|friend|ユウ|とも|友だち,ともだち,friend;友人,ゆうじん,friend
+名|name|メイ・ミョウ|な|名前,なまえ,name;有名,ゆうめい,famous
+手|hand|シュ|て|手,て,hand;手紙,てがみ,letter
+足|foot/leg|ソク|あし・た.りる|足,あし,foot or leg;足りる,たりる,to be enough
+目|eye|モク|め|目,め,eye;目薬,めぐすり,eye drops
+耳|ear|ジ|みみ|耳,みみ,ear;耳元,みみもと,by the ear
+口|mouth/opening|コウ・ク|くち|口,くち,mouth;入口,いりぐち,entrance
+力|strength/power|リョク・リキ|ちから|力,ちから,strength;体力,たいりょく,physical stamina
+体|body|タイ・テイ|からだ|体,からだ,body;体温,たいおん,body temperature
+Places and directions
+上|up/above|ジョウ|うえ・あ.げる|上,うえ,above;上げる,あげる,to raise
+下|down/below|カ・ゲ|した・さ.げる|下,した,below;下げる,さげる,to lower
+中|middle/inside|チュウ|なか|中,なか,inside;中心,ちゅうしん,centre
+外|outside|ガイ・ゲ|そと・はず.す|外,そと,outside;外国,がいこく,foreign country
+左|left|サ|ひだり|左,ひだり,left;左手,ひだりて,left hand
+右|right|ウ・ユウ|みぎ|右,みぎ,right;右手,みぎて,right hand
+東|east|トウ|ひがし|東,ひがし,east;東京,とうきょう,Tokyo
+西|west|セイ・サイ|にし|西,にし,west;西口,にしぐち,west exit
+南|south|ナン|みなみ|南,みなみ,south;南口,みなみぐち,south exit
+北|north|ホク|きた|北,きた,north;北口,きたぐち,north exit
+国|country|コク|くに|国,くに,country;国語,こくご,national language
+駅|station|エキ||駅,えき,train station;駅前,えきまえ,in front of the station
+道|road/way|ドウ|みち|道,みち,road;道路,どうろ,roadway
+店|shop/store|テン|みせ|店,みせ,shop;店員,てんいん,shop assistant
+家|house/home|カ・ケ|いえ・や|家,いえ,home;家族,かぞく,family
+Everyday actions
+食|eat/food|ショク|た.べる|食べる,たべる,to eat;食事,しょくじ,meal
+飲|drink|イン|の.む|飲む,のむ,to drink;飲み物,のみもの,drink
+見|see/look|ケン|み.る|見る,みる,to see;花見,はなみ,flower viewing
+聞|hear/listen/ask|ブン・モン|き.く|聞く,きく,to listen or ask;新聞,しんぶん,newspaper
+読|read|ドク|よ.む|読む,よむ,to read;読書,どくしょ,reading books
+書|write|ショ|か.く|書く,かく,to write;辞書,じしょ,dictionary
+話|speak/talk|ワ|はな.す|話す,はなす,to speak;話,はなし,conversation or story
+行|go|コウ・ギョウ|い.く|行く,いく,to go;旅行,りょこう,travel
+来|come|ライ|く.る|来る,くる,to come;来週,らいしゅう,next week
+出|exit/go out|シュツ|で.る・だ.す|出る,でる,to go out;出口,でぐち,exit
+入|enter/put in|ニュウ|はい.る・い.れる|入る,はいる,to enter;入れる,いれる,to put in
+買|buy|バイ|か.う|買う,かう,to buy;買い物,かいもの,shopping
+休|rest|キュウ|やす.む|休む,やすむ,to rest;休日,きゅうじつ,day off
+立|stand|リツ|た.つ|立つ,たつ,to stand;立てる,たてる,to stand something up
+会|meet/meeting|カイ|あ.う|会う,あう,to meet;会社,かいしゃ,company
+School and daily life
+学|study/learning|ガク|まな.ぶ|学ぶ,まなぶ,to learn;学校,がっこう,school
+校|school|コウ||校長,こうちょう,school principal;高校,こうこう,high school
+生|life/live/birth|セイ・ショウ|い.きる・う.まれる|学生,がくせい,student;先生,せんせい,teacher
+先|ahead/before|セン|さき|先,さき,ahead;先月,せんげつ,last month
+本|book/origin|ホン|もと|本,ほん,book;本屋,ほんや,bookshop
+語|language/word|ゴ|かた.る|日本語,にほんご,Japanese language;英語,えいご,English language
+字|character/letter|ジ|あざ|字,じ,written character;漢字,かんじ,kanji
+文|sentence/writing|ブン・モン|ふみ|文,ぶん,sentence;文章,ぶんしょう,written passage
+車|car/vehicle|シャ|くるま|車,くるま,car;電車,でんしゃ,train
+電|electricity|デン||電話,でんわ,telephone;電気,でんき,electricity

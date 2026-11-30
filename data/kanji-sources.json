@@ -1,0 +1,18 @@
+{
+  "revision": "starter-1",
+  "conversionTag": "3.6.2+20261123231529",
+  "dictionaryDate": "2026-11-23",
+  "kanjidicDatabaseVersion": "2026-327",
+  "inputs": {
+    "kanjidic2": {
+      "asset": "kanjidic2-en-3.6.2+20261123231529.json.tgz",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261123231529/kanjidic2-en-3.6.2%2B20261123231529.json.tgz",
+      "sha256": "0d3057a0e6cb80fe7df6b0d239e994cce2ea73cac8466711d9bcb04dac1180c7"
+    },
+    "jmdict": {
+      "asset": "jmdict-eng-common-3.6.2+20261123231529.json.tgz",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261123231529/jmdict-eng-common-3.6.2%2B20261123231529.json.tgz",
+      "sha256": "6d2fc77c0b586c22b419d3b83fec39d98e69cbe18f1646c2bdc4c93c153605ea"
+    }
+  }
+}
