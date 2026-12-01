@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibi · Combo bar sketches</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf5eb;--panel:#fffaf1;--ink:#4a3342;--muted:#6d5665;--line:#cdbeb3;--track:#efe3d6;--accent:#ab4b39;--gold:#ffd081}
+@media(prefers-color-scheme:dark){:root{--paper:#252123;--panel:#30292d;--ink:#fbefe3;--muted:#d0b9c3;--line:#68565f;--track:#44383d;--accent:#e18266}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,100%);margin:auto;padding:clamp(16px,4vw,48px)}
+h1,h2{font-family:Georgia,serif}h1{font-size:clamp(32px,5vw,56px);line-height:1.04;font-weight:400;margin:8px 0 16px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0}.controls input{flex:1;min-width:100px;accent-color:var(--accent)}
+button{min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sketches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr));gap:16px}
+article{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+article h2{margin:0 0 3px;font-weight:500}p,small{color:var(--muted)}article p{margin:0 0 20px;min-height:3em;font-size:14px}
+.meter-label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:8px}
+.meter-label b{font-size:1.4rem;font-variant-numeric:tabular-nums}.track{position:relative;height:25px;border:1px solid var(--line);border-radius:8px;background:var(--track);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:var(--progress);background:linear-gradient(100deg,#a84130,#e68a48,#ffd081,#a84130);background-size:200%;animation:flow var(--speed) linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.tiles .track{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;padding:3px;background:transparent}
+.tile{border-radius:2px;background:var(--track)}.tile.done{background:linear-gradient(0deg,#a84130,#efad64)}.tile.latest{background:var(--gold);box-shadow:0 0 8px #f7a350}
+.lap .track{height:31px}.lap .fill{width:var(--lap)}.lap .track+small{display:block;margin-top:8px}
+.stage{display:grid;place-items:center;position:relative;min-height:128px;isolation:isolate;overflow:hidden}
+.stage span{font-size:64px;font-weight:700;line-height:1}.star{position:absolute;top:50%;left:50%;color:var(--accent);font-style:normal;font-size:var(--size);animation:burst var(--life) ease-out var(--delay) both;pointer-events:none}
+@keyframes burst{0%{opacity:0;transform:translate(var(--origin),-50%) scale(.25)}30%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.6)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}.star{display:none}}
+</style>
+<main>
+<h1>Combo bar sketches</h1>
+<div class="controls"><label for="streak">Streak <output id="number" for="streak">25</output></label><input id="streak" type="range" min="0" max="200" step="1" value="25"><button id="plus">+5 correct</button><button id="replay">Replay effect</button></div>
+<div class="sketches">
+<article class="ribbon"><h2>Ember ribbon</h2><p>One continuous bar with a faster shimmer every five correct answers.</p><div class="meter-label"><b></b><small>Goal · 200</small></div><div class="track" role="progressbar" aria-label="Overall combo"><div class="fill"></div></div><div class="stage"><span lang="ja">ぬ</span></div></article>
+<article class="tiles"><h2>Ink stamps</h2><p>A new tile lights up every five. The latest one glows.</p><div class="meter-label"><b></b><small>40 tiles</small></div><div class="track" role="progressbar" aria-label="Overall combo"></div><div class="stage"><span lang="ja">ぬ</span></div></article>
+<article class="lap"><h2>Five-beat pulse</h2><p>The bar fills over five answers. A separate count shows the full streak.</p><div class="meter-label"><b></b><small id="lap-label"></small></div><div class="track" role="progressbar" aria-label="Progress within the current five answers"><div class="fill"></div></div><small id="laps"></small><div class="stage"><span lang="ja">ぬ</span></div></article>
+</div>
+</main>
+<script>
+const streak=document.getElementById('streak');
+const cards=[...document.querySelectorAll('article')];
+const tiles=Array.from({length:40},()=>{
+ const tile=document.createElement('span');
+ tile.className='tile';
+ document.querySelector('.tiles .track').append(tile);
+ return tile;
+});
+function show(play){
+ const value=Number(streak.value),tier=Math.floor(value/5),lap=value%5||(value?5:0);
+ document.getElementById('number').value=value;
+ document.getElementById('lap-label').textContent=lap+' / 5';
+ document.getElementById('laps').textContent=tier+' of 40 milestones reached';
+ tiles.forEach((tile,index)=>{
+  tile.classList.toggle('done',index<tier);
+  tile.classList.toggle('latest',index===tier-1);
+ });
+ for(const card of cards){
+  const short=card.classList.contains('lap');
+  card.querySelector('b').textContent=value+' / 200';
+  card.style.setProperty('--progress',value/2+'%');
+  card.style.setProperty('--lap',lap*20+'%');
+  card.style.setProperty('--speed',(2.5-tier*.044)+'s');
+  const bar=card.querySelector('.track');
+  bar.setAttribute('aria-valuemin',0);
+  bar.setAttribute('aria-valuemax',short?5:200);
+  bar.setAttribute('aria-valuenow',short?lap:value);
+  const stage=card.querySelector('.stage');
+  stage.querySelectorAll('.star').forEach(star=>star.remove());
+  if(!play||!tier||matchMedia('(prefers-reduced-motion: reduce)').matches)continue;
+  for(let i=0;i<12+tier;i++){
+   const star=document.createElement('i'),side=i%2?1:-1;
+   star.className='star';star.textContent='✦';star.setAttribute('aria-hidden','true');
+   star.style.setProperty('--origin',side*40+'px');
+   star.style.setProperty('--x',side*(52+(i%7)*(3+tier*.12))+'px');
+   star.style.setProperty('--y',Math.sin(i*2.4)*58+'px');
+   star.style.setProperty('--size',(8+tier*.22+i%4)+'px');
+   star.style.setProperty('--delay',Math.floor(i/12)*.11+'s');
+   star.style.setProperty('--life',(.66+tier*.014)+'s');
+   star.onanimationend=()=>star.remove();
+   stage.append(star);
+  }
+ }
+}
+streak.oninput=()=>show(Number(streak.value)%5===0);
+document.getElementById('plus').onclick=()=>{streak.value=Math.min(200,Number(streak.value)+5);show(true)};
+document.getElementById('replay').onclick=()=>show(true);
+show(false);
+</script>
+</html>

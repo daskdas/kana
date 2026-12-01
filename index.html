@@ -233,48 +233,9 @@ html{scrollbar-gutter:stable}
 .combo-copy{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px;color:var(--muted);font-size:13px}
 #combo-count{color:var(--ink);margin-inline-start:4px;font-variant-numeric:tabular-nums}
 #combo-milestone{color:var(--practice-ink);font-weight:700;text-align:end}
-.combo-track{position:relative;overflow:hidden;height:18px;display:grid;align-items:center}
-#combo-progress{height:var(--combo-thickness,6px);border-radius:999px;background:var(--tint);overflow:hidden}
-.combo-fill{height:100%;width:var(--combo-fill,0%);background:var(--combo-color,var(--practice-ink));border-radius:inherit}
-#combo-burst{position:absolute;inset:0;pointer-events:none}
-.combo-spark,.prompt-spark{display:none}
 .prompt-stage{position:relative;overflow:hidden}
-.reading-practice .prompt-stage{--spark-lane:clamp(26px,8vw,50px);display:flex;justify-content:center;padding-inline:var(--spark-lane)}
+.reading-practice .prompt-stage{display:flex;justify-content:center;padding-inline:clamp(26px,8vw,50px)}
 .prompt-center{position:relative;min-width:0}
-#prompt-burst{position:absolute;inset:0;pointer-events:none}
-.prompt-spark-lane{position:absolute;top:0;bottom:0;width:var(--spark-lane);overflow:hidden}
-.prompt-spark-lane:first-child{right:100%}
-.prompt-spark-lane:last-child{left:100%}
-@media(prefers-reduced-motion:no-preference){
- .combo-fill{transition:width 150ms ease-out}
- #combo-meter[data-tier="1"]{--flow-pattern:repeating-linear-gradient(90deg,transparent 0 36px,#fff4 46px,transparent 64px);--flow-speed:2s;--combo-thickness:7px}
- #combo-meter[data-tier="2"]{--flow-pattern:repeating-linear-gradient(90deg,transparent 0 20px,#ffd9aa8c 27px,transparent 32px);--flow-speed:1.5s;--combo-thickness:8px;--combo-color:#b44c37}
- #combo-meter[data-tier="3"]{--flow-pattern:repeating-linear-gradient(90deg,transparent 0 8px,#ffbe73b3 17px,#fff5 20px,transparent 32px);--flow-speed:1.2s;--combo-thickness:9px;--combo-color:#b84b31}
- #combo-meter[data-tier="4"]{--flow-pattern:repeating-linear-gradient(90deg,#f89b4f60 0 8px,transparent 16px,#ffda829e 28px,transparent 32px);--flow-speed:1s;--combo-thickness:10px;--combo-color:#c65632}
- #combo-meter[data-tier="5"]{--flow-pattern:repeating-linear-gradient(90deg,#ef8b3f 0,#fbd179 10px,#e87e40 24px,#ef8b3f 32px);--flow-speed:.9s;--combo-thickness:12px}
- #combo-meter[data-tier="6"]{--flow-pattern:repeating-linear-gradient(90deg,#ed7440 0,#f8af56 22px,#ffe69b 36px,#fff3c5 42px,#f8af56 51px,#ed7440 64px);--flow-speed:.8s;--combo-thickness:14px}
- #combo-meter:not([data-tier="0"]) .combo-fill{background-image:var(--flow-pattern);animation:combo-flow var(--flow-speed) linear infinite}
- @keyframes combo-flow{to{background-position-x:64px}}
- .prompt-spark{display:block;position:absolute;left:var(--spark-origin);top:50%;width:var(--spark-size);height:var(--spark-size);animation:prompt-spark-out var(--burst-duration) cubic-bezier(.17,.67,.33,1) var(--spark-delay) both}
- .prompt-spark::before{content:"";display:block;width:100%;height:100%;background:var(--spark-color,var(--practice-ink));clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)}
- .prompt-spark:nth-child(3n)::before{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
- #prompt-burst[data-bright="true"] .prompt-spark:nth-child(2n){--spark-color:#e08033}
- #prompt-burst[data-bright="true"] .prompt-spark:nth-child(3n){--spark-color:#edb346}
- #prompt-burst[data-finale="true"] .prompt-spark{filter:drop-shadow(0 0 4px var(--spark-color,#f6a74e))}
- #prompt-burst[data-finale="true"] .prompt-spark:nth-child(5n){--spark-color:var(--spark-highlight,#ad531e)}
- :root[data-theme=dark]{--spark-highlight:#ffe6a3}
- @keyframes prompt-spark-out{
-  from{transform:translate(-50%,-50%) scale(.35);opacity:0}
-  18%{opacity:1}
-  60%{opacity:.95}
-  to{transform:translate(calc(-50% + var(--spark-x)),calc(-50% + var(--spark-y))) rotate(var(--spark-spin)) scale(.5);opacity:0}
- }
- .combo-spark{display:block;position:absolute;left:clamp(14px,var(--combo-fill),calc(100% - 14px));top:50%;width:4px;height:4px;border-radius:1px;background:var(--practice-ink);animation:combo-spark-out var(--burst-duration,480ms) ease-out both}
- @keyframes combo-spark-out{
-  from{transform:translate(-50%,-50%) rotate(var(--angle)) translateX(0);opacity:1}
-  to{transform:translate(-50%,-50%) rotate(var(--angle)) translateX(var(--spark-travel,22px)) scale(.45);opacity:0}
- }
-}
 #quick-options,.progress-section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px 12px;margin:12px 0}
 .progress-section{padding-top:8px}
 .progress-section h2{margin:4px 0 8px}
@@ -318,17 +279,7 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
 @media(max-width:380px){.app-sheet #mainnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.app-sheet #mainnav button{font-size:13px;padding:5px 2px}.lab button{font-size:12px;padding:5px 7px}}
 
 .hybrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}.hybrid .deck{min-height:175px}.deck-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}.deck-summary span{font-size:14px;color:var(--dim)}#weekly-report{margin:20px 0}.hybrid .hero p{max-width:19em}@media(max-width:700px){.hybrid{grid-template-columns:1fr;gap:20px}.hybrid .deck{min-height:138px}.hybrid .hero{min-height:190px}.case{padding-top:22px}}
-.reading-practice #answer-form{display:block}.reading-practice #answer-form .input{width:100%;min-height:56px;margin:0}.reading-practice #answer-form button{display:none}.reading-practice .prompt-stage{margin-bottom:18px}.answer-label{display:flex;gap:8px;align-items:center;margin-bottom:6px}#romaji-info{border:0;background:transparent;padding:0;min-width:38px;min-height:38px;text-decoration:underline}#romaji-help{padding:10px 12px;border-radius:8px;background:var(--soft);margin:0 0 12px}.reading-practice .combo-track{height:25px}.reading-practice #feedback{margin:10px 0;min-height:1.5em}
-
-/* Classic uses the stacked sketch layout at desktop and phone widths. */
-#drill:has(.reading-practice) #drill-title{display:none}
-#drill:has(.reading-practice){max-width:520px}
-.practice-card{padding:0;overflow:hidden;background:var(--tile);border:1px solid var(--rule);border-radius:18px}
-.reading-practice>.bar{padding:14px 22px}
-.reading-practice #combo-meter{margin:0 22px 8px;padding:0}
-.reading-practice .combo-track{height:25px;border:1px solid var(--rule);border-radius:8px;background:var(--soft)}
-.reading-practice .combo-copy strong{font-size:1.55rem}
-.reading-practice .prompt-stage{min-height:clamp(120px,24dvh,202px);align-items:center;margin:0}
+.reading-practice #answer-form{display:block}.reading-practice #answer-form .input{width:100%;min-height:56px;margin:0}.reading-practice #answer-form button{display:none}.reading-practice .prompt-stage{margin-bottom:18px}.answer-label{display:flex;gap:8px;align-items:center;margin-bottom:6px}#romaji-info{border:0;background:transparent;padding:0;min-width:38px;min-height:38px;text-decoration:underline}#romaji-help{padding:10px 12px;border-radius:8px;background:var(--soft);margin:0 0 12px}.reading-practice .prompt-stage{min-height:clamp(120px,24dvh,202px);align-items:center;margin:0}
 .reading-practice #glyph{background:none;padding-block:0}
 .reading-practice .stacked-response{padding:14px 22px 16px}
 .reading-practice .stacked-response #answer{border:1px solid var(--rule);border-radius:9px;background:var(--tile);font-size:19px;padding:14px}
@@ -358,16 +309,6 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
 .reading-practice #reveal{color:var(--practice-muted)}
 .reading-practice #romaji-info{min-width:20px;min-height:20px;border:1px solid var(--practice-muted);border-radius:50%;color:var(--practice-muted);font-size:12px}
 @media(max-height:550px){.reading-practice .prompt-stage{min-height:100px}.reading-practice #glyph:not(.word-prompt){font-size:64px}}
-@media(prefers-reduced-motion:reduce){.star{display:none}}
-.star{position:absolute;left:50%;top:50%;width:var(--size);aspect-ratio:1;background:var(--color);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 38%);opacity:0;animation:burst var(--life) ease-out var(--delay) both}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(.25)}22%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--end-x),var(--end-y)) rotate(var(--turn)) scale(.5)}}@media(prefers-reduced-motion:no-preference){
- #reading-card.reading-practice #combo-meter:not([data-tier="0"]) .combo-fill{
-  background-image:linear-gradient(105deg,#ae4735 0%,#e28241 17%,#ffd886 25%,#d4683c 36%,#ae4735 50%,#e28241 67%,#ffd886 75%,#d4683c 86%,#ae4735 100%);
-  background-size:200% 100%;
-  animation:stacked-shimmer var(--flow-speed) linear infinite;
- }
- @keyframes stacked-shimmer{from{background-position:0% 0}to{background-position:100% 0}}
-}
-.reading-practice #prompt-burst{z-index:2}
 #word-cards .word-caption{display:grid;gap:2px;min-width:0}#word-cards .word-caption small{font:400 .8rem/1.3 system-ui,sans-serif;color:var(--muted);overflow-wrap:anywhere}
 
 .app-sheet > main{--page-gap:clamp(24px,4vw,40px);padding-block-start:var(--page-gap)}
@@ -436,6 +377,41 @@ button.kanji-collection:hover{background:var(--soft)}
 .kanji-exercise{margin:0!important}
 .kanji-exercise label{margin:0}
 @media(max-width:480px){.kanji-feature,.kanji-collection{gap:12px}.kanji-exercise{width:100%}.kanji-exercise select{max-width:100%}}
+#stamp-meter{position:relative;isolation:isolate}#combo-progress{position:relative;z-index:1;display:grid;grid-template-columns:repeat(40,minmax(0,1fr));height:25px;gap:clamp(1px,.22vw,3px);padding:3px;border:1px solid var(--practice-border);border-radius:7px}
+.tile{border-radius:2px;background:var(--practice-track)}
+.tile.done{background:linear-gradient(0deg,hsl(var(--hue) 65% 32%),hsl(var(--hue) 91% 68%))}
+.tile.latest{background:linear-gradient(0deg,hsl(var(--hue) 88% 48%),hsl(var(--hue) 96% 87%));box-shadow:0 0 6px hsl(var(--hue) 90% 60%)}
+.aura,.bar-fx,.hit{position:absolute;inset:0 auto 0 0;width:var(--filled);pointer-events:none}
+.aura,.bar-fx,.hit{z-index:2}
+.glint{position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:1;background:hsl(var(--hue) 90% 69%);clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 40%);animation:glint var(--life) ease-out var(--delay) both}
+.beat-hit{position:absolute;inset:0;border:1px solid hsl(var(--hue) 90% 65%);border-radius:8px;animation:beat-hit .38s ease-out both}
+@keyframes beat-hit{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.035,1.35)}}
+.aura .glint{animation-iteration-count:infinite}
+@keyframes glint{0%,100%{opacity:0;transform:translate(-50%,0) scale(.25)}38%{opacity:1}78%{opacity:.55;transform:translate(-50%,var(--lift)) scale(1)}}
+.beat{height:100%;border-radius:4px;background:linear-gradient(100deg,transparent 35%,#fff5b9c9 48%,transparent 62%);background-size:230% 100%;animation:sweep .65s ease-out both}
+@keyframes sweep{from{background-position:100%}to{background-position:0}}
+.cross{position:absolute;inset:1px 0;background:linear-gradient(12deg,transparent 45%,#fec976 49%,#fff8dd 51%,transparent 55%),linear-gradient(-12deg,transparent 44%,#f58e5e 48%,#fff8dd 51%,transparent 55%);animation:cross .72s ease-out both}
+@keyframes cross{0%{opacity:0;transform:scaleX(.2)}25%{opacity:1}100%{opacity:0;transform:scaleX(1.05)}}
+.stage-fx{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.seal{position:absolute;width:92px;height:92px;border:2px solid #d88a55;border-radius:50%;box-shadow:0 0 0 8px #d88a552d,0 0 0 16px #f4ba663d;animation:seal 1s ease-out both}
+@keyframes seal{0%{opacity:0;transform:scale(.5) rotate(-35deg)}24%{opacity:1}100%{opacity:0;transform:scale(1.65) rotate(25deg)}}
+.shock{position:absolute;top:50%;left:50%;width:35%;height:4px;border-radius:50%;background:#ffbc5f;box-shadow:0 0 16px #f56c2e;animation:shock .8s ease-out both}
+@keyframes shock{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.1)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scaleX(3)}}
+.overdrive{position:absolute;inset:0;border:2px solid #f5ba66;border-radius:7px;box-shadow:0 0 8px #e47844;animation:crown .9s ease-out both}
+@keyframes crown{0%{opacity:0;transform:scale(.96)}25%{opacity:1}100%{opacity:0;transform:scale(1.04)}}
+.kana-star{position:absolute;left:50%;top:50%;width:var(--size);aspect-ratio:1;background:var(--color);clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 40%);animation:kana-star var(--duration) cubic-bezier(.15,.55,.3,1) var(--delay) both}
+@keyframes kana-star{0%{opacity:0;transform:translate(-50%,-50%) translate(var(--start-x),var(--start-y)) scale(.25)}26%{opacity:1}68%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--end-x),var(--end-y)) rotate(var(--turn)) scale(.4)}}
+.kana-star[data-band=drift]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.kana-star[data-band=strike]{clip-path:polygon(0 100%,65% 0,100% 0,35% 100%);aspect-ratio:1.55}
+.kana-star[data-band=orbit]{animation-name:kana-orbit}
+.kana-star[data-band=flare]{background:linear-gradient(45deg,#d95637,var(--color),#fff1c1);animation-name:kana-flare}
+@keyframes kana-orbit{0%{opacity:0;transform:translate(-50%,-50%) translate(var(--start-x),var(--start-y)) rotate(0) scale(.3)}24%{opacity:1}55%{opacity:.9;transform:translate(-50%,-50%) translate(var(--arc-x),var(--arc-y)) rotate(65deg)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--end-x),var(--end-y)) rotate(120deg) scale(.25)}}
+@keyframes kana-flare{0%{opacity:0;transform:translate(-50%,-50%) translate(var(--start-x),var(--start-y)) scale(.3)}15%{opacity:1}48%{opacity:.9;transform:translate(-50%,-50%) translate(var(--end-x),var(--end-y)) rotate(var(--turn)) scale(1.25)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--end-x),var(--end-y)) rotate(var(--turn)) scale(.35)}}
+.kana-beat{position:absolute;width:118px;height:76px;border:2px solid #6ab3e3;border-block-color:transparent;border-radius:50%;box-shadow:0 0 12px #80bee84d;animation:open-arcs .8s ease-out both}
+@keyframes open-arcs{0%{opacity:0;transform:scale(.62) rotate(-12deg)}26%{opacity:1}100%{opacity:0;transform:scale(1.7) rotate(12deg)}}
+.kana-cross{position:absolute;width:150px;height:3px;border-radius:50%;background:#ffc578;box-shadow:0 0 12px #eb844f;animation:kana-cross .78s ease-out both}
+@keyframes kana-cross{0%{opacity:0;transform:rotate(var(--angle)) scaleX(.24)}22%{opacity:.95;transform:rotate(var(--angle)) scaleX(1)}100%{opacity:0;transform:rotate(var(--angle)) scaleX(1.35)}}
+@media(prefers-reduced-motion:reduce){.aura,.bar-fx,.hit,.stage-fx{display:none}.tile.latest{box-shadow:none}}
 </style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
@@ -506,7 +482,7 @@ button.kanji-collection:hover{background:var(--soft)}
 <div class="stacked-response"><p id="qr-reading" role="status"></p><div id="qr-timing"><progress id="qr-progress" aria-label="Time remaining"></progress> <span id="qr-clock" aria-hidden="true"></span></div>
 <div class="explore-controls" id="qr-controls"><button id="qr-pause">Pause</button><button id="qr-replay">Replay item</button><button id="qr-next">Reveal reading</button><button id="qr-got">Got it</button><button id="qr-missed">Needs practice</button></div>
 <div id="qr-recap" hidden><h2 tabindex="-1" id="qr-finish">Round complete</h2><p id="qr-summary"></p><button id="qr-review">Practise missed items</button></div>
-</div></article></section><section id="drill" hidden><h1 id="drill-title">Reading practice</h1><article id="reading-card" class="practice-card"><div class="bar"><button id="back" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Back</button><div class="drill-meta"><span id="deck-size"></span><span id="trial-clock" aria-label="Elapsed time" hidden></span></div></div><div id="combo-meter" hidden><div class="combo-copy"><span><span id="combo-label">Combo</span> <strong id="combo-count">0</strong></span><span id="combo-milestone" role="status"></span></div><div class="combo-track"><div id="combo-progress" role="progressbar" aria-labelledby="combo-label" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"><div class="combo-fill"></div></div><div id="combo-burst" aria-hidden="true"></div></div></div><div class="prompt-stage"><div class="prompt-center"><div id="glyph" class="stage" lang="ja"></div><div id="prompt-burst" aria-hidden="true"></div></div></div><div class="stacked-response"><div class="answer-label"><label for="answer">Reading in rōmaji</label><button type="button" id="romaji-info" aria-label="About rōmaji" aria-controls="romaji-help" aria-expanded="false">?</button></div><p id="romaji-help" hidden>Rōmaji is Japanese written with Latin letters. For か, type <b>ka</b> and press Space to submit.</p><form id="answer-form"><input id="answer" class="input" placeholder="Type the reading" autocorrect="off" enterkeyhint="done" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="submit" class="primary">Check</button></form><p id="feedback" role="status"></p><div class="bar"><button id="reveal">Show answer</button><span id="stats"></span></div></div></article><article id="trial-recap" class="practice-card practice-recap" hidden><p class="trial-caption">Time Trial · Basic Hiragana</p><h2 id="trial-finish" tabindex="-1">Round complete</h2><p id="trial-time"></p><p id="trial-result"></p><p id="trial-accuracy"></p><div class="bar"><button class="primary" id="trial-retry" type="button">Beat your best</button><button id="trial-back" type="button">Back to setup</button></div></article><details id="chart"><summary>Kana reference</summary><div id="reference"></div></details></section><footer class="notefoot"><span>Design preview · Illustrative history</span><details><summary>Design notes &amp; credits</summary><p>Home brings together the script picker and a suggested review. Progress combines weekly activity, practice history and the kana chart.</p><p>The review screens explore bounded practice and a retry for missed readings. Practice data on the report is a fixed example. Device fonts are used for this offline comparison. No account is required.</p><p>Pattern references: <a href="https://help.coinbase.com/en/trading-and-funding/watchlist">Coinbase watchlists</a>, <a href="https://blog.duolingo.com/guide-to-duolingo-practice-hub/">Duolingo Practice Hub</a>, <a href="https://knowledge.wanikani.com/getting-started/first-reviews/">WaniKani reviews</a>, <a href="https://realkana.com/">Real Kana</a>, <a href="https://www.nngroup.com/articles/progressive-disclosure/">Jakob Nielsen on progressive disclosure</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">W3C on use of colour</a>.</p><details><summary>Typeface notice for Hibi artwork</summary><pre style="white-space:pre-wrap">This Font Software is licensed under the SIL Open Font License,
+</div></article></section><section id="drill" hidden><h1 id="drill-title">Reading practice</h1><article id="reading-card" class="practice-card"><div class="bar"><button id="back" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Back</button><div class="drill-meta"><span id="deck-size"></span><span id="trial-clock" aria-label="Elapsed time" hidden></span></div></div><div id="combo-meter" hidden><div class="combo-copy"><span><span id="combo-label">Combo</span> <strong id="combo-count">0</strong></span><span id="combo-milestone" role="status"></span></div><div id="stamp-meter"><div class="aura" aria-hidden="true"></div><div id="combo-progress" role="progressbar" aria-labelledby="combo-label" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"></div><div class="bar-fx" aria-hidden="true"></div><div class="hit" aria-hidden="true"></div></div></div><div class="prompt-stage"><div class="prompt-center"><div id="glyph" class="stage" lang="ja"></div><div id="prompt-burst" class="stage-fx" aria-hidden="true"></div></div></div><div class="stacked-response"><div class="answer-label"><label for="answer">Reading in rōmaji</label><button type="button" id="romaji-info" aria-label="About rōmaji" aria-controls="romaji-help" aria-expanded="false">?</button></div><p id="romaji-help" hidden>Rōmaji is Japanese written with Latin letters. For か, type <b>ka</b> and press Space to submit.</p><form id="answer-form"><input id="answer" class="input" placeholder="Type the reading" autocorrect="off" enterkeyhint="done" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="submit" class="primary">Check</button></form><p id="feedback" role="status"></p><div class="bar"><button id="reveal">Show answer</button><span id="stats"></span></div></div></article><article id="trial-recap" class="practice-card practice-recap" hidden><p class="trial-caption">Time Trial · Basic Hiragana</p><h2 id="trial-finish" tabindex="-1">Round complete</h2><p id="trial-time"></p><p id="trial-result"></p><p id="trial-accuracy"></p><div class="bar"><button class="primary" id="trial-retry" type="button">Beat your best</button><button id="trial-back" type="button">Back to setup</button></div></article><details id="chart"><summary>Kana reference</summary><div id="reference"></div></details></section><footer class="notefoot"><span>Design preview · Illustrative history</span><details><summary>Design notes &amp; credits</summary><p>Home brings together the script picker and a suggested review. Progress combines weekly activity, practice history and the kana chart.</p><p>The review screens explore bounded practice and a retry for missed readings. Practice data on the report is a fixed example. Device fonts are used for this offline comparison. No account is required.</p><p>Pattern references: <a href="https://help.coinbase.com/en/trading-and-funding/watchlist">Coinbase watchlists</a>, <a href="https://blog.duolingo.com/guide-to-duolingo-practice-hub/">Duolingo Practice Hub</a>, <a href="https://knowledge.wanikani.com/getting-started/first-reviews/">WaniKani reviews</a>, <a href="https://realkana.com/">Real Kana</a>, <a href="https://www.nngroup.com/articles/progressive-disclosure/">Jakob Nielsen on progressive disclosure</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">W3C on use of colour</a>.</p><details><summary>Typeface notice for Hibi artwork</summary><pre style="white-space:pre-wrap">This Font Software is licensed under the SIL Open Font License,
 Version 1.1.
 
 This license is copied below, and is also available with a FAQ at:
@@ -1247,11 +1223,23 @@ function next(){
  byId('glyph').classList.toggle('word-prompt',Boolean(current[3]));
  byId('glyph').textContent=displayCard(current);answer.value='';answer.disabled=false;answer.setAttribute('aria-invalid','false');missed=revealed=false;byId('reveal').textContent='Show answer';answer.focus();
 }
-const comboMilestones=[5,10,20,30,40,50,60];
-const comboTarget=comboMilestones[comboMilestones.length-1];
+const comboStep=5;
+const comboTarget=200;
+const comboMilestones=Array.from({length:comboTarget/comboStep},(_,i)=>(i+1)*comboStep);
 const comboMeter=byId('combo-meter');
 const comboProgress=byId('combo-progress');
-const comboBurst=byId('combo-burst');
+const stampMeter=byId('stamp-meter');
+const stampAura=stampMeter.querySelector('.aura');
+const stampSparkles=stampMeter.querySelector('.bar-fx');
+const stampHit=stampMeter.querySelector('.hit');
+const comboReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const stamps=comboMilestones.map(()=>{
+ const stamp=document.createElement('span');
+ stamp.className='tile';
+ stamp.setAttribute('aria-hidden','true');
+ comboProgress.append(stamp);
+ return stamp;
+});
 const promptBurst=byId('prompt-burst');
 let combo=0;
 let comboAudio=null;
@@ -1275,7 +1263,7 @@ function prepareComboAudio(){
 function playComboChime(milestone){
  if(!comboSoundEnabled.checked||comboAudio?.state!=='running')return;
  const start=comboAudio.currentTime;
- comboChimes[milestone].forEach((frequency,index)=>{
+ comboChimes[Math.min(milestone,comboChimes.length-1)].forEach((frequency,index)=>{
   const at=start+index*.055;
   const tone=comboAudio.createOscillator();
   const envelope=comboAudio.createGain();
@@ -1290,54 +1278,112 @@ function playComboChime(milestone){
  });
 }
 
-function burst(n){
- const layer=promptBurst,tier=comboMilestones.indexOf(n)+1;
- layer.replaceChildren();
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const count=10+tier*5,wide=layer.clientWidth/2,high=layer.clientHeight/2;
- for(let i=0;i<count;i++){
-  const t=(i%2?1:-1),angle=(i*2.39996),spread=.55+.45*Math.abs(Math.cos(angle));
-  const x=t*(Math.min(62,wide*.4)+Math.abs(Math.sin(angle))*17),y=Math.sin(angle)*high*.45;
-  const star=document.createElement('i');star.className='star';
-  const values={'--size':(7+tier*1.5+(i%4)*2)+'px','--color':['#d76a45','#e9a346','#ba6876','#f3c577'][i%4],'--x':x+'px','--y':y+'px','--end-x':t*(Math.abs(x)+(wide-Math.abs(x)-12)*spread*(.4+tier*.08))+'px','--end-y':Math.sin(angle)*(high-8)+'px','--delay':Math.floor(i/(10+tier))*.13+'s','--life':(.67+tier*.07)+'s','--turn':(i%2?50:-50)+'deg'};
-  for(const [key,value] of Object.entries(values))star.style.setProperty(key,value);
-  star.onanimationend=()=>star.remove();layer.append(star);
+function layerWith(parent,className){
+ const effect=document.createElement('i');
+ effect.className=className;
+ effect.onanimationend=()=>effect.remove();
+ parent.append(effect);
+ return effect;
+}
+
+function sparkle(layer,index,total,ambient){
+ const star=layerWith(layer,'glint');
+ star.style.setProperty('--x',((index+.5)/total*100)+'%');
+ star.style.setProperty('--y',((index*47)%110-12)+'%');
+ star.style.setProperty('--size',(3+index%4)+'px');
+ star.style.setProperty('--lift',(-9-index%4*4)+'px');
+ star.style.setProperty('--delay',(ambient?-index*.53:index*.018)+'s');
+ star.style.setProperty('--life',(ambient?2+index%4*.39:.63+index%4*.09)+'s');
+}
+
+function burstAroundKana(layer,tier){
+ const band=tier<=10?'drift':tier<=20?'strike':tier<=30?'orbit':'flare';
+ const colors={drift:['#73b9e8','#bddff4'],strike:['#ec8d60','#f2ca78'],orbit:['#dc9f42','#ffe197'],flare:['#ff793d','#ffd18a','#fff1c1']}[band];
+ const count=4+tier;
+ const radius=Math.min(layer.clientWidth/2-12,65+tier*1.35);
+ const phase=Math.random()*Math.PI*2;
+ const leadingSide=Math.random()>.5?1:-1;
+ const verticalOffset=(Math.random()-.5)*26;
+ for(let index=0;index<count;index++){
+  const side=index%2===0?leadingSide:-leadingSide;
+  const angle=index*2.39996+phase;
+  const outward=Math.abs(Math.cos(angle));
+  const y=Math.sin(angle);
+  const slashY=side*(index%4<2?1:-1)*(.35+outward*.65);
+  const endY=band==='drift'?-12-Math.abs(y)*31:band==='strike'?slashY*42:y*(30+tier*.6);
+  const star=layerWith(layer,'kana-star');
+  star.dataset.band=band;
+  const properties={
+   '--size':(5+tier*.2+index%4)+'px',
+   '--color':colors[index%colors.length],
+   '--start-x':side*(37+outward*10+Math.random()*7)+'px',
+   '--start-y':(verticalOffset+y*19)+'px',
+   '--arc-x':side*(56+outward*24)+'px',
+   '--arc-y':(y>=0?1:-1)*(26+outward*24)+'px',
+   '--end-x':side*(47+outward*(radius-47))+'px',
+   '--end-y':endY+'px',
+   '--delay':(Math.floor(index/10)*(.07+tier*.002)+Math.random()*.045)+'s',
+   '--duration':(.51+tier*.014)+'s',
+   '--turn':side*(38+tier*2)+'deg'
+  };
+  for(const [name,value] of Object.entries(properties))star.style.setProperty(name,value);
+ }
+}
+
+function celebrateCombo(value,tier){
+ const sparkleCount=Math.min(24,tier+4);
+ for(let i=0;i<sparkleCount;i++)sparkle(stampSparkles,i,sparkleCount,false);
+ burstAroundKana(promptBurst,tier);
+ layerWith(stampHit,'beat-hit');
+ if(value===50){
+  layerWith(stampHit,'beat');
+  layerWith(promptBurst,'kana-beat');
+ }
+ if(value===100){
+  layerWith(stampHit,'cross');
+  layerWith(promptBurst,'kana-cross').style.setProperty('--angle','22deg');
+  const reverse=layerWith(promptBurst,'kana-cross');
+  reverse.style.setProperty('--angle','-22deg');
+  reverse.style.animationDelay='.10s';
+ }
+ if(value===150)layerWith(promptBurst,'seal');
+ if(value>=comboTarget){
+  layerWith(stampHit,'overdrive');
+  layerWith(promptBurst,'shock');
+  layerWith(promptBurst,'shock').style.animationDelay='.16s';
  }
 }
 
 function updateCombo(value){
+ const previousTier=Math.floor(Math.min(combo,comboTarget)/comboStep);
  combo=value;
  const fill=Math.min(combo,comboTarget);
- const nextMilestone=comboMilestones.find(target=>target>combo)||comboTarget;
- comboProgress.setAttribute('aria-valuemax',nextMilestone);
+ const tier=Math.floor(fill/comboStep);
  byId('combo-count').textContent=combo;
  comboProgress.setAttribute('aria-valuenow',fill);
  comboProgress.setAttribute('aria-valuetext',combo+' correct in a row');
- comboMeter.style.setProperty('--combo-fill',100*fill/nextMilestone+'%');
- comboMeter.dataset.tier=String(Math.floor(fill/10));
- const milestone=byId('combo-milestone');
- const reachedMilestone=comboMilestones.includes(combo);
- if(combo===0){
-  milestone.textContent='Next milestone · 5';
-  comboBurst.replaceChildren();
+ byId('combo-milestone').textContent=fill===comboTarget?'Overdrive':'Next milestone · '+(tier+1)*comboStep;
+ if(tier!==previousTier){
+  stampMeter.style.setProperty('--filled',100*fill/comboTarget+'%');
+  stampMeter.style.setProperty('--hue',Math.max(14,202-tier*4.7));
+  stamps.forEach((stamp,index)=>{
+   stamp.classList.toggle('done',index<tier);
+   stamp.classList.toggle('latest',index===tier-1);
+  });
+  stampAura.replaceChildren();
+  if(!comboReducedMotion.matches){
+   const count=Math.min(14,tier);
+   for(let i=0;i<count;i++)sparkle(stampAura,i,count,true);
+  }
+ }
+ if(!combo || combo%comboStep===0){
+  stampSparkles.replaceChildren();
+  stampHit.replaceChildren();
   promptBurst.replaceChildren();
  }
- if(combo>0&&!reachedMilestone)milestone.textContent=combo>=60?'60 milestone reached':'Next milestone · '+comboMilestones.find(target=>target>combo);
- if(reachedMilestone){
-  milestone.textContent=combo>=60?'60 milestone reached':'Next milestone · '+comboMilestones.find(target=>target>combo);
-  const intensity=comboMilestones.indexOf(combo);
-  playComboChime(intensity);
-  const sparkCount=6+intensity*2;
-  comboBurst.style.setProperty('--burst-duration',420+intensity*65+'ms');
-  comboBurst.style.setProperty('--spark-travel',16+intensity*5+'px');
-  const sparks=Array.from({length:sparkCount},(_,index)=>{
-   const spark=document.createElement('span');
-   spark.className='combo-spark';
-   spark.style.setProperty('--angle',index*360/sparkCount+'deg');
-   return spark;
-  });
-  comboBurst.replaceChildren(...sparks);
-  burst(combo);
+ if(combo&&combo%comboStep===0){
+  playComboChime(tier-1);
+  if(!comboReducedMotion.matches)celebrateCombo(combo,tier);
  }
 }
 function readingFeedback(card){
