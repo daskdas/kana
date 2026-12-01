@@ -173,7 +173,7 @@ html.previewing .layout-preview{display:block}
 :root[data-theme=dark]{--practice-ink:#f3a18a;--bulk-hover:#49332e}
 .script-tabs [role=tab][aria-selected=true]{border-bottom-color:var(--practice-ink)}
 #answer-form{gap:12px}
-#answer:focus-visible{outline:2px solid var(--practice-ink);outline-offset:1px}
+
 #answer-form .primary{background:var(--practice-fill);border-color:var(--practice-fill);color:#fff}
 .category-toggle[aria-expanded=true] > span:first-child{color:var(--practice-ink)}
 input[type=checkbox],input[type=radio]{accent-color:var(--practice-fill)}
@@ -265,7 +265,7 @@ html{scrollbar-gutter:stable}
 
 :root{--paper:#faf6ef;--tile:#fffdf8;--text:#402e38;--dim:#625751;--rule:#dcd3c7;--rust:#a74428;--soft:#eee4d6;--moss:#496146;--chart:#ad5639}
 :root[data-theme=dark]{--paper:#211f20;--tile:#2b2829;--text:#f5ece1;--dim:#c6b9af;--rule:#534a47;--rust:#f3a081;--soft:#393332;--moss:#b0caa1;--chart:#ef9873}
-body{background:var(--paper)!important;color:var(--text);padding:0!important}body::before{display:none}.app-sheet{background:transparent;border:0;box-shadow:none;max-width:1180px;width:100%;padding:0 clamp(16px,5vw,80px) 60px}.app-sheet>header{min-height:78px;gap:20px;padding:10px 0;border-bottom:1px solid var(--rule);margin-bottom:0}.app-sheet>header #home{color:var(--text)}#mainnav{display:flex;gap:5px;margin-left:auto}#mainnav button,.mini{border:0;background:transparent;color:var(--dim);font-size:14px}#mainnav [aria-current=page]{color:var(--text);background:var(--soft);border-radius:25px;font-weight:700}.lab{display:flex;justify-content:center;align-items:center;gap:4px;background:#392f34;padding:5px 8px;flex-wrap:wrap;color:#fff}.lab span{font-size:12px;margin-right:10px}.lab button{border:none;border-radius:5px;color:#f4e5d7;background:transparent;font-size:13px;min-height:34px;padding:4px 12px}.lab [aria-pressed=true]{color:#372831;background:#f8eee2}.case{padding-top:36px}.eyebrow,.label{font:700 11px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.case h1{font:normal clamp(37px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-.05em;color:var(--text);margin:10px 0 22px}.case h2,.tiles h2{font:normal 29px/1.17 Georgia,serif;letter-spacing:-.035em;color:var(--text);margin:0 0 12px}.case p{color:var(--dim);margin:8px 0 16px}.cols{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:stretch}.paperbox,.hero{border:1px solid var(--rule);border-radius:14px;background:var(--tile);padding:clamp(18px,3vw,34px)}.hero{position:relative;overflow:hidden;min-height:266px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#4a3342;color:#fff5e7;border:none}.hero .land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero>*:not(svg){position:relative;z-index:1}.hero h2{font-size:clamp(32px,4.4vw,53px);max-width:8em;color:inherit}.hero .eyebrow{color:#f2d7c5;margin-bottom:15px}.hero p{color:#fff1e7;margin:0 0 20px}.go,.buttonlink{font:650 14px/1.35 system-ui;border-radius:8px;min-height:44px}.go{background:var(--rust);color:var(--paper);border:0;padding:12px 19px}.hero .go{color:#392836;background:#fff1dd}.buttonlink{border:1px solid var(--rule);background:var(--tile);color:var(--text)}.stat{font:normal 52px/1 Georgia,serif;letter-spacing:-.06em;margin:18px 0 6px}.subtitle,.case small{color:var(--dim)}.hlink{color:var(--rust);font-weight:700;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent;padding:3px 0}.rowlist{margin-top:28px}.indexrow{display:grid;grid-template-columns:56px 1fr auto;align-items:center;text-align:left;width:100%;gap:18px;padding:18px 0;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;color:var(--text)}.indexrow:hover,.deck:hover{background:var(--soft)}.sig{font:30px/1.3 serif;color:var(--rust);text-align:center}.indexrow b,.deck b{font-weight:650;display:block}.indexrow small,.deck small{display:block;margin-top:3px}.arrow{font-size:22px}.bookgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.deck{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;text-align:left;border:1px solid var(--rule);border-radius:12px;padding:24px;color:var(--text);background:var(--tile)}.deck .jp{grid-column:1/-1;font:62px/1.2 serif}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px}.shelf{border-left:1px solid var(--rule);padding:8px 0 0 24px}.shelf .indexrow{grid-template-columns:1fr auto;gap:8px}.sheettitle{margin:0!important}.tagline{margin-bottom:24px!important}.bars{display:grid;grid-template-columns:repeat(7,1fr);height:134px;gap:clamp(6px,2vw,20px);margin:20px 0 32px;border-bottom:1px solid var(--rule);align-items:end}.colbar{position:relative;background:var(--chart);border-radius:4px 4px 0 0;min-width:0}.colbar.empty{border-top:1px dashed var(--dim);background:transparent}.colbar span,.colbar i{position:absolute;width:100%;text-align:center;left:0;font:12px system-ui;color:var(--dim)}.colbar span{bottom:calc(100% + 3px)}.colbar i{top:calc(100% + 7px)}.case .label{display:block;margin:8px 0}.metric{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.metric b{font:46px Georgia,serif}.modebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:10px 0}.modebar button{background:transparent;border:0;color:var(--dim)}.modebar button[aria-pressed=true]{font-weight:700;background:var(--soft);color:var(--text)}.script-tabs,.layout-preview{display:none!important}.app-sheet #setup{padding-top:12px}.app-sheet #drill,.app-sheet #quick-recall,.finite{max-width:640px;margin:30px auto}.finite{padding:clamp(20px,4vw,44px);border:1px solid var(--rule);background:var(--tile);border-radius:14px}.finite .glyph{font:76px/1.6 serif;text-align:center}.finite input{width:100%;padding:12px;margin:5px 0 12px;border-radius:7px;border:1px solid var(--rule)}.finite progress{width:100%;accent-color:var(--rust)}.finite h1{font-size:38px}.finite button{margin:4px}.notefoot{border-top:1px solid var(--rule);margin-top:42px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px}.notefoot summary{text-decoration:underline}.notefoot details{max-width:750px}.notefoot a{color:var(--rust)}:focus-visible{outline:3px solid var(--rust)!important;outline-offset:3px}.case [hidden],[hidden]{display:none!important}#flowtxt{min-height:1.5em}.hibi-sun{fill:#ad6464}:root[data-theme=dark] .hibi-sun{fill:#f3a081}
+body{background:var(--paper)!important;color:var(--text);padding:0!important}body::before{display:none}.app-sheet{background:transparent;border:0;box-shadow:none;max-width:1180px;width:100%;padding:0 clamp(16px,5vw,80px) 60px}.app-sheet>header{min-height:78px;gap:20px;padding:10px 0;border-bottom:1px solid var(--rule);margin-bottom:0}.app-sheet>header #home{color:var(--text)}#mainnav{display:flex;gap:5px;margin-left:auto}#mainnav button,.mini{border:0;background:transparent;color:var(--dim);font-size:14px}#mainnav [aria-current=page]{color:var(--text);background:var(--soft);border-radius:25px;font-weight:700}.lab{display:flex;justify-content:center;align-items:center;gap:4px;background:#392f34;padding:5px 8px;flex-wrap:wrap;color:#fff}.lab span{font-size:12px;margin-right:10px}.lab button{border:none;border-radius:5px;color:#f4e5d7;background:transparent;font-size:13px;min-height:34px;padding:4px 12px}.lab [aria-pressed=true]{color:#372831;background:#f8eee2}.case{padding-top:36px}.eyebrow,.label{font:700 11px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.case h1{font:normal clamp(37px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-.05em;color:var(--text);margin:10px 0 22px}.case h2,.tiles h2{font:normal 29px/1.17 Georgia,serif;letter-spacing:-.035em;color:var(--text);margin:0 0 12px}.case p{color:var(--dim);margin:8px 0 16px}.cols{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:stretch}.paperbox,.hero{border:1px solid var(--rule);border-radius:14px;background:var(--tile);padding:clamp(18px,3vw,34px)}.hero{position:relative;overflow:hidden;min-height:266px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#4a3342;color:#fff5e7;border:none}.hero .land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero>*:not(svg){position:relative;z-index:1}.hero h2{font-size:clamp(32px,4.4vw,53px);max-width:8em;color:inherit}.hero .eyebrow{color:#f2d7c5;margin-bottom:15px}.hero p{color:#fff1e7;margin:0 0 20px}.go,.buttonlink{font:650 14px/1.35 system-ui;border-radius:8px;min-height:44px}.go{background:var(--rust);color:var(--paper);border:0;padding:12px 19px}.hero .go{color:#392836;background:#fff1dd}.buttonlink{border:1px solid var(--rule);background:var(--tile);color:var(--text)}.stat{font:normal 52px/1 Georgia,serif;letter-spacing:-.06em;margin:18px 0 6px}.subtitle,.case small{color:var(--dim)}.hlink{color:var(--rust);font-weight:700;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent;padding:3px 0}.rowlist{margin-top:28px}.indexrow{display:grid;grid-template-columns:56px 1fr auto;align-items:center;text-align:left;width:100%;gap:18px;padding:18px 0;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;color:var(--text)}.indexrow:hover,.deck:hover{background:var(--soft)}.sig{font:30px/1.3 serif;color:var(--rust);text-align:center}.indexrow b,.deck b{font-weight:650;display:block}.indexrow small,.deck small{display:block;margin-top:3px}.arrow{font-size:22px}.bookgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.deck{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;text-align:left;border:1px solid var(--rule);border-radius:12px;padding:24px;color:var(--text);background:var(--tile)}.deck .jp{grid-column:1/-1;font:62px/1.2 serif}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px}.shelf{border-left:1px solid var(--rule);padding:8px 0 0 24px}.shelf .indexrow{grid-template-columns:1fr auto;gap:8px}.sheettitle{margin:0!important}.tagline{margin-bottom:24px!important}.bars{display:grid;grid-template-columns:repeat(7,1fr);height:134px;gap:clamp(6px,2vw,20px);margin:20px 0 32px;border-bottom:1px solid var(--rule);align-items:end}.colbar{position:relative;background:var(--chart);border-radius:4px 4px 0 0;min-width:0}.colbar.empty{border-top:1px dashed var(--dim);background:transparent}.colbar span,.colbar i{position:absolute;width:100%;text-align:center;left:0;font:12px system-ui;color:var(--dim)}.colbar span{bottom:calc(100% + 3px)}.colbar i{top:calc(100% + 7px)}.case .label{display:block;margin:8px 0}.metric{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.metric b{font:46px Georgia,serif}.modebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:10px 0}.modebar button{background:transparent;border:0;color:var(--dim)}.modebar button[aria-pressed=true]{font-weight:700;background:var(--soft);color:var(--text)}.script-tabs,.layout-preview{display:none!important}.app-sheet #setup{padding-top:12px}.app-sheet #drill,.app-sheet #quick-recall{max-width:640px;margin:30px auto}.notefoot{border-top:1px solid var(--rule);margin-top:42px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px}.notefoot summary{text-decoration:underline}.notefoot details{max-width:750px}.notefoot a{color:var(--rust)}:focus-visible{outline:3px solid var(--rust)!important;outline-offset:3px}.case [hidden],[hidden]{display:none!important}#flowtxt{min-height:1.5em}.hibi-sun{fill:#ad6464}:root[data-theme=dark] .hibi-sun{fill:#f3a081}
 @media(max-width:700px){.cols,.workspace{grid-template-columns:1fr}.app-sheet>header{display:grid;grid-template-columns:1fr auto;gap:3px;padding:5px 0 8px}.app-sheet #mainnav{grid-row:2;grid-column:1/-1;margin:0;justify-content:space-between}.app-sheet #mainnav button{padding:7px 9px}.app-sheet #theme{grid-row:1;grid-column:2}#home{justify-self:start}.lab span{display:none}.case{padding-top:24px}.hero{min-height:215px}.paperbox{padding:20px}.shelf{border:0;padding:0}.deck{padding:15px;gap:10px}.deck .jp{font-size:48px}.bookgrid{gap:9px}.indexrow{gap:10px}.notefoot{display:block}.case h1{margin-bottom:16px}.app-sheet{padding-bottom:25px}.case .hero h2{font-size:34px}}
 @media(min-width:850px){
 body[data-layout="1"] .app-sheet{display:grid;grid-template-columns:152px minmax(0,1fr);column-gap:36px;max-width:1280px}
@@ -316,19 +316,18 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
 .app-sheet #setup .script-intro{align-items:flex-start}
 #panel,#kanji-panel{padding-block-start:0}
 #material-nav:not([hidden]){margin-bottom:var(--page-gap)}
-.app-sheet #drill,.app-sheet #quick-recall,.app-sheet #finite{max-width:488px;margin:0 auto;padding-block-start:0}
+.app-sheet #drill,.app-sheet #quick-recall{max-width:488px;margin:0 auto;padding-block-start:0}
 .app-sheet #drill-title{display:none}
 .app-sheet article.practice-card{margin-block:0}
 .practice-card>.bar{padding:14px 22px;color:var(--practice-muted);font-size:14px}
 .practice-card>.bar button{background:transparent;border:0;padding:0;color:inherit;min-height:44px}
-.practice-card .stacked-response,.practice-card.practice-recap,.practice-card.finite:has(>h1){padding:14px 22px 16px}
+.practice-card .stacked-response,.practice-card.practice-recap{padding:14px 22px 16px}
 .practice-card #answer-form{display:block}
 .practice-card #answer,.practice-card #typed{width:100%;margin:0;min-height:56px;padding:14px;background:var(--practice-surface);color:inherit;border:1px solid var(--practice-border);border-radius:9px;font-size:19px}
-#reading-card:not(.reading-practice) #answer-form button,#finite-form .go{display:block;margin:10px 0 0;min-height:44px}
+#reading-card:not(.reading-practice) #answer-form button{display:block;margin:10px 0 0;min-height:44px}
 .practice-card :is(#glyph,#qr-prompt,.glyph){font-family:var(--kana-font);font-weight:700}
 .practice-card #qr-prompt,.practice-card .glyph,.practice-card:not(.reading-practice) .prompt-stage{display:grid;place-items:center;min-height:clamp(150px,30dvh,220px);margin:0;font-size:clamp(68px,14dvh,102px);line-height:1.12;text-align:center;padding:0 12px}
 #qr-prompt.word-prompt{font-size:clamp(29px,8vw,60px)}
-#finite>progress{display:block;width:calc(100% - 44px);margin:0 22px;accent-color:var(--practice-ink)}
 #qr-timing progress{max-width:100%}
 @media(max-height:550px){.practice-card #qr-prompt,.practice-card .glyph,.practice-card:not(.reading-practice) .prompt-stage{min-height:100px}}
 
@@ -415,7 +414,7 @@ button.kanji-collection:hover{background:var(--soft)}
 [data-combo-effects=off] #combo-progress .tile.latest{box-shadow:none}
 
 /* Script labels sit outside the combo meter and animation layers. */
-.script-tag{width:max-content;margin:6px auto 0}
+.script-tag-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px auto 0}
 .script-tag,.kanji-prompt::before{
  padding:2px 9px;
  border:1px solid var(--practice-border);
@@ -424,7 +423,7 @@ button.kanji-collection:hover{background:var(--soft)}
  color:var(--practice-muted);
  font:500 .75rem/1.35 system-ui,sans-serif;
 }
-[data-script-tags=off] .script-tag,.script-tag:empty{display:none}
+[data-script-tags=off] .script-tag-list,.script-tag-list:empty{display:none}
 [data-script-tags=on] #kanji-round .kanji-prompt{position:relative;padding-block-start:32px}
 [data-script-tags=on] #kanji-round .kanji-prompt::before{
  content:"Kanji";
@@ -432,6 +431,17 @@ button.kanji-collection:hover{background:var(--soft)}
  top:8px;
  left:50%;
  transform:translateX(-50%);
+}
+/* Let the native text caret and a focused border indicate the answer field. */
+.practice-card :is(#answer,#typed):focus{
+ outline:none!important;
+ caret-color:var(--practice-ink);
+}
+.practice-card :is(#answer,#typed):focus:not([aria-invalid=true]){
+ border-color:var(--practice-muted);
+}
+@media(forced-colors:active){
+ .practice-card :is(#answer,#typed):focus{outline:1px solid Highlight!important;outline-offset:1px}
 }
 </style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
@@ -448,7 +458,7 @@ button.kanji-collection:hover{background:var(--soft)}
 <path transform="translate(0 0)" d="M154 789H852V-76H723V668H277V-78H154ZM238 453H776V335H238ZM238 109H777V-12H238Z"/><path transform="translate(1000 0)" d="M364 607H777V488H364ZM327 220 401 320Q451 299 506.0 271.5Q561 244 613.5 213.0Q666 182 711.0 150.0Q756 118 787 87L704 -27Q676 3 633.0 36.5Q590 70 538.5 103.0Q487 136 432.5 166.5Q378 197 327 220ZM391 799 524 769Q490 667 442.0 560.5Q394 454 332.5 358.0Q271 262 197 191Q183 202 162.5 214.5Q142 227 121.0 238.5Q100 250 82 258Q138 308 186.5 373.0Q235 438 274.0 510.5Q313 583 342.5 657.0Q372 731 391 799ZM727 607H756L778 612L870 563Q845 493 806.5 415.0Q768 337 722.5 262.5Q677 188 629 127Q608 144 576.5 164.5Q545 185 521 198Q554 239 585.5 288.0Q617 337 645.0 388.5Q673 440 694.0 489.0Q715 538 727 577Z"/>
 </g>
 </svg></button><nav id="mainnav" aria-label="Main"><button data-do="Home">Home</button><button data-do="Material">Material</button><button data-do="Progress">Progress</button><button data-do="Settings">Settings</button></nav><button id="theme" type="button" aria-label="Switch to dark mode"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.4A9.1 9.1 0 0 1 9.6 3.3a.7.7 0 0 0-.9-.8A10 10 0 1 0 21.5 15.3a.7.7 0 0 0-.8-.9Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
-<main><article id="kanji-round" class="practice-card" aria-label="Kanji practice" hidden></article><section id="concept-home" class="case"></section><section id="finite" class="finite practice-card" aria-label="Targeted review" hidden></section><section id="setup"><div class="modebar" id="material-nav" aria-label="Study material" hidden><button data-do="Hiragana">Hiragana</button><button data-do="Katakana">Katakana</button><button data-do="Kanji">Kanji</button></div><div role="tablist" aria-label="Practice setup" class="script-tabs"><button role="tab" id="Hiragana" aria-controls="panel">Hiragana</button><button role="tab" id="Katakana" aria-controls="panel">Katakana</button><button type="button" role="tab" id="Kanji" aria-controls="kanji-panel">Kanji</button><button type="button" role="tab" id="Progress" aria-controls="progress-panel">Progress</button><button type="button" role="tab" id="Settings" aria-controls="settings-panel">Settings</button></div><div id="panel" role="tabpanel"><div class="script-intro"><span id="script-icon" lang="ja" aria-hidden="true"></span><div><h1 id="script-title" class="setup-title"></h1><p>Choose characters and words to practise.</p></div></div><div class="session-bar"><div><strong>Your practice</strong><p id="session-mix"></p></div><button class="primary" id="start"><span id="practice-label">Practice</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5 10.5 6 3 10.5Z"/></svg></button></div><div class="selection-scope"><strong id="count" role="status"></strong><button id="bulk-script" type="button"></button></div><section aria-labelledby="characters-title"><h2 id="characters-title">Characters</h2><div id="category-cards"></div></section><section aria-labelledby="words-title"><h2 id="words-title">Words</h2><div id="word-cards"></div></section><details id="more-modes"><summary>Other ways to practise</summary><section id="trial-offer" aria-labelledby="trial-title"><div><h2 id="trial-title">Time Trial</h2><p>Basic Hiragana · 46 cards <span id="trial-best"></span></p></div><button id="trial-start" type="button">Start Time Trial</button></section><details id="quick-options"><summary>Quick Recall</summary><p>Recall the reading aloud or silently. Hibi reveals it after the countdown.</p><div class="explore-controls">
+<main><article id="kanji-round" class="practice-card" aria-label="Kanji practice" hidden></article><section id="concept-home" class="case"></section><section id="setup"><div class="modebar" id="material-nav" aria-label="Study material" hidden><button data-do="Hiragana">Hiragana</button><button data-do="Katakana">Katakana</button><button data-do="Kanji">Kanji</button></div><div role="tablist" aria-label="Practice setup" class="script-tabs"><button role="tab" id="Hiragana" aria-controls="panel">Hiragana</button><button role="tab" id="Katakana" aria-controls="panel">Katakana</button><button type="button" role="tab" id="Kanji" aria-controls="kanji-panel">Kanji</button><button type="button" role="tab" id="Progress" aria-controls="progress-panel">Progress</button><button type="button" role="tab" id="Settings" aria-controls="settings-panel">Settings</button></div><div id="panel" role="tabpanel"><div class="script-intro"><span id="script-icon" lang="ja" aria-hidden="true"></span><div><h1 id="script-title" class="setup-title"></h1><p>Choose characters and words to practise.</p></div></div><div class="session-bar"><div><strong>Your practice</strong><p id="session-mix"></p></div><button class="primary" id="start"><span id="practice-label">Practice</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5 10.5 6 3 10.5Z"/></svg></button></div><div class="selection-scope"><strong id="count" role="status"></strong><button id="bulk-script" type="button"></button></div><section aria-labelledby="characters-title"><h2 id="characters-title">Characters</h2><div id="category-cards"></div></section><section aria-labelledby="words-title"><h2 id="words-title">Words</h2><div id="word-cards"></div></section><details id="more-modes"><summary>Other ways to practise</summary><section id="trial-offer" aria-labelledby="trial-title"><div><h2 id="trial-title">Time Trial</h2><p>Basic Hiragana · 46 cards <span id="trial-best"></span></p></div><button id="trial-start" type="button">Start Time Trial</button></section><details id="quick-options"><summary>Quick Recall</summary><p>Recall the reading aloud or silently. Hibi reveals it after the countdown.</p><div class="explore-controls">
 <label>Mode <select id="qr-mode"><option value="interactive">Interactive</option><option value="hands-free">Hands-free</option></select></label>
 <label>Recall time <select id="qr-seconds"><option>3</option><option selected>5</option><option>10</option><option>15</option><option value="0">Untimed</option></select></label>
 <label>Reveal time <select id="qr-reveal-seconds"><option>2</option><option selected>3</option><option>5</option></select></label>
@@ -488,7 +498,7 @@ button.kanji-collection:hover{background:var(--soft)}
 <div id="progress-panel" role="tabpanel" aria-labelledby="Progress" hidden>
 <h1 class="setup-title">Progress</h1>
 <p class="explore-note">Example data. Your practice history isn’t tracked in this preview.</p>
-<div id="weekly-report"></div><section class="progress-section" aria-labelledby="review-title"><h2 id="review-title">Needs review</h2><p>Six previously recalled kana were missed after a gap.</p><div class="bar"><span id="review-kana" lang="ja"></span><button id="review-start" class="primary">Review 6 kana</button></div></section>
+<div id="weekly-report"></div><section class="progress-section" aria-labelledby="review-title"><h2 id="review-title">Needs review</h2><p>Try a fixed set of six hiragana and katakana.</p><div class="bar"><span id="review-kana" lang="ja"></span><button id="review-start" class="primary">Review 6 kana</button></div></section>
 <section class="progress-section" aria-labelledby="progress-chart-title"><h2 id="progress-chart-title">Your kana chart</h2>
 <div class="explore-controls"><label>Script <select id="chart-script"><option>Hiragana</option><option>Katakana</option></select></label><label>Category <select id="chart-category"><option value="0">Basic</option><option value="1">Voiced</option><option value="2">Combinations</option></select></label></div>
 <p class="explore-note">Choose a character to see its example history.</p>
@@ -499,11 +509,11 @@ button.kanji-collection:hover{background:var(--soft)}
 <li><strong>Quick Recall · Hands-free Katakana</strong><span>3 days ago · 10 items seen</span></li>
 </ul></section></div><div id="settings-panel" role="tabpanel" aria-labelledby="Settings" hidden><div class="script-intro"><span class="settings-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 3v6m9 0v6M6 15v6"/></svg></span><div><h1 class="setup-title">Settings</h1><p>Adjust how you practise.</p></div></div><fieldset class="font-options" id="kana-font" aria-describedby="font-description"><legend>Kana font</legend><p class="setting-description" id="font-description">Choose how kana look in the selection cards and practice prompts.</p><div class="font-cards"><label class="font-card" data-preview="gothic"><input type="radio" name="kana-font" value="gothic"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Gothic</strong><small>Screen</small></label><label class="font-card" data-preview="textbook"><input type="radio" name="kana-font" value="textbook"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Kyōkasho</strong><small>Textbook</small></label><label class="font-card" data-preview="mincho"><input type="radio" name="kana-font" value="mincho"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Minchō</strong><small>Print</small></label></div></fieldset><fieldset class="font-options" aria-describedby="reference-description"><legend>Kana reference</legend><p class="setting-description" id="reference-description">Look up readings for your selected kana during a drill, grouped by script and category.</p><label class="reference-option"><input id="reference-enabled" type="checkbox">Show kana reference during practice</label></fieldset><fieldset class="font-options" aria-describedby="timer-description"><legend>Time Trial</legend><p class="setting-description" id="timer-description">Your finish time always appears in the recap.</p><label class="reference-option"><input id="trial-timer-enabled" type="checkbox">Show the live timer</label></fieldset><fieldset class="font-options" aria-describedby="combo-effects-description"><legend>Practice display</legend><p class="setting-description" id="combo-effects-description">Choose what to show on practice cards.</p><label class="reference-option"><input id="script-tags-enabled" type="checkbox">Show script tags</label><label class="reference-option"><input id="combo-bar-enabled" type="checkbox">Show Ink Stamps bar</label><label class="reference-option"><input id="combo-effects-enabled" type="checkbox">Show sparkles and combo animations</label></fieldset><fieldset class="font-options" id="sound-settings" aria-describedby="sound-description"><legend>Sound</legend><p class="setting-description" id="sound-description">Play a short chime when you reach a combo milestone in regular practice.</p><label class="reference-option"><input id="combo-sound-enabled" type="checkbox">Play combo sounds</label></fieldset><fieldset class="font-options" aria-describedby="pronunciation-description"><legend>Pronunciation</legend><p class="setting-description" id="pronunciation-description">Hear the Japanese pronunciation after a correct answer.</p><label class="reference-option"><input id="pronunciation-enabled" type="checkbox">Read correct answers aloud</label><p class="setting-description" id="pronunciation-status" role="status" hidden></p></fieldset></div></section>
 <section id="quick-recall" hidden aria-label="Quick Recall"><article class="practice-card"><div class="bar"><button id="qr-back">← Back</button><span>Quick Recall · <span id="qr-position"></span></span></div>
-<div id="qr-script-tag" class="script-tag" lang="en"></div><div id="qr-prompt" class="stage" lang="ja" tabindex="-1"></div>
+<div id="qr-script-tag" class="script-tag-list" lang="en"></div><div id="qr-prompt" class="stage" lang="ja" tabindex="-1"></div>
 <div class="stacked-response"><p id="qr-reading" role="status"></p><div id="qr-timing"><progress id="qr-progress" aria-label="Time remaining"></progress> <span id="qr-clock" aria-hidden="true"></span></div>
 <div class="explore-controls" id="qr-controls"><button id="qr-pause">Pause</button><button id="qr-replay">Replay item</button><button id="qr-next">Reveal reading</button><button id="qr-got">Got it</button><button id="qr-missed">Needs practice</button></div>
 <div id="qr-recap" hidden><h2 tabindex="-1" id="qr-finish">Round complete</h2><p id="qr-summary"></p><button id="qr-review">Practise missed items</button></div>
-</div></article></section><section id="drill" hidden><h1 id="drill-title">Reading practice</h1><article id="reading-card" class="practice-card"><div class="bar"><button id="back" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Back</button><div class="drill-meta"><span id="deck-size"></span><span id="trial-clock" aria-label="Elapsed time" hidden></span></div></div><div id="combo-meter" hidden><div class="combo-copy"><span><span id="combo-label">Combo</span> <strong id="combo-count">0</strong></span><span id="combo-milestone" role="status"></span></div><div id="stamp-meter"><div class="aura" aria-hidden="true"></div><div id="combo-progress" role="progressbar" aria-labelledby="combo-label" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"></div><div class="bar-fx" aria-hidden="true"></div><div class="hit" aria-hidden="true"></div></div></div><div id="classic-script-tag" class="script-tag" lang="en"></div><div class="prompt-stage"><div class="prompt-center"><div id="glyph" class="stage" lang="ja"></div><div id="prompt-burst" class="stage-fx" aria-hidden="true"></div></div></div><div class="stacked-response"><div class="answer-label"><label for="answer">Reading in rōmaji</label><button type="button" id="romaji-info" aria-label="About rōmaji" aria-controls="romaji-help" aria-expanded="false">?</button></div><p id="romaji-help" hidden>Rōmaji is Japanese written with Latin letters. For か, type <b>ka</b> and press Space to submit.</p><form id="answer-form"><input id="answer" class="input" placeholder="Type the reading" autocorrect="off" enterkeyhint="done" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="submit" class="primary">Check</button></form><p id="feedback" role="status"></p><div class="bar"><button id="reveal">Show answer</button><span id="stats"></span></div></div></article><article id="trial-recap" class="practice-card practice-recap" hidden><p class="trial-caption">Time Trial · Basic Hiragana</p><h2 id="trial-finish" tabindex="-1">Round complete</h2><p id="trial-time"></p><p id="trial-result"></p><p id="trial-accuracy"></p><div class="bar"><button class="primary" id="trial-retry" type="button">Beat your best</button><button id="trial-back" type="button">Back to setup</button></div></article><details id="chart"><summary>Kana reference</summary><div id="reference"></div></details></section><footer class="notefoot"><span>Design preview · Illustrative history</span><details><summary>Design notes &amp; credits</summary><p>Home brings together the script picker and a suggested review. Progress combines weekly activity, practice history and the kana chart.</p><p>The review screens explore bounded practice and a retry for missed readings. Practice data on the report is a fixed example. Device fonts are used for this offline comparison. No account is required.</p><p>Pattern references: <a href="https://help.coinbase.com/en/trading-and-funding/watchlist">Coinbase watchlists</a>, <a href="https://blog.duolingo.com/guide-to-duolingo-practice-hub/">Duolingo Practice Hub</a>, <a href="https://knowledge.wanikani.com/getting-started/first-reviews/">WaniKani reviews</a>, <a href="https://realkana.com/">Real Kana</a>, <a href="https://www.nngroup.com/articles/progressive-disclosure/">Jakob Nielsen on progressive disclosure</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">W3C on use of colour</a>.</p><details><summary>Typeface notice for Hibi artwork</summary><pre style="white-space:pre-wrap">This Font Software is licensed under the SIL Open Font License,
+</div></article></section><section id="drill" hidden><h1 id="drill-title">Reading practice</h1><article id="reading-card" class="practice-card"><div class="bar"><button id="back" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Back</button><div class="drill-meta"><span id="deck-size"></span><span id="trial-clock" aria-label="Elapsed time" hidden></span></div></div><div id="combo-meter" hidden><div class="combo-copy"><span><span id="combo-label">Combo</span> <strong id="combo-count">0</strong></span><span id="combo-milestone" role="status"></span></div><div id="stamp-meter"><div class="aura" aria-hidden="true"></div><div id="combo-progress" role="progressbar" aria-labelledby="combo-label" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"></div><div class="bar-fx" aria-hidden="true"></div><div class="hit" aria-hidden="true"></div></div></div><div id="classic-script-tag" class="script-tag-list" lang="en"></div><div class="prompt-stage"><div class="prompt-center"><div id="glyph" class="stage" lang="ja"></div><div id="prompt-burst" class="stage-fx" aria-hidden="true"></div></div></div><div class="stacked-response"><div class="answer-label"><label for="answer">Reading in rōmaji</label><button type="button" id="romaji-info" aria-label="About rōmaji" aria-controls="romaji-help" aria-expanded="false">?</button></div><p id="romaji-help" hidden>Rōmaji is Japanese written with Latin letters. For か, type <b>ka</b> and press Space to submit.</p><form id="answer-form"><input id="answer" class="input" placeholder="Type the reading" autocorrect="off" enterkeyhint="done" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="submit" class="primary">Check</button></form><p id="feedback" role="status"></p><div class="bar"><button id="reveal">Show answer</button><span id="stats"></span></div></div></article><article id="review-recap" class="practice-card practice-recap" hidden><h2 id="review-finish" tabindex="-1"></h2><p id="review-result"></p><div class="bar"><button class="primary" type="button" id="review-retry">Retry missed kana</button><button type="button" id="review-back">Back</button></div></article><article id="trial-recap" class="practice-card practice-recap" hidden><p class="trial-caption">Time Trial · Basic Hiragana</p><h2 id="trial-finish" tabindex="-1">Round complete</h2><p id="trial-time"></p><p id="trial-result"></p><p id="trial-accuracy"></p><div class="bar"><button class="primary" id="trial-retry" type="button">Beat your best</button><button id="trial-back" type="button">Back to setup</button></div></article><details id="chart"><summary>Kana reference</summary><div id="reference"></div></details></section><footer class="notefoot"><span>Design preview · Illustrative history</span><details><summary>Design notes &amp; credits</summary><p>Home brings together the script picker and a suggested review. Progress combines weekly activity, practice history and the kana chart.</p><p>The review screens explore bounded practice and a retry for missed readings. Practice data on the report is a fixed example. Device fonts are used for this offline comparison. No account is required.</p><p>Pattern references: <a href="https://help.coinbase.com/en/trading-and-funding/watchlist">Coinbase watchlists</a>, <a href="https://blog.duolingo.com/guide-to-duolingo-practice-hub/">Duolingo Practice Hub</a>, <a href="https://knowledge.wanikani.com/getting-started/first-reviews/">WaniKani reviews</a>, <a href="https://realkana.com/">Real Kana</a>, <a href="https://www.nngroup.com/articles/progressive-disclosure/">Jakob Nielsen on progressive disclosure</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">W3C on use of colour</a>.</p><details><summary>Typeface notice for Hibi artwork</summary><pre style="white-space:pre-wrap">This Font Software is licensed under the SIL Open Font License,
 Version 1.1.
 
 This license is copied below, and is also available with a FAQ at:
@@ -1214,6 +1224,7 @@ const trialRecordKey='hibi-comparison-time-trial:'+JSON.stringify(trialDeck);
 const savedTrial=read(trialRecordKey).milliseconds;
 let trialBest=Number.isFinite(savedTrial)&&savedTrial>=0?savedTrial:null;
 let trial=null,clockInterval=null;
+let review=null;
 
 function formatTime(milliseconds){
  const tenths=Math.floor(milliseconds/100);
@@ -1244,8 +1255,21 @@ function finishTrial(){
  byId('trial-finish').focus();
 }
 function message(text,error=false){feedback.textContent=text;feedback.className=error?'error':''}
+function finishReview(){
+ byId('reading-card').hidden=true;
+ byId('chart').hidden=true;
+ byId('review-recap').hidden=false;
+ byId('review-finish').textContent=(deck.length-review.misses.length)+' of '+deck.length+' correct first try';
+ byId('review-result').textContent=review.misses.length?'To revisit: '+review.misses.map(displayCard).join('　'):'You recalled every reading in this set.';
+ byId('review-retry').hidden=!review.misses.length;
+ byId('review-finish').focus();
+}
 function next(){
- if(trial){
+ if(review){
+  if(review.index===deck.length){finishReview();return;}
+  current=deck[review.index++];
+  byId('deck-size').textContent='Kana '+review.index+' of '+deck.length;
+ }else if(trial){
   current=bag.shift();
  }else{
   if(!bag.length)bag=deck.slice();
@@ -1253,7 +1277,6 @@ function next(){
   const due=queue.findIndex(q=>q.after<=total&&q.card!==current);
   current=due>=0?queue.splice(due,1)[0].card:bag.splice(i,1)[0];
  }
- byId('classic-script-tag').textContent=current[2];
  byId('glyph').classList.toggle('word-prompt',Boolean(current[3]));
  byId('glyph').textContent=displayCard(current);answer.value='';answer.disabled=false;answer.setAttribute('aria-invalid','false');missed=revealed=false;byId('reveal').textContent='Show answer';answer.focus();
 }
@@ -1474,6 +1497,7 @@ answerForm.onsubmit=event=>{
  if(revealed||!value)return;
  const matches=readings(current).includes(value);
  if(matches)pronounceCard(current);
+ if(review&&!matches){revealPracticeAnswer();return;}
  if(trial){
   if(matches){
    trial.solved++;
@@ -1508,7 +1532,21 @@ answer.oninput=event=>{
  }
  if(answer.getAttribute('aria-invalid')==='true'){answer.setAttribute('aria-invalid','false');message('')}
 };
-byId('reveal').onclick=()=>{if(revealed){message('');next();return}updateCombo(0);missed=true;score();revealed=true;message(readingFeedback(current));answer.disabled=true;byId('reveal').textContent='Next kana';byId('reveal').focus()};
+function revealPracticeAnswer(){
+ updateCombo(0);
+ missed=true;
+ if(review)review.misses.push(current);
+ score();
+ revealed=true;
+ message(readingFeedback(current));
+ answer.disabled=true;
+ byId('reveal').textContent=review&&review.index===deck.length?'See recap':'Next kana';
+ byId('reveal').focus();
+}
+byId('reveal').onclick=()=>{
+ if(revealed){message('');next();return;}
+ revealPracticeAnswer();
+};
 function referenceGroup(label){
  const section=document.createElement('details'), heading=document.createElement('summary');
  heading.textContent=label;
@@ -1569,7 +1607,18 @@ byId('start').onclick=()=>{
  if(!deck.length)return;
  openDrill();
 };
+function renderDeckScriptTags(container,cards){
+ const names=new Set(cards.map(card=>card[2]));
+ container.replaceChildren(...['Hiragana','Katakana','Kanji'].filter(name=>names.has(name)).map(name=>{
+  const tag=document.createElement('span');
+  tag.className='script-tag';
+  tag.textContent=name;
+  return tag;
+ }));
+}
+
 function openDrill(timed=false){
+ renderDeckScriptTags(byId('classic-script-tag'),deck);
  if(!timed)prepareComboAudio();
  clearInterval(clockInterval);
  trial=timed?{solved:0,firstTry:0,missed:new Set(),started:0}:null;
@@ -1579,6 +1628,7 @@ function openDrill(timed=false){
  comboMeter.hidden=timed;
  updateCombo(0);
  byId('trial-recap').hidden=true;
+ byId('review-recap').hidden=true;
  byId('reveal').hidden=timed;
  byId('drill-title').textContent=timed?'Time Trial':'Reading practice';
  const clock=byId('trial-clock');
@@ -1613,7 +1663,6 @@ byId('trial-start').onclick=startTrial;
 byId('trial-retry').onclick=startTrial;
 byId('trial-back').onclick=()=>showSetup();
 updateTrialBest();
-let reviewingFromProgress=false;
 function showSetup(destination=script){
  stopQuickRecall();
  if(pronunciationEnabled.checked)stopPronunciation();
@@ -1622,11 +1671,10 @@ function showSetup(destination=script){
  document.body.classList.remove('practicing');
  byId('drill').hidden=true;
  byId('setup').hidden=false;
- reviewingFromProgress=false;
+ review=null;
  selectSetupTab(destination);
  byId(destination).focus();
 }
-byId('back').onclick=()=>showSetup(reviewingFromProgress?'Progress':script);
 byId('home').onclick=()=>{
  showSetup();
  window.scrollTo(0,0);
@@ -1645,9 +1693,6 @@ const reviewDeck=['ぬ','め','ね','わ','シ','ツ'].map(character=>{
  return [kana,reading,name];
 });
 byId('review-kana').textContent=reviewDeck.map(displayCard).join('　');
-byId('review-start').onclick=()=>{
- reviewingFromProgress=true;deck=reviewDeck.slice();openDrill();
-};
 
 function renderLearningChart(){
  const grid=byId('chart-grid'), history=byId('chart-history');
@@ -1689,6 +1734,7 @@ function startQuickRecall(cards, review=false){
  }
  const limit=Number(byId('qr-size').value)||order.length;
  quick={cards:review?order:order.slice(0,limit),index:0,handsFree:byId('qr-mode').value==='hands-free',seconds:Number(byId('qr-seconds').value),revealSeconds:Number(byId('qr-reveal-seconds').value),got:0,missed:[],unrated:0};
+ renderDeckScriptTags(byId('qr-script-tag'),quick.cards);
  byId('setup').hidden=true;byId('quick-recall').hidden=false;byId('qr-recap').hidden=true;byId('qr-controls').hidden=false;
  window.scrollTo(0,0);showQuickPrompt();byId('qr-back').focus();
 }
@@ -1719,7 +1765,6 @@ function showQuickPrompt(){
  quick.revealed=false;
  byId('qr-position').textContent=(quick.index+1)+' of '+quick.cards.length;
  byId('qr-prompt').textContent=displayCard(quick.cards[quick.index]);
- byId('qr-script-tag').textContent=quick.cards[quick.index][2];
  byId('qr-prompt').classList.toggle('word-prompt',Boolean(quick.cards[quick.index][3]));
  byId('qr-reading').textContent='';
  byId('qr-next').textContent='Reveal reading';
@@ -1788,8 +1833,8 @@ if(location.hash==='#previews'){
   section.append(heading,frame);byId('layout-preview').append(section);
  }
 }
-</script><script>const dest=byId('concept-home'), finite=byId('finite'), shellNav=byId('mainnav');
-let round=null, route='Home';
+</script><script>const dest=byId('concept-home'), shellNav=byId('mainnav');
+let route='Home';
 const row=(sig,title,sub,action)=>`<button class="indexrow" data-do="${action}"><span class="sig" aria-hidden="true">${sig}</span><span><b>${title}</b><small>${sub}</small></span><span class="arrow" aria-hidden="true">↗</span></button>`;
 const action=(title,id,style='go')=>`<button class="${style}" data-do="${id}">${title}</button>`;
 const mountains=`<svg class="land" aria-hidden="true" viewBox="0 0 640 300" preserveAspectRatio="xMaxYMax slice"><circle cx="550" cy="78" r="40" fill="#c47566"/><path d="M200 300 Q355 120 395 155T510 130T675 105V300Z" fill="#644454"/><path d="M260 300 Q412 154 464 190T577 156T665 144V300Z" fill="#775462"/><path d="M340 310Q450 225 500 236T650 185" fill="none" stroke="#a27679" stroke-width="2"/><path d="M350 316Q451 238 505 248T656 197" fill="none" stroke="#a27679"/></svg>`;
@@ -1797,7 +1842,7 @@ function homeContent(){
  const count=selectedDeck().length;
  return `<h1>Study library</h1><div class="hybrid"><section aria-label="Choose your script"><div class="bookgrid">${['Hiragana','Katakana'].map((s,i)=>`<button class="deck" data-do="${s}"><span class="jp" lang="ja">${i?'ア':'あ'}</span><span><b>${s}</b><small>Characters & words</small></span><span aria-hidden="true">↗</span></button>`).join('')}</div>
  <div class="deck-summary"><span><b>${count}</b> items selected</span>${count?action('Practise selection','Classic'):action('Choose material','Material')}</div></section>
- <aside class="hero">${mountains}<div class="eyebrow">Suggested practice</div><h2>Revisit six kana</h2><p>Recall six readings you missed last time.</p>${action('Start review','Review')}</aside></div>
+ <aside class="hero">${mountains}<div class="eyebrow">Suggested practice</div><h2>Six-kana warm-up</h2><p>Practise a short mix of hiragana and katakana.</p>${action('Start warm-up','Review')}</aside></div>
  <section class="rowlist"><h2>More ways to practise</h2>${row('漢','Kanji','Explore characters and everyday words.','Kanji')+row('語','Vocabulary','Choose words by theme.','Words')+row('◷','Quick Recall','Read silently or aloud before the answer appears.','Quick')+row('速','Time Trial','Read all 46 basic hiragana against the clock.','Trial')}</section>`;
 }
 function weeklyReport(){
@@ -1805,13 +1850,13 @@ function weeklyReport(){
   return `<section class="paperbox" aria-label="Weekly activity"><div class="eyebrow">Practice activity · Mon–Sun</div><div class="metric"><b>40</b><span>items presented</span></div><div class="bars" role="img" aria-label="Items presented per day: Monday to Wednesday zero, Thursday ten, Friday zero, Saturday ten, Sunday twenty">${counts.map((n,i)=>`<div aria-hidden="true" class="colbar ${n?'':'empty'}" style="height:${n*4+1}px"><span>${n}</span><i>${days[i]}</i></div>`).join('')}</div><small>Includes typed, self-rated and hands-free practice.</small></section>`;
 }
 function markNav(name){route=name;for(const b of shellNav.querySelectorAll('button')){if(b.dataset.do===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
-function closeViews(){byId('kanji-round').hidden=true;showSetup();dest.hidden=true;finite.hidden=true;byId('material-nav').hidden=true;round=null}
+function closeViews(){byId('kanji-round').hidden=true;showSetup();dest.hidden=true;byId('material-nav').hidden=true}
 function homeView(){closeViews();byId('setup').hidden=true;dest.innerHTML=homeContent();dest.hidden=false;markNav('Home');window.scrollTo(0,0)}
 function openPage(id){
  const reportEntry=id.startsWith('History');if(reportEntry){const i=Number(id.slice(7));openPage('Progress');const item=document.querySelectorAll('.recent-practice li')[i];item.tabIndex=-1;item.focus();item.scrollIntoView({block:'center'});return}
  if(id==='Home'){homeView();return}
  closeViews();
- if(id==='Review'){beginReview(reviewDeck);return}
+ if(id==='Review'){beginReview(reviewDeck,'Home');return}
  if(id==='Progress'||id==='Settings'){selectSetupTab(id);markNav(id)}
  else{
  const target=['Hiragana','Katakana','Kanji'].includes(id)?id:script;
@@ -1824,16 +1869,24 @@ function openPage(id){
  }
  window.scrollTo(0,0);const heading=document.querySelector('#setup:not([hidden]) [role=tabpanel]:not([hidden]) h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
-function beginReview(cards){byId('setup').hidden=true;dest.hidden=true;finite.hidden=false;markNav('');round={cards:[...cards],index:0,misses:[]};drawRound()}
-function drawRound(){
- const {cards,index,misses}=round;
- if(index===cards.length){finite.innerHTML=`<div class="eyebrow">Review complete</div><h1>${cards.length-misses.length} of ${cards.length} correct first try</h1><p>${misses.length?'To revisit: '+misses.map(displayCard).join('　'):'You recalled every reading in this set.'}</p>${misses.length?action('Retry missed kana','Retry'):''} ${action('Back to progress','Progress','buttonlink')}`;finite.querySelector('button').focus();return}
- const card=cards[index];finite.innerHTML=`<div class="bar"><button data-do="Home">← Back</button><span>Review · ${index+1} of ${cards.length}</span></div><progress max="${cards.length}" value="${index}" aria-label="Items completed"></progress><div class="script-tag" lang="en">${card[2]}</div><div class="glyph" lang="ja">${displayCard(card)}</div><div class="stacked-response"><form id="finite-form"><label for="typed">Reading in rōmaji</label><input id="typed" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="go">Check reading</button></form><p id="flowtxt" role="status"></p></div>`;
- byId('typed').focus();byId('finite-form').onsubmit=e=>{e.preventDefault();const val=byId('typed').value.trim().toLowerCase();if(!val)return;const ok=val===card[1]||(card[1]==='shi'&&val==='si')||(card[1]==='tsu'&&val==='tu');if(!ok)misses.push(card);byId('finite-form').hidden=true;byId('flowtxt').textContent=(ok?'Correct. ':'The reading is ')+card[1]+'.';const next=document.createElement('button');next.className='go';next.textContent=index+1===cards.length?'See recap':'Next kana →';next.onclick=()=>{round.index++;drawRound()};finite.querySelector(".stacked-response").append(next);next.focus()}
+function beginReview(cards,origin){
+ closeViews();
+ markNav('');
+ deck=cards.slice();
+ review={index:0,misses:[],origin};
+ openDrill();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;if(b.dataset.do==='Retry'){beginReview(round.misses);return}openPage(b.dataset.do);if(route==='Home'&&!dest.hidden)dest.querySelector('h1').setAttribute('tabindex','-1');if(b.dataset.do==='Home')byId('home').focus()});
-byId('review-start').onclick=()=>openPage('Review');byId('home').onclick=homeView;
-byId('back').onclick=byId('qr-back').onclick=byId('trial-back').onclick=()=>openPage('Material');
+function leaveReview(){
+ const origin=review.origin;
+ openPage(origin);
+ (origin==='Home'?dest.querySelector('[data-do="Review"]'):byId('review-start')).focus();
+}
+byId('review-retry').onclick=()=>beginReview(review.misses,review.origin);
+byId('review-back').onclick=leaveReview;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;openPage(b.dataset.do);if(route==='Home'&&!dest.hidden)dest.querySelector('h1').setAttribute('tabindex','-1');if(b.dataset.do==='Home')byId('home').focus()});
+byId('review-start').onclick=()=>beginReview(reviewDeck,'Progress');byId('home').onclick=homeView;
+byId('back').onclick=()=>review?leaveReview():openPage('Material');
+byId('qr-back').onclick=byId('trial-back').onclick=()=>openPage('Material');
 byId('weekly-report').innerHTML=weeklyReport();
 homeView();
 </script><script src="data/kanji-starter.js"></script><script src="kanji.js"></script></body></html>
