@@ -443,6 +443,35 @@ button.kanji-collection:hover{background:var(--soft)}
 @media(forced-colors:active){
  .practice-card :is(#answer,#typed):focus{outline:1px solid Highlight!important;outline-offset:1px}
 }
+
+.home-sketch .script-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,18px)}
+.home-sketch .script-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:space-between;align-items:center;text-align:left;gap:8px;padding:clamp(9px,2.4vw,22px);border:1px solid var(--rule);border-radius:12px;background:var(--tile);color:var(--text);min-height:130px}
+.home-sketch .script-card:hover{background:var(--soft)}
+.script-card .script-glyph{grid-column:1/-1;color:var(--rust);font:500 clamp(31px,7vw,68px)/1.15 var(--kana-font)}
+.script-card .script-selection{grid-column:1/-1;color:var(--dim);font-size:clamp(11px,3vw,14px);line-height:1.3;font-variant-numeric:tabular-nums}
+.script-card strong{font-size:clamp(13px,3.8vw,18px)}
+.script-card .arrow{margin-right:2px;color:var(--rust);width:7px;height:7px}
+.home-sketch .practice-selection{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-block:16px 30px;padding:16px clamp(14px,3vw,26px);border:1px solid var(--rule);border-radius:12px;background:var(--soft)}
+.selection-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;color:var(--text);font-size:14px}
+.selection-total strong{font-size:clamp(28px,6vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.home-sketch .practice-selection .go{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding-inline:20px;background:#963d29;color:#fff5ea;white-space:nowrap}
+[data-theme=dark] .home-sketch .practice-selection .go{background:#a0442e;color:#fff5ea}
+.home-sketch .practice-selection .go:hover{background:#813521}
+.home-sketch .selection-mode{color:var(--dim);font-size:13px;font-weight:650;margin-bottom:7px}
+.home-sketch .hero{margin-top:0;min-height:230px}
+.home-sketch .hero h2{max-width:none}
+.home-sketch .hero p{max-width:none}
+.home-sketch .hero .go{min-height:44px}
+.home-sketch .practice-first .practice-selection{margin-block:0 16px}
+.home-sketch .practice-first .script-grid{margin-bottom:30px}
+.home-sketch .practice-first .selection-total strong{font-size:clamp(34px,7vw,52px)}
+@media(min-width:551px){.home-sketch .script-card .script-glyph{margin-bottom:12px}}
+@media(max-width:550px){
+ .home-sketch .script-card .arrow{display:none}
+ .home-sketch .practice-selection{flex-direction:column;align-items:stretch;gap:12px}
+ .home-sketch .hero{min-height:186px}
+ .home-sketch .hero h2{font-size:32px}
+}
 </style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
@@ -1839,11 +1868,20 @@ const row=(sig,title,sub,action)=>`<button class="indexrow" data-do="${action}">
 const action=(title,id,style='go')=>`<button class="${style}" data-do="${id}">${title}</button>`;
 const mountains=`<svg class="land" aria-hidden="true" viewBox="0 0 640 300" preserveAspectRatio="xMaxYMax slice"><circle cx="550" cy="78" r="40" fill="#c47566"/><path d="M200 300 Q355 120 395 155T510 130T675 105V300Z" fill="#644454"/><path d="M260 300 Q412 154 464 190T577 156T665 144V300Z" fill="#775462"/><path d="M340 310Q450 225 500 236T650 185" fill="none" stroke="#a27679" stroke-width="2"/><path d="M350 316Q451 238 505 248T656 197" fill="none" stroke="#a27679"/></svg>`;
 function homeContent(){
- const count=selectedDeck().length;
- return `<h1>Study library</h1><div class="hybrid"><section aria-label="Choose your script"><div class="bookgrid">${['Hiragana','Katakana'].map((s,i)=>`<button class="deck" data-do="${s}"><span class="jp" lang="ja">${i?'ア':'あ'}</span><span><b>${s}</b><small>Characters & words</small></span><span aria-hidden="true">↗</span></button>`).join('')}</div>
- <div class="deck-summary"><span><b>${count}</b> items selected</span>${count?action('Practise selection','Classic'):action('Choose material','Material')}</div></section>
- <aside class="hero">${mountains}<div class="eyebrow">Suggested practice</div><h2>Six-kana warm-up</h2><p>Practise a short mix of hiragana and katakana.</p>${action('Start warm-up','Review')}</aside></div>
- <section class="rowlist"><h2>More ways to practise</h2>${row('漢','Kanji','Explore characters and everyday words.','Kanji')+row('語','Vocabulary','Choose words by theme.','Words')+row('◷','Quick Recall','Read silently or aloud before the answer appears.','Quick')+row('速','Time Trial','Read all 46 basic hiragana against the clock.','Trial')}</section>`;
+ const selectedCards=selectedDeck();
+ const count=selectedCards.length;
+ const scriptCards=[['Hiragana','あ'],['Katakana','ア'],['Kanji','漢']];
+ const library=`<section class="script-grid" aria-label="Study scripts">${scriptCards.map(([name,character])=>
+  `<button class="script-card" data-do="${name}"><span class="script-glyph" lang="ja" aria-hidden="true">${character}</span><strong>${name}</strong><span class="arrow" aria-hidden="true"></span>${`<span class="script-selection">${name==='Kanji'?'Separate practice':selectedCards.filter(card=>card[2]===name).length+' selected'}</span>`}</button>`).join('')}</section>`;
+ const cta=count?'Practise selection':'Choose kana';
+ const primary=action(cta,count?'Classic':'Material');
+ const selection=`<section class="practice-selection" aria-label="Current kana selection"><div>
+  <div class="selection-mode">Your practice deck</div>
+  <div class="selection-total"><strong>${count}</strong> <span>kana items selected</span></div>
+  </div>${primary}</section>`;
+ return `<div class="home-sketch"><h1>Study library</h1><div class="practice-first">${selection}${library}</div>
+ <aside class="hero">${mountains}<div class="eyebrow">Suggested practice</div><h2>Six-kana warm-up</h2><p>Practise a short mix of hiragana and katakana.</p>${action('Start warm-up','Review')}</aside>
+ <section class="rowlist"><h2>More ways to practise</h2>${row('語','Vocabulary','Choose words by theme.','Words')+row('◷','Quick Recall','Read silently or aloud before the answer appears.','Quick')+row('速','Time Trial','Read all 46 basic hiragana against the clock.','Trial')}</section></div>`;
 }
 function weeklyReport(){
  const counts=[0,0,0,10,0,10,20],days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
