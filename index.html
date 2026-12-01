@@ -392,9 +392,6 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
 #qr-timing progress{max-width:100%}
 @media(max-height:550px){.practice-card #qr-prompt,.practice-card .glyph,.practice-card:not(.reading-practice) .prompt-stage{min-height:100px}}
 
-#kanji-browser{margin-top:var(--page-gap)}
-.kanji-entry .deck{min-width:0}
-.kanji-entry .deck .jp{font-family:var(--kana-font)}
 #kanji-browser .explore-controls{margin-bottom:16px}
 #kanji-groups details{border-top:1px solid var(--rule);padding:8px 0}
 #kanji-groups summary{cursor:pointer;padding:12px 0}
@@ -416,7 +413,29 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
 .kanji-choices button{min-width:0;min-height:48px;overflow-wrap:anywhere}
 .kanji-choices .kanji-correct{border-color:var(--practice-ink);color:var(--practice-ink);font-weight:700;opacity:1}
 .kanji-credit{font-size:.875rem;color:var(--muted)}
-@media(max-width:480px){.kanji-entry{grid-template-columns:1fr}.kanji-entry .deck{gap:10px}.kanji-entry .jp{font-size:36px}}
+
+
+.kanji-feature,.kanji-collection{display:flex;align-items:center;gap:16px;border:1px solid var(--rule);border-radius:12px;color:var(--text);text-align:left}
+.kanji-feature{align-items:flex-start;padding:clamp(20px,4vw,36px);background:var(--soft)}
+.kanji-feature h2{margin:4px 0 8px;font:400 clamp(29px,4vw,42px)/1.1 Georgia,serif}
+.kanji-feature p{margin:0 0 12px;color:var(--dim)}
+.kanji-feature .kanji-tile-icon{background:var(--tile);width:48px;height:48px}
+.kanji-tile-icon svg{width:24px;height:24px}
+.kanji-availability{display:inline-block;color:var(--dim);font-size:.875rem}
+#kanji-practise-title{margin:28px 0 12px;font:600 24px/1.2 Georgia,serif}
+.kanji-collections{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.kanji-collection{width:100%;padding:12px 16px;background:var(--tile)}
+button.kanji-collection:hover{background:var(--soft)}
+.kanji-tile-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:8px;background:var(--soft);color:var(--practice-ink)}
+.kanji-tile-copy{display:grid;gap:2px;flex:1}
+.kanji-tile-copy>span{font-size:.875rem;color:var(--dim)}
+.kanji-unavailable .kanji-chevron{opacity:.5}
+.kanji-chevron{flex:none;width:9px;height:9px;margin-inline:4px;border-block-start:1.5px solid currentColor;border-inline-end:1.5px solid currentColor;transform:rotate(45deg)}
+#kanji-browser .kanji-collection-intro{margin:16px 0 24px}
+.kanji-collection-intro p{margin:6px 0 0;color:var(--dim)}
+.kanji-exercise{margin:0!important}
+.kanji-exercise label{margin:0}
+@media(max-width:480px){.kanji-feature,.kanji-collection{gap:12px}.kanji-exercise{width:100%}.kanji-exercise select{max-width:100%}}
 </style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
@@ -439,20 +458,35 @@ body[data-layout="1"] #theme{margin-top:auto;margin-bottom:20px}
 <label>Round size <select id="qr-size"><option>10</option><option>20</option><option value="all">Full selection</option></select></label>
 <button id="qr-start" type="button">Start Quick Recall</button></div></details>
 </details></div><div id="kanji-panel" role="tabpanel" aria-labelledby="Kanji" hidden>
+ <div id="kanji-landing">
  <div class="script-intro"><span class="kanji-icon" lang="ja" aria-hidden="true">漢</span><div><h1 class="setup-title">Kanji</h1><p>Explore characters and practise them in everyday words.</p></div></div>
- <div class="bookgrid kanji-entry">
-  <button class="deck" id="kanji-open"><span class="jp" lang="ja">学</span><span><b>Independent practice</b><small>Choose characters and start a round</small></span></button>
-  <div class="deck"><span class="jp" lang="ja">道</span><span><b>Guided learning</b><small>Planned</small></span></div>
+  <section class="kanji-feature" aria-labelledby="kanji-feature-title">
+   <span class="kanji-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9m0 3c-6 0-8-4-8-8 5 0 8 3 8 8zm0-3c0-5 3-8 8-8 0 5-3 8-8 8z"/></svg></span>
+   <div><p class="eyebrow">Recommended for beginners</p><h2 id="kanji-feature-title">Learning path</h2>
+   <p>Build your knowledge step by step, from simple characters to everyday vocabulary.</p>
+   <span class="kanji-availability">Coming soon</span></div>
+  </section>
+  <h2 id="kanji-practise-title">Practise your way</h2>
+  <ul class="kanji-collections" aria-labelledby="kanji-practise-title">
+   <li><button type="button" class="kanji-collection" data-kanji-collection="frequency"><span class="kanji-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V13m5 6V10m5 9V7m5 12V4"/></svg></span><span class="kanji-tile-copy"><strong>Frequency</strong><span>Learn the most commonly used Kanji.</span></span><span class="kanji-chevron" aria-hidden="true"></span></button></li>
+   <li><div class="kanji-collection kanji-unavailable"><span class="kanji-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 15h4V11h5V7h5V3"/></svg></span><span class="kanji-tile-copy"><strong>JLPT</strong><span>Practise by estimated N5–N1 levels.</span><small class="kanji-availability">Coming later</small></span><span class="kanji-chevron" aria-hidden="true"></span></div></li>
+   <li><button type="button" class="kanji-collection" data-kanji-collection="grade"><span class="kanji-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5zm4 3v5c3 2 7 2 10 0v-5"/></svg></span><span class="kanji-tile-copy"><strong>School grades</strong><span>Follow the Japanese education system.</span></span><span class="kanji-chevron" aria-hidden="true"></span></button></li>
+   <li><div class="kanji-collection kanji-unavailable"><span class="kanji-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg></span><span class="kanji-tile-copy"><strong>Components</strong><span>Understand the building blocks of Kanji.</span><small class="kanji-availability">Coming later</small></span><span class="kanji-chevron" aria-hidden="true"></span></div></li>
+   <li><button type="button" class="kanji-collection" data-kanji-collection="theme"><span class="kanji-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2 2h9v10H3z"/></svg></span><span class="kanji-tile-copy"><strong>Themes</strong><span>Numbers, time, travel, food and more.</span></span><span class="kanji-chevron" aria-hidden="true"></span></button></li>
+   <li><button type="button" class="kanji-collection" data-kanji-collection="custom"><span class="kanji-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6M4 5h8M4 20h16"/></svg></span><span class="kanji-tile-copy"><strong>Custom selection</strong><span>Create your own practice session.</span></span><span class="kanji-chevron" aria-hidden="true"></span></button></li>
+  </ul>
  </div>
- <section id="kanji-browser" hidden>
+ <section id="kanji-browser" aria-labelledby="kanji-collection-title" hidden>
+  <button type="button" id="kanji-back">← Back to Kanji</button>
+  <div class="kanji-collection-intro"><h1 id="kanji-collection-title" class="setup-title" tabindex="-1"></h1><p id="kanji-collection-description"></p></div>
   <div class="session-bar"><div><strong id="kanji-count" role="status">0 selected</strong><p>Practise up to 10 prompts per round.</p></div>
-   <div><label for="kanji-task">Exercise</label> <select id="kanji-task"><option value="meaning">Character meaning</option><option value="reading">Word reading</option><option value="vocabulary">Word meaning</option></select> <button class="primary" id="kanji-start" disabled>Practise</button></div>
+   <div class="explore-controls kanji-exercise"><label for="kanji-task">Exercise</label> <select id="kanji-task"><option value="meaning">Character meaning</option><option value="reading">Word reading</option><option value="vocabulary">Word meaning</option></select> <button class="primary" id="kanji-start" disabled>Practise</button></div>
   </div>
-  <div class="explore-controls"><label>Browse by <select id="kanji-group"><option value="theme">Theme</option><option value="grade">School grade</option><option value="frequency">Frequency</option><option value="jlpt" disabled>JLPT estimates · pending review</option></select></label><button id="kanji-all">Select all</button></div>
+  <div class="explore-controls"><label id="kanji-group-control">Browse by <select id="kanji-group"><option value="theme">Theme</option><option value="grade">School grade</option><option value="frequency">Frequency</option></select></label><button id="kanji-all">Select all</button></div>
   <div id="kanji-groups"></div>
   <section id="kanji-detail" class="paperbox" hidden aria-labelledby="kanji-detail-title"></section>
+  <p class="kanji-credit"><a href="THIRD_PARTY_NOTICES.md#kanji-phase-1">KANJIDIC2 and JMdict · EDRDG · Sources and licences</a></p>
  </section>
- <p class="kanji-credit"><a href="THIRD_PARTY_NOTICES.md#kanji-phase-1">KANJIDIC2 and JMdict · EDRDG · Sources and licences</a></p>
 </div>
 <div id="progress-panel" role="tabpanel" aria-labelledby="Progress" hidden>
 <h1 class="setup-title">Progress</h1>

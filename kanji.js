@@ -4,6 +4,8 @@
  const {characters,words}=window.hibiKanji;
  const selectedKanji=new Set();
  const browser=byId('kanji-browser');
+ const landing=byId('kanji-landing');
+ let activeCollection;
  const groupPicker=byId('kanji-group');
  const list=byId('kanji-groups');
  const detail=byId('kanji-detail');
@@ -111,13 +113,13 @@
  function drawPrompt(){
   const {items,index,correct,kind}=session;
   if(index===items.length){
-   practice.innerHTML='<div class="stacked-response"><h2 tabindex="-1">Round complete</h2><p></p><button class="primary" data-do="Kanji">Back to Kanji</button>'+credit+'</div>';
+   practice.innerHTML='<div class="stacked-response"><h2 tabindex="-1">Round complete</h2><p></p><button class="primary" data-kanji-resume>Back to selection</button>'+credit+'</div>';
    practice.querySelector('p').textContent=correct+' of '+items.length+' correct';
    practice.querySelector('h2').focus();
    return;
   }
   const prompt=items[index];
-  practice.innerHTML='<div class="bar"><button data-do="Kanji">← Back</button><span></span></div><div class="glyph kanji-prompt" lang="ja"></div><div class="stacked-response"><h2 tabindex="-1"></h2><p class="kanji-context"></p><div class="kanji-choices"></div><p role="status"></p><button class="primary kanji-next" hidden>Next</button>'+credit+'</div>';
+  practice.innerHTML='<div class="bar"><button data-kanji-resume>← Back</button><span></span></div><div class="glyph kanji-prompt" lang="ja"></div><div class="stacked-response"><h2 tabindex="-1"></h2><p class="kanji-context"></p><div class="kanji-choices"></div><p role="status"></p><button class="primary kanji-next" hidden>Next</button>'+credit+'</div>';
   practice.querySelector('.bar span').textContent=(index+1)+' of '+items.length;
   practice.querySelector('.kanji-prompt').textContent=prompt.literal;
   practice.querySelector('h2').textContent=kind==='reading'?'Choose the reading':'Choose the meaning';
@@ -150,8 +152,37 @@
   practice.querySelector('h2').focus();
  }
 
- byId('kanji-open').onclick=()=>{browser.hidden=false;groupPicker.focus()};
- groupPicker.onchange=renderGroups;
+ function openCollection(card){
+  activeCollection=card;
+  const collection=card.dataset.kanjiCollection;
+  if(collection!=='custom')groupPicker.value=collection;
+  byId('kanji-group-control').hidden=collection!=='custom';
+  byId('kanji-collection-title').textContent=card.querySelector('strong').textContent;
+  byId('kanji-collection-description').textContent=card.querySelector('.kanji-tile-copy>span').textContent;
+  landing.hidden=true;
+  browser.hidden=false;
+  detail.hidden=true;
+  renderGroups();
+  byId('kanji-collection-title').focus();
+  window.scrollTo(0,0);
+ }
+
+ function showLanding(){
+  browser.hidden=true;
+  landing.hidden=false;
+ }
+
+ for(const card of landing.querySelectorAll('[data-kanji-collection]')){
+  card.onclick=()=>openCollection(card);
+ }
+ byId('Kanji').addEventListener('click',showLanding);
+ byId('kanji-back').onclick=()=>{showLanding();activeCollection.focus()};
+ practice.addEventListener('click',event=>{
+  if(!event.target.closest('[data-kanji-resume]'))return;
+  openPage('Kanji');
+  openCollection(activeCollection);
+ });
+ groupPicker.onchange=()=>{detail.hidden=true;renderGroups()};
  byId('kanji-all').onclick=()=>setSelected(characters.map(c=>c.id),selectedKanji.size!==characters.length);
  byId('kanji-start').onclick=()=>{
   const kind=byId('kanji-task').value;
@@ -171,5 +202,4 @@
   window.scrollTo(0,0);
   drawPrompt();
  };
- renderGroups();
 }

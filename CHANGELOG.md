@@ -1,5 +1,10 @@
 # Changelog
 
+## Kanji navigation review
+
+- Added the featured Learning path and direct collection navigation.
+- Moved selection and practice controls into collection views and retained the shared selection between them.
+
 ## Kanji Phase 1 preview
 
 - Added 100 starter characters and 200 word cards across seven themes.
