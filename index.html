@@ -413,6 +413,29 @@ button.kanji-collection:hover{background:var(--soft)}
 @media(prefers-reduced-motion:reduce){.aura,.bar-fx,.hit,.stage-fx{display:none}.tile.latest{box-shadow:none}}
 [data-combo-effects=off] .correct-mark{animation:none}
 [data-combo-effects=off] #combo-progress .tile.latest{box-shadow:none}
+
+/* A compact script label above the current prompt. */
+[data-script-tags=on] :is([data-script-tag],#kanji-round .kanji-prompt){
+ position:relative;
+ padding-block-start:32px;
+}
+[data-script-tags=on] :is([data-script-tag],#kanji-round .kanji-prompt)::before{
+ content:attr(data-script-tag);
+ position:absolute;
+ top:8px;
+ left:50%;
+ transform:translateX(-50%);
+ padding:2px 9px;
+ border:1px solid var(--practice-border);
+ border-radius:999px;
+ background:var(--practice-surface);
+ color:var(--practice-muted);
+ font:500 .75rem/1.35 system-ui,sans-serif;
+ white-space:nowrap;
+ z-index:2;
+ pointer-events:none;
+}
+[data-script-tags=on] #kanji-round .kanji-prompt::before{content:"Kanji"}
 </style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
@@ -477,7 +500,7 @@ button.kanji-collection:hover{background:var(--soft)}
 <li><strong>Classic · Basic Hiragana</strong><span>Today · 16 of 20 correct first try</span></li>
 <li><strong>Quick Recall · Mixed kana</strong><span>Yesterday · 8 recalled, 2 to revisit (self-assessed)</span></li>
 <li><strong>Quick Recall · Hands-free Katakana</strong><span>3 days ago · 10 items seen</span></li>
-</ul></section></div><div id="settings-panel" role="tabpanel" aria-labelledby="Settings" hidden><div class="script-intro"><span class="settings-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 3v6m9 0v6M6 15v6"/></svg></span><div><h1 class="setup-title">Settings</h1><p>Adjust how you practise.</p></div></div><fieldset class="font-options" id="kana-font" aria-describedby="font-description"><legend>Kana font</legend><p class="setting-description" id="font-description">Choose how kana look in the selection cards and practice prompts.</p><div class="font-cards"><label class="font-card" data-preview="gothic"><input type="radio" name="kana-font" value="gothic"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Gothic</strong><small>Screen</small></label><label class="font-card" data-preview="textbook"><input type="radio" name="kana-font" value="textbook"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Kyōkasho</strong><small>Textbook</small></label><label class="font-card" data-preview="mincho"><input type="radio" name="kana-font" value="mincho"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Minchō</strong><small>Print</small></label></div></fieldset><fieldset class="font-options" aria-describedby="reference-description"><legend>Kana reference</legend><p class="setting-description" id="reference-description">Look up readings for your selected kana during a drill, grouped by script and category.</p><label class="reference-option"><input id="reference-enabled" type="checkbox">Show kana reference during practice</label></fieldset><fieldset class="font-options" aria-describedby="timer-description"><legend>Time Trial</legend><p class="setting-description" id="timer-description">Your finish time always appears in the recap.</p><label class="reference-option"><input id="trial-timer-enabled" type="checkbox">Show the live timer</label></fieldset><fieldset class="font-options" aria-describedby="combo-effects-description"><legend>Visual effects</legend><p class="setting-description" id="combo-effects-description">Choose what to show during Classic practice.</p><label class="reference-option"><input id="combo-bar-enabled" type="checkbox">Show Ink Stamps bar</label><label class="reference-option"><input id="combo-effects-enabled" type="checkbox">Show sparkles and combo animations</label></fieldset><fieldset class="font-options" id="sound-settings" aria-describedby="sound-description"><legend>Sound</legend><p class="setting-description" id="sound-description">Play a short chime when you reach a combo milestone in regular practice.</p><label class="reference-option"><input id="combo-sound-enabled" type="checkbox">Play combo sounds</label></fieldset><fieldset class="font-options" aria-describedby="pronunciation-description"><legend>Pronunciation</legend><p class="setting-description" id="pronunciation-description">Hear the Japanese pronunciation after a correct answer.</p><label class="reference-option"><input id="pronunciation-enabled" type="checkbox">Read correct answers aloud</label><p class="setting-description" id="pronunciation-status" role="status" hidden></p></fieldset></div></section>
+</ul></section></div><div id="settings-panel" role="tabpanel" aria-labelledby="Settings" hidden><div class="script-intro"><span class="settings-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 3v6m9 0v6M6 15v6"/></svg></span><div><h1 class="setup-title">Settings</h1><p>Adjust how you practise.</p></div></div><fieldset class="font-options" id="kana-font" aria-describedby="font-description"><legend>Kana font</legend><p class="setting-description" id="font-description">Choose how kana look in the selection cards and practice prompts.</p><div class="font-cards"><label class="font-card" data-preview="gothic"><input type="radio" name="kana-font" value="gothic"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Gothic</strong><small>Screen</small></label><label class="font-card" data-preview="textbook"><input type="radio" name="kana-font" value="textbook"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Kyōkasho</strong><small>Textbook</small></label><label class="font-card" data-preview="mincho"><input type="radio" name="kana-font" value="mincho"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Minchō</strong><small>Print</small></label></div></fieldset><fieldset class="font-options" aria-describedby="reference-description"><legend>Kana reference</legend><p class="setting-description" id="reference-description">Look up readings for your selected kana during a drill, grouped by script and category.</p><label class="reference-option"><input id="reference-enabled" type="checkbox">Show kana reference during practice</label></fieldset><fieldset class="font-options" aria-describedby="timer-description"><legend>Time Trial</legend><p class="setting-description" id="timer-description">Your finish time always appears in the recap.</p><label class="reference-option"><input id="trial-timer-enabled" type="checkbox">Show the live timer</label></fieldset><fieldset class="font-options" aria-describedby="combo-effects-description"><legend>Practice display</legend><p class="setting-description" id="combo-effects-description">Choose what to show on practice cards.</p><label class="reference-option"><input id="script-tags-enabled" type="checkbox">Show script tags</label><label class="reference-option"><input id="combo-bar-enabled" type="checkbox">Show Ink Stamps bar</label><label class="reference-option"><input id="combo-effects-enabled" type="checkbox">Show sparkles and combo animations</label></fieldset><fieldset class="font-options" id="sound-settings" aria-describedby="sound-description"><legend>Sound</legend><p class="setting-description" id="sound-description">Play a short chime when you reach a combo milestone in regular practice.</p><label class="reference-option"><input id="combo-sound-enabled" type="checkbox">Play combo sounds</label></fieldset><fieldset class="font-options" aria-describedby="pronunciation-description"><legend>Pronunciation</legend><p class="setting-description" id="pronunciation-description">Hear the Japanese pronunciation after a correct answer.</p><label class="reference-option"><input id="pronunciation-enabled" type="checkbox">Read correct answers aloud</label><p class="setting-description" id="pronunciation-status" role="status" hidden></p></fieldset></div></section>
 <section id="quick-recall" hidden aria-label="Quick Recall"><article class="practice-card"><div class="bar"><button id="qr-back">← Back</button><span>Quick Recall · <span id="qr-position"></span></span></div>
 <div id="qr-prompt" class="stage" lang="ja" tabindex="-1"></div>
 <div class="stacked-response"><p id="qr-reading" role="status"></p><div id="qr-timing"><progress id="qr-progress" aria-label="Time remaining"></progress> <span id="qr-clock" aria-hidden="true"></span></div>
@@ -898,6 +921,14 @@ trialTimerEnabled.onchange=save;
 const comboSoundEnabled=byId('combo-sound-enabled');
 comboSoundEnabled.checked=prefs.comboSoundEnabled===true;
 comboSoundEnabled.onchange=save;
+const scriptTagsEnabled=byId('script-tags-enabled');
+scriptTagsEnabled.checked=prefs.scriptTagsEnabled!==false;
+function syncScriptTags(){
+ document.documentElement.dataset.scriptTags=scriptTagsEnabled.checked?'on':'off';
+}
+scriptTagsEnabled.onchange=()=>{syncScriptTags();save()};
+syncScriptTags();
+
 const comboBarEnabled=byId('combo-bar-enabled');
 comboBarEnabled.checked=prefs.comboBarEnabled!==false;
 const comboEffectsEnabled=byId('combo-effects-enabled');
@@ -974,7 +1005,7 @@ initialFont.checked=true;
 document.documentElement.dataset.font=initialFont.value;
 fontPicker.onchange=event=>{document.documentElement.dataset.font=event.target.value;save()};
 
-function save(){try{localStorage.setItem('hibiDesignComparison',JSON.stringify({script,words:Object.fromEntries(scripts.map(name=>[name,[...selectedWords[name]]])),referenceEnabled:referenceEnabled.checked,trialTimerEnabled:trialTimerEnabled.checked,comboSoundEnabled:comboSoundEnabled.checked,comboEffectsEnabled:comboEffectsEnabled.checked,comboBarEnabled:comboBarEnabled.checked,pronunciationEnabled:pronunciationEnabled.checked,font:document.documentElement.dataset.font,theme:document.documentElement.dataset.theme,...Object.fromEntries(scripts.map(s=>[s,[...selected[s]]]))}))}catch{}}
+function save(){try{localStorage.setItem('hibiDesignComparison',JSON.stringify({script,words:Object.fromEntries(scripts.map(name=>[name,[...selectedWords[name]]])),referenceEnabled:referenceEnabled.checked,trialTimerEnabled:trialTimerEnabled.checked,comboSoundEnabled:comboSoundEnabled.checked,comboEffectsEnabled:comboEffectsEnabled.checked,comboBarEnabled:comboBarEnabled.checked,scriptTagsEnabled:scriptTagsEnabled.checked,pronunciationEnabled:pronunciationEnabled.checked,font:document.documentElement.dataset.font,theme:document.documentElement.dataset.theme,...Object.fromEntries(scripts.map(s=>[s,[...selected[s]]]))}))}catch{}}
 function theme(value){document.documentElement.dataset.theme=value;const button=byId('theme');const label=value==='dark'?'Switch to light mode':'Switch to dark mode';button.setAttribute('aria-label',label);button.title=label}
 theme(prefs.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 byId('theme').onclick=()=>{theme(document.documentElement.dataset.theme==='dark'?'light':'dark');save()};
@@ -1225,6 +1256,7 @@ function next(){
   const due=queue.findIndex(q=>q.after<=total&&q.card!==current);
   current=due>=0?queue.splice(due,1)[0].card:bag.splice(i,1)[0];
  }
+ byId('glyph').closest('.prompt-stage').dataset.scriptTag=current[2];
  byId('glyph').classList.toggle('word-prompt',Boolean(current[3]));
  byId('glyph').textContent=displayCard(current);answer.value='';answer.disabled=false;answer.setAttribute('aria-invalid','false');missed=revealed=false;byId('reveal').textContent='Show answer';answer.focus();
 }
@@ -1690,6 +1722,7 @@ function showQuickPrompt(){
  quick.revealed=false;
  byId('qr-position').textContent=(quick.index+1)+' of '+quick.cards.length;
  byId('qr-prompt').textContent=displayCard(quick.cards[quick.index]);
+ byId('qr-prompt').dataset.scriptTag=quick.cards[quick.index][2];
  byId('qr-prompt').classList.toggle('word-prompt',Boolean(quick.cards[quick.index][3]));
  byId('qr-reading').textContent='';
  byId('qr-next').textContent='Reveal reading';
@@ -1720,6 +1753,7 @@ function advanceQuick(rating){
   showQuickPrompt();if(needsFocus)byId('qr-next').focus();
   return;
  }
+ delete byId('qr-prompt').dataset.scriptTag;
  byId('qr-prompt').textContent='';byId('qr-reading').textContent='';
  byId('qr-timing').hidden=byId('qr-controls').hidden=true;
  byId('qr-recap').hidden=false;
@@ -1797,7 +1831,7 @@ function beginReview(cards){byId('setup').hidden=true;dest.hidden=true;finite.hi
 function drawRound(){
  const {cards,index,misses}=round;
  if(index===cards.length){finite.innerHTML=`<div class="eyebrow">Review complete</div><h1>${cards.length-misses.length} of ${cards.length} correct first try</h1><p>${misses.length?'To revisit: '+misses.map(displayCard).join('　'):'You recalled every reading in this set.'}</p>${misses.length?action('Retry missed kana','Retry'):''} ${action('Back to progress','Progress','buttonlink')}`;finite.querySelector('button').focus();return}
- const card=cards[index];finite.innerHTML=`<div class="bar"><button data-do="Home">← Back</button><span>Review · ${index+1} of ${cards.length}</span></div><progress max="${cards.length}" value="${index}" aria-label="Items completed"></progress><div class="glyph" lang="ja">${displayCard(card)}</div><div class="stacked-response"><form id="finite-form"><label for="typed">Reading in rōmaji</label><input id="typed" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="go">Check reading</button></form><p id="flowtxt" role="status"></p></div>`;
+ const card=cards[index];finite.innerHTML=`<div class="bar"><button data-do="Home">← Back</button><span>Review · ${index+1} of ${cards.length}</span></div><progress max="${cards.length}" value="${index}" aria-label="Items completed"></progress><div class="glyph" lang="ja" data-script-tag="${card[2]}">${displayCard(card)}</div><div class="stacked-response"><form id="finite-form"><label for="typed">Reading in rōmaji</label><input id="typed" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="go">Check reading</button></form><p id="flowtxt" role="status"></p></div>`;
  byId('typed').focus();byId('finite-form').onsubmit=e=>{e.preventDefault();const val=byId('typed').value.trim().toLowerCase();if(!val)return;const ok=val===card[1]||(card[1]==='shi'&&val==='si')||(card[1]==='tsu'&&val==='tu');if(!ok)misses.push(card);byId('finite-form').hidden=true;byId('flowtxt').textContent=(ok?'Correct. ':'The reading is ')+card[1]+'.';const next=document.createElement('button');next.className='go';next.textContent=index+1===cards.length?'See recap':'Next kana →';next.onclick=()=>{round.index++;drawRound()};finite.querySelector(".stacked-response").append(next);next.focus()}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;if(b.dataset.do==='Retry'){beginReview(round.misses);return}openPage(b.dataset.do);if(route==='Home'&&!dest.hidden)dest.querySelector('h1').setAttribute('tabindex','-1');if(b.dataset.do==='Home')byId('home').focus()});
