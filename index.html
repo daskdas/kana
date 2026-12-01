@@ -411,6 +411,8 @@ button.kanji-collection:hover{background:var(--soft)}
 .kana-cross{position:absolute;width:150px;height:3px;border-radius:50%;background:#ffc578;box-shadow:0 0 12px #eb844f;animation:kana-cross .78s ease-out both}
 @keyframes kana-cross{0%{opacity:0;transform:rotate(var(--angle)) scaleX(.24)}22%{opacity:.95;transform:rotate(var(--angle)) scaleX(1)}100%{opacity:0;transform:rotate(var(--angle)) scaleX(1.35)}}
 @media(prefers-reduced-motion:reduce){.aura,.bar-fx,.hit,.stage-fx{display:none}.tile.latest{box-shadow:none}}
+[data-combo-effects=off] .correct-mark{animation:none}
+[data-combo-effects=off] #combo-progress .tile.latest{box-shadow:none}
 </style></head><body><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
@@ -475,7 +477,7 @@ button.kanji-collection:hover{background:var(--soft)}
 <li><strong>Classic · Basic Hiragana</strong><span>Today · 16 of 20 correct first try</span></li>
 <li><strong>Quick Recall · Mixed kana</strong><span>Yesterday · 8 recalled, 2 to revisit (self-assessed)</span></li>
 <li><strong>Quick Recall · Hands-free Katakana</strong><span>3 days ago · 10 items seen</span></li>
-</ul></section></div><div id="settings-panel" role="tabpanel" aria-labelledby="Settings" hidden><div class="script-intro"><span class="settings-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 3v6m9 0v6M6 15v6"/></svg></span><div><h1 class="setup-title">Settings</h1><p>Adjust how you practise.</p></div></div><fieldset class="font-options" id="kana-font" aria-describedby="font-description"><legend>Kana font</legend><p class="setting-description" id="font-description">Choose how kana look in the selection cards and practice prompts.</p><div class="font-cards"><label class="font-card" data-preview="gothic"><input type="radio" name="kana-font" value="gothic"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Gothic</strong><small>Screen</small></label><label class="font-card" data-preview="textbook"><input type="radio" name="kana-font" value="textbook"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Kyōkasho</strong><small>Textbook</small></label><label class="font-card" data-preview="mincho"><input type="radio" name="kana-font" value="mincho"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Minchō</strong><small>Print</small></label></div></fieldset><fieldset class="font-options" aria-describedby="reference-description"><legend>Kana reference</legend><p class="setting-description" id="reference-description">Look up readings for your selected kana during a drill, grouped by script and category.</p><label class="reference-option"><input id="reference-enabled" type="checkbox">Show kana reference during practice</label></fieldset><fieldset class="font-options" aria-describedby="timer-description"><legend>Time Trial</legend><p class="setting-description" id="timer-description">Your finish time always appears in the recap.</p><label class="reference-option"><input id="trial-timer-enabled" type="checkbox">Show the live timer</label></fieldset><fieldset class="font-options" id="sound-settings" aria-describedby="sound-description"><legend>Sound</legend><p class="setting-description" id="sound-description">Play a short chime when you reach a combo milestone in regular practice.</p><label class="reference-option"><input id="combo-sound-enabled" type="checkbox">Play combo sounds</label></fieldset><fieldset class="font-options" aria-describedby="pronunciation-description"><legend>Pronunciation</legend><p class="setting-description" id="pronunciation-description">Hear the Japanese pronunciation after a correct answer.</p><label class="reference-option"><input id="pronunciation-enabled" type="checkbox">Read correct answers aloud</label><p class="setting-description" id="pronunciation-status" role="status" hidden></p></fieldset></div></section>
+</ul></section></div><div id="settings-panel" role="tabpanel" aria-labelledby="Settings" hidden><div class="script-intro"><span class="settings-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 3v6m9 0v6M6 15v6"/></svg></span><div><h1 class="setup-title">Settings</h1><p>Adjust how you practise.</p></div></div><fieldset class="font-options" id="kana-font" aria-describedby="font-description"><legend>Kana font</legend><p class="setting-description" id="font-description">Choose how kana look in the selection cards and practice prompts.</p><div class="font-cards"><label class="font-card" data-preview="gothic"><input type="radio" name="kana-font" value="gothic"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Gothic</strong><small>Screen</small></label><label class="font-card" data-preview="textbook"><input type="radio" name="kana-font" value="textbook"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Kyōkasho</strong><small>Textbook</small></label><label class="font-card" data-preview="mincho"><input type="radio" name="kana-font" value="mincho"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Minchō</strong><small>Print</small></label></div></fieldset><fieldset class="font-options" aria-describedby="reference-description"><legend>Kana reference</legend><p class="setting-description" id="reference-description">Look up readings for your selected kana during a drill, grouped by script and category.</p><label class="reference-option"><input id="reference-enabled" type="checkbox">Show kana reference during practice</label></fieldset><fieldset class="font-options" aria-describedby="timer-description"><legend>Time Trial</legend><p class="setting-description" id="timer-description">Your finish time always appears in the recap.</p><label class="reference-option"><input id="trial-timer-enabled" type="checkbox">Show the live timer</label></fieldset><fieldset class="font-options" aria-describedby="combo-effects-description"><legend>Visual effects</legend><p class="setting-description" id="combo-effects-description">Animate kana and Ink Stamps during combos. The meter and streak count still update when effects are off.</p><label class="reference-option"><input id="combo-effects-enabled" type="checkbox">Show combo effects</label></fieldset><fieldset class="font-options" id="sound-settings" aria-describedby="sound-description"><legend>Sound</legend><p class="setting-description" id="sound-description">Play a short chime when you reach a combo milestone in regular practice.</p><label class="reference-option"><input id="combo-sound-enabled" type="checkbox">Play combo sounds</label></fieldset><fieldset class="font-options" aria-describedby="pronunciation-description"><legend>Pronunciation</legend><p class="setting-description" id="pronunciation-description">Hear the Japanese pronunciation after a correct answer.</p><label class="reference-option"><input id="pronunciation-enabled" type="checkbox">Read correct answers aloud</label><p class="setting-description" id="pronunciation-status" role="status" hidden></p></fieldset></div></section>
 <section id="quick-recall" hidden aria-label="Quick Recall"><article class="practice-card"><div class="bar"><button id="qr-back">← Back</button><span>Quick Recall · <span id="qr-position"></span></span></div>
 <div id="qr-prompt" class="stage" lang="ja" tabindex="-1"></div>
 <div class="stacked-response"><p id="qr-reading" role="status"></p><div id="qr-timing"><progress id="qr-progress" aria-label="Time remaining"></progress> <span id="qr-clock" aria-hidden="true"></span></div>
@@ -896,6 +898,8 @@ trialTimerEnabled.onchange=save;
 const comboSoundEnabled=byId('combo-sound-enabled');
 comboSoundEnabled.checked=prefs.comboSoundEnabled===true;
 comboSoundEnabled.onchange=save;
+const comboEffectsEnabled=byId('combo-effects-enabled');
+comboEffectsEnabled.checked=prefs.comboEffectsEnabled!==false;
 byId('sound-settings').hidden=typeof AudioContext!=='function';
 const basicKanaAudio=JSON.parse(byId('basic-kana-audio').textContent);
 const savedPronunciations=Object.keys(basicKanaAudio).length>0;
@@ -968,7 +972,7 @@ initialFont.checked=true;
 document.documentElement.dataset.font=initialFont.value;
 fontPicker.onchange=event=>{document.documentElement.dataset.font=event.target.value;save()};
 
-function save(){try{localStorage.setItem('hibiDesignComparison',JSON.stringify({script,words:Object.fromEntries(scripts.map(name=>[name,[...selectedWords[name]]])),referenceEnabled:referenceEnabled.checked,trialTimerEnabled:trialTimerEnabled.checked,comboSoundEnabled:comboSoundEnabled.checked,pronunciationEnabled:pronunciationEnabled.checked,font:document.documentElement.dataset.font,theme:document.documentElement.dataset.theme,...Object.fromEntries(scripts.map(s=>[s,[...selected[s]]]))}))}catch{}}
+function save(){try{localStorage.setItem('hibiDesignComparison',JSON.stringify({script,words:Object.fromEntries(scripts.map(name=>[name,[...selectedWords[name]]])),referenceEnabled:referenceEnabled.checked,trialTimerEnabled:trialTimerEnabled.checked,comboSoundEnabled:comboSoundEnabled.checked,comboEffectsEnabled:comboEffectsEnabled.checked,pronunciationEnabled:pronunciationEnabled.checked,font:document.documentElement.dataset.font,theme:document.documentElement.dataset.theme,...Object.fromEntries(scripts.map(s=>[s,[...selected[s]]]))}))}catch{}}
 function theme(value){document.documentElement.dataset.theme=value;const button=byId('theme');const label=value==='dark'?'Switch to light mode':'Switch to dark mode';button.setAttribute('aria-label',label);button.title=label}
 theme(prefs.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 byId('theme').onclick=()=>{theme(document.documentElement.dataset.theme==='dark'?'light':'dark');save()};
@@ -1241,6 +1245,28 @@ const stamps=comboMilestones.map(()=>{
 });
 const promptBurst=byId('prompt-burst');
 let combo=0;
+function canAnimateCombo(){
+ return comboEffectsEnabled.checked&&!comboReducedMotion.matches;
+}
+function clearComboEffects(){
+ stampSparkles.replaceChildren();
+ stampHit.replaceChildren();
+ promptBurst.replaceChildren();
+}
+function renderStampAura(tier){
+ stampAura.replaceChildren();
+ if(!canAnimateCombo())return;
+ const count=Math.min(14,tier);
+ for(let i=0;i<count;i++)sparkle(stampAura,i,count,true);
+}
+function syncComboEffects(){
+ document.documentElement.dataset.comboEffects=canAnimateCombo()?'on':'off';
+ clearComboEffects();
+ renderStampAura(Math.floor(Math.min(combo,comboTarget)/comboStep));
+}
+comboEffectsEnabled.onchange=()=>{syncComboEffects();save()};
+comboReducedMotion.addEventListener('change',syncComboEffects);
+syncComboEffects();
 let comboAudio=null;
 const comboChimes=[
  [523.25,659.25],
@@ -1369,20 +1395,12 @@ function updateCombo(value){
    stamp.classList.toggle('done',index<tier);
    stamp.classList.toggle('latest',index===tier-1);
   });
-  stampAura.replaceChildren();
-  if(!comboReducedMotion.matches){
-   const count=Math.min(14,tier);
-   for(let i=0;i<count;i++)sparkle(stampAura,i,count,true);
-  }
+  renderStampAura(tier);
  }
- if(!combo || combo%comboStep===0){
-  stampSparkles.replaceChildren();
-  stampHit.replaceChildren();
-  promptBurst.replaceChildren();
- }
+ if(!combo || combo%comboStep===0)clearComboEffects();
  if(combo&&combo%comboStep===0){
   playComboChime(tier-1);
-  if(!comboReducedMotion.matches)celebrateCombo(combo,tier);
+  if(canAnimateCombo())celebrateCombo(combo,tier);
  }
 }
 function readingFeedback(card){
