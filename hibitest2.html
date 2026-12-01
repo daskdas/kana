@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-script-tags="on" data-combo-effects="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hibi · Classic Kana Practice (Tsushima Zen)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Noto+Serif+JP:wght@600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. HIBI DESIGN TOKENS & CORE CARD STYLES
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #f1f0ec;
+      --panel: #fffefa;
+      --ink: #252525;
+      --muted: #555555;
+      --line: #c2c0ba;
+      --accent: #333333;
+      --inverse: #ffffff;
+      --tint: #e5e3dd;
+      --error: #a03928;
+      --kana-font: "Noto Sans JP", "Hiragino Sans", Meiryo, sans-serif;
+      --practice-fill: #a53d2d;
+      --practice-ink: var(--practice-fill);
+      --bulk-hover: #f2ded7;
+      --paper: #faf6ef;
+      --tile: #fffdf8;
+      --text: #402e38;
+      --dim: #625751;
+      --rule: #dcd3c7;
+      --rust: #a74428;
+      --soft: #eee4d6;
+      --moss: #496146;
+      --chart: #ad5639;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1b1b1b;
+      --panel: #292929;
+      --ink: #f4f2ed;
+      --muted: #c7c3bd;
+      --line: #595959;
+      --accent: #eeeae0;
+      --inverse: #202020;
+      --tint: #3b3a38;
+      --error: #ffab98;
+      --practice-ink: #f3a18a;
+      --bulk-hover: #49332e;
+      --paper: #211f20;
+      --tile: #2b2829;
+      --text: #f5ece1;
+      --dim: #c6b9af;
+      --rule: #534a47;
+      --rust: #f3a081;
+      --soft: #393332;
+      --moss: #b0caa1;
+      --chart: #ef9873;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Full-viewport ambient sakura layer (strictly non-interactive) */
+    #hibi-viewport-zen-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    [data-combo-effects="off"] #hibi-viewport-zen-canvas {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hibi-viewport-zen-canvas {
+        display: none;
+      }
+    }
+
+    /* Practice Card Shell */
+    #drill {
+      width: 100%;
+      max-width: 488px;
+      margin: 0 auto;
+    }
+
+    .practice-card {
+      --practice-surface: #fffbf5;
+      --practice-border: #c4b6ae;
+      --practice-muted: #6b595f;
+      --practice-track: #efe5da;
+      background: var(--practice-surface);
+      border: 1px solid var(--practice-border);
+      border-radius: 18px;
+      color: #483440;
+      box-shadow: 0 10px 30px rgba(42, 30, 24, 0.06);
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    [data-theme="dark"] .practice-card {
+      --practice-surface: #302b2e;
+      --practice-border: #695b60;
+      --practice-muted: #c4b5b3;
+      --practice-track: #41383b;
+      color: #f8efe5;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Top Bar */
+    .reading-practice > .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px 8px;
+      color: var(--practice-muted);
+      font-size: 14px;
+    }
+
+    .reading-practice #back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .reading-practice #back:hover {
+      color: var(--ink);
+    }
+
+    .drill-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #trial-clock {
+      color: var(--practice-ink);
+      font-weight: 700;
+    }
+
+    /* Combo Header (Streamlined single-line counter + stage indicator) */
+    #combo-meter {
+      margin: 2px 22px 0;
+    }
+
+    .combo-copy {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 22px;
+      color: var(--practice-muted);
+      font-size: 13px;
+    }
+
+    #combo-count {
+      color: var(--ink);
+      margin-inline-start: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #combo-milestone {
+      color: var(--practice-muted);
+      font-weight: 500;
+      text-align: end;
+      transition: color 0.25s ease;
+    }
+
+    #combo-milestone.is-milestone {
+      color: var(--practice-ink);
+      font-weight: 700;
+    }
+
+    /* Minimal Fallback Progress Bar (Only shown when FX are disabled) */
+    #stamp-meter {
+      display: none;
+      margin-top: 6px;
+    }
+
+    [data-combo-effects="off"] #stamp-meter {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #stamp-meter {
+        display: block;
+      }
+    }
+
+    .fallback-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--practice-track);
+      overflow: hidden;
+    }
+
+    .fallback-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--practice-fill);
+      transition: width 0.2s ease-out;
+    }
+
+    /* Script Tags — Clean 8px vertical spacing above and below */
+    .script-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px auto 8px;
+      padding-inline: 22px;
+    }
+
+    .script-tag {
+      padding: 2px 9px;
+      border: 1px solid var(--practice-border);
+      border-radius: 999px;
+      background: var(--practice-surface);
+      color: var(--practice-muted);
+      font: 500 0.75rem/1.35 system-ui, sans-serif;
+    }
+
+    [data-script-tags="off"] .script-tag-list,
+    .script-tag-list:empty {
+      display: none;
+    }
+
+    /* Prompt Stage & Glyph */
+    .prompt-stage {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: clamp(168px, 30dvh, 224px);
+      padding-inline: clamp(26px, 8vw, 50px);
+      margin: 0;
+    }
+
+    .prompt-center {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+    }
+
+    .reading-practice #glyph {
+      font-family: var(--kana-font);
+      font-size: clamp(72px, 14dvh, 104px);
+      font-weight: 700;
+      line-height: 1.12;
+      position: relative;
+      z-index: 3;
+      user-select: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+    }
+
+    .reading-practice #glyph.is-popping {
+      transform: scale(1.07);
+    }
+
+    /* ==========================================================================
+       2. TSUSHIMA ZEN STAGE LAYERS & TANZAKU INPUT SHELL
+       ========================================================================== */
+    .hibi-karesansui-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .hibi-sand-ring {
+      fill: none;
+      stroke: var(--practice-border);
+      stroke-width: 1.1;
+      stroke-dasharray: 4 3;
+      opacity: 0;
+      transition: opacity 0.45s ease, stroke 0.45s ease;
+    }
+
+    .hibi-sand-ring.is-active {
+      opacity: 0.55;
+    }
+
+    .hibi-sand-ring.is-complete {
+      opacity: 0.72;
+      stroke-dasharray: none;
+      stroke: color-mix(in srgb, var(--practice-muted) 45%, transparent);
+    }
+
+    #hibi-stage-zen-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* SVG Ensō Brush Progress Ring */
+    .hibi-enso-wrap {
+      position: absolute;
+      width: 158px;
+      height: 158px;
+      pointer-events: none;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+    }
+
+    .hibi-enso-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-92deg);
+      overflow: visible;
+    }
+
+    .hibi-enso-track {
+      fill: none;
+      stroke: var(--practice-border);
+      stroke-width: 2.2;
+      opacity: 0.26;
+    }
+
+    .hibi-enso-stroke {
+      fill: none;
+      stroke: var(--practice-ink);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 415;
+      stroke-dashoffset: 415;
+      opacity: 0.85;
+      transition: stroke-dashoffset 0.42s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+
+    .hibi-enso-stroke.is-complete {
+      stroke: var(--rust);
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--rust) 35%, transparent));
+    }
+
+    [data-combo-effects="off"] .hibi-karesansui-svg,
+    [data-combo-effects="off"] #hibi-stage-zen-canvas,
+    [data-combo-effects="off"] .hibi-enso-wrap,
+    [data-combo-effects="off"] .stage-fx {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hibi-karesansui-svg,
+      #hibi-stage-zen-canvas,
+      .hibi-enso-wrap,
+      .stage-fx {
+        display: none;
+      }
+    }
+
+    /* Vermilion Hanko Milestone Stamp */
+    .stage-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hibi-hanko-stamp {
+      position: absolute;
+      right: 24px;
+      bottom: 14px;
+      padding: 4px 7px;
+      border: 2px solid var(--rust);
+      border-radius: 5px;
+      color: var(--rust);
+      background: color-mix(in srgb, var(--practice-surface) 86%, transparent);
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      writing-mode: vertical-rl;
+      line-height: 1.1;
+      opacity: 0;
+      transform: scale(1.45) rotate(-8deg);
+      pointer-events: none;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--rust) 18%, transparent);
+    }
+
+    .hibi-hanko-stamp.is-stamped {
+      animation: hibiHankoStamp 2.4s cubic-bezier(0.18, 0.89, 0.32, 1.15) forwards;
+    }
+
+    @keyframes hibiHankoStamp {
+      0% {
+        opacity: 0;
+        transform: scale(1.65) rotate(-10deg);
+      }
+      12% {
+        opacity: 0.96;
+        transform: scale(0.96) rotate(-4deg);
+      }
+      18% {
+        opacity: 0.94;
+        transform: scale(1) rotate(-5deg);
+      }
+      80% {
+        opacity: 0.9;
+        transform: scale(1) rotate(-5deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.98) rotate(-5deg);
+      }
+    }
+
+    /* Response Area */
+    .reading-practice .stacked-response {
+      padding: 12px 22px 18px;
+    }
+
+    .answer-label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .reading-practice .answer-label label {
+      font-size: 14px;
+      font-weight: 650;
+      color: inherit;
+    }
+
+    .reading-practice #romaji-info {
+      display: inline-grid;
+      place-items: center;
+      min-width: 22px;
+      min-height: 22px;
+      padding: 0;
+      border: 1px solid var(--practice-muted);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--practice-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reading-practice #romaji-info:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Floating Rōmaji Help Dialog (Never pushes card content) */
+    .hibi-romaji-dialog {
+      border: 1px solid var(--practice-border);
+      border-radius: 14px;
+      background: var(--practice-surface);
+      color: inherit;
+      padding: 16px 18px;
+      max-width: min(360px, calc(100vw - 32px));
+      box-shadow: 0 16px 40px rgba(32, 22, 18, 0.22);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hibi-romaji-dialog::backdrop {
+      background: rgba(24, 18, 16, 0.42);
+      backdrop-filter: blur(2px);
+    }
+
+    .hibi-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .hibi-dialog-close {
+      border: 0;
+      background: transparent;
+      color: var(--practice-muted);
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .hibi-dialog-close:hover {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    /* Tanzaku (短冊) Washi Slip Input Field */
+    .reading-practice #answer-form {
+      display: block;
+      margin: 0;
+    }
+
+    .reading-practice #answer-form button.primary {
+      display: none;
+    }
+
+    .hibi-zen-input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      border-radius: 12px;
+      background: var(--tile);
+      border: 1px solid var(--practice-border);
+      box-shadow: inset 0 0 0 3px var(--tile), inset 0 0 0 4px color-mix(in srgb, var(--practice-border) 42%, transparent);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    [data-theme="dark"] .hibi-zen-input-shell {
+      background: #252123;
+      box-shadow: inset 0 0 0 3px #252123, inset 0 0 0 4px color-mix(in srgb, var(--practice-border) 35%, transparent);
+    }
+
+    .hibi-zen-input-shell:focus-within {
+      border-color: var(--practice-muted);
+    }
+
+    .hibi-zen-input-shell.is-correct {
+      border-color: var(--moss);
+      box-shadow: inset 0 0 0 3px var(--tile), 0 0 0 3px color-mix(in srgb, var(--moss) 22%, transparent);
+    }
+
+    [data-theme="dark"] .hibi-zen-input-shell.is-correct {
+      box-shadow: inset 0 0 0 3px #252123, 0 0 0 3px color-mix(in srgb, var(--moss) 26%, transparent);
+    }
+
+    .hibi-zen-input-shell.is-wrong {
+      border-color: var(--error);
+      animation: hibiInputTremor 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes hibiInputTremor {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(2px); }
+    }
+
+    .reading-practice .stacked-response #answer.hibi-zen-input {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: inherit;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 12px 16px;
+      caret-color: var(--practice-ink);
+    }
+
+    .reading-practice .stacked-response #answer.hibi-zen-input::placeholder {
+      color: var(--practice-muted);
+      opacity: 0.65;
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .reading-practice .stacked-response #answer.hibi-zen-input:focus {
+      outline: none !important;
+    }
+
+    /* Center-outward sumi-ink focus underline */
+    .hibi-ink-stroke {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--practice-ink);
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0.75;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hibi-zen-input-shell:focus-within .hibi-ink-stroke {
+      transform: scaleX(1);
+    }
+
+    /* Feedback Line */
+    .reading-practice #feedback {
+      margin: 8px 0 0;
+      min-height: 20px;
+      text-align: center;
+      color: var(--practice-muted);
+      font-size: 14px;
+    }
+
+    .reading-practice #feedback:empty {
+      margin: 0;
+      min-height: 0;
+    }
+
+    #feedback.success {
+      color: var(--practice-ink);
+      font-weight: 650;
+    }
+
+    .correct-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 1.25em;
+      height: 1.25em;
+      margin-inline-end: 0.4em;
+      border-radius: 50%;
+      background: var(--bulk-hover);
+      line-height: 1;
+    }
+
+    /* Bottom Action Bar: Show Answer | Centered Whisper | Stats */
+    .stacked-response > .bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--practice-muted);
+      font-size: 13px;
+    }
+
+    .reading-practice #reveal {
+      justify-self: start;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      color: var(--practice-muted);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .reading-practice #reveal:hover {
+      color: var(--ink);
+    }
+
+    .hibi-space-whisper {
+      justify-self: center;
+      font-size: 11.5px;
+      color: var(--practice-muted);
+      opacity: 0.72;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      transition: opacity 0.45s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hibi-space-whisper.is-active {
+      opacity: 0.95;
+      color: var(--ink);
+    }
+
+    .hibi-space-whisper.is-faded {
+      opacity: 0;
+    }
+
+    .hibi-space-whisper.is-nudge {
+      opacity: 1 !important;
+      color: var(--practice-ink);
+      transform: scale(1.06);
+    }
+
+    #stats {
+      justify-self: end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-height: 550px) {
+      .reading-practice > .bar {
+        padding-block: 6px;
+      }
+      .reading-practice .prompt-stage {
+        min-height: 112px;
+      }
+      .reading-practice #glyph {
+        font-size: 64px;
+      }
+      .reading-practice .stacked-response {
+        padding-top: 6px;
+      }
+    }
+
+    /* ==========================================================================
+       3. MINIMAL PRACTICE SESSION CONTROLS (SCRIPT, THEME & AUDIO)
+       ========================================================================== */
+    .practice-controls {
+      width: 100%;
+      max-width: 488px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ctrl-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ctrl-pill:hover {
+      color: var(--ink);
+      border-color: var(--muted);
+    }
+
+    .ctrl-pill.active {
+      background: var(--accent);
+      color: var(--inverse);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="hibi-viewport-zen-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Session Controls -->
+  <div class="practice-controls" aria-label="Practice session controls">
+    <div class="control-group" role="group" aria-label="Script filter">
+      <button type="button" class="ctrl-pill active" data-script-filter="Both">Both</button>
+      <button type="button" class="ctrl-pill" data-script-filter="Hiragana">Hiragana</button>
+      <button type="button" class="ctrl-pill" data-script-filter="Katakana">Katakana</button>
+    </div>
+    <div class="control-group">
+      <button type="button" id="toggle-sfx" class="ctrl-pill active" aria-label="Toggle sound">Sound: On</button>
+      <button type="button" id="toggle-theme" class="ctrl-pill" aria-label="Toggle theme">Light</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HIBI CLASSIC KANA PRACTICE CARD + TSUSHIMA ZEN LAYER
+       ======================================================================== -->
+  <main id="drill">
+    <article id="reading-card" class="practice-card reading-practice">
+      <div class="bar">
+        <button id="back" type="button">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5m7-7-7 7 7 7" />
+          </svg>
+          Back
+        </button>
+        <div class="drill-meta">
+          <span id="deck-size">92 kana</span>
+          <span id="trial-clock" aria-label="Elapsed time" hidden></span>
+        </div>
+      </div>
+
+      <div id="combo-meter">
+        <div class="combo-copy">
+          <span><span id="combo-label">Combo</span> <strong id="combo-count">0</strong></span>
+          <span id="combo-milestone" role="status">I · Karesansui</span>
+        </div>
+        <!-- Fallback progress bar shown only when animations/FX are turned off -->
+        <div id="stamp-meter">
+          <div id="combo-progress" class="fallback-track" role="progressbar" aria-labelledby="combo-label" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+            <div id="fallback-fill" class="fallback-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="classic-script-tag" class="script-tag-list" lang="en"></div>
+
+      <div class="prompt-stage" id="prompt-stage">
+        <!-- Stage I: Karesansui concentric raked sand grooves -->
+        <svg class="hibi-karesansui-svg" viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <ellipse class="hibi-sand-ring" data-ring="1" cx="220" cy="110" rx="96" ry="62" />
+          <ellipse class="hibi-sand-ring" data-ring="2" cx="220" cy="110" rx="122" ry="78" />
+          <ellipse class="hibi-sand-ring" data-ring="3" cx="220" cy="110" rx="148" ry="94" />
+          <ellipse class="hibi-sand-ring" data-ring="4" cx="220" cy="110" rx="174" ry="110" />
+        </svg>
+
+        <!-- Stage II & III: Ink ripples, dual Koi fish, and stage Sakura petals -->
+        <canvas id="hibi-stage-zen-canvas" aria-hidden="true"></canvas>
+
+        <!-- SVG Ensō calligraphy brush ring (20% per correct kana) -->
+        <div class="hibi-enso-wrap" aria-hidden="true">
+          <svg class="hibi-enso-svg" viewBox="0 0 150 150">
+            <circle class="hibi-enso-track" cx="75" cy="75" r="66" />
+            <circle id="hibi-enso-stroke" class="hibi-enso-stroke" cx="75" cy="75" r="66" />
+          </svg>
+        </div>
+
+        <div class="prompt-center">
+          <div id="glyph" class="stage" lang="ja">あ</div>
+        </div>
+
+        <div id="prompt-burst" class="stage-fx" aria-hidden="true">
+          <div id="hibi-hanko-stamp" class="hibi-hanko-stamp">枯山水</div>
+        </div>
+      </div>
+
+      <div class="stacked-response">
+        <div class="answer-label">
+          <label for="answer">Reading in rōmaji</label>
+          <button type="button" id="romaji-info" aria-label="About rōmaji" aria-controls="romaji-help" aria-expanded="false">?</button>
+        </div>
+
+        <dialog id="romaji-help" class="hibi-romaji-dialog" aria-labelledby="romaji-help-title">
+          <div class="hibi-dialog-head">
+            <span id="romaji-help-title">About rōmaji</span>
+            <button type="button" id="romaji-help-close" class="hibi-dialog-close" aria-label="Close help">&times;</button>
+          </div>
+          <p style="margin: 0;">Rōmaji is Japanese written with Latin letters. For <b>か</b>, type <b>ka</b> and press <b>Space</b> to submit.</p>
+        </dialog>
+
+        <form id="answer-form" autocomplete="off">
+          <div id="zen-input-shell" class="hibi-zen-input-shell">
+            <input
+              id="answer"
+              class="input hibi-zen-input"
+              type="text"
+              inputmode="latin"
+              placeholder="Type the reading"
+              autocorrect="off"
+              enterkeyhint="done"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <span class="hibi-ink-stroke" aria-hidden="true"></span>
+          </div>
+          <button type="submit" class="primary">Check</button>
+        </form>
+
+        <p id="feedback" role="status"></p>
+
+        <div class="bar">
+          <button type="button" id="reveal">Show answer</button>
+          <span id="hibi-space-whisper" class="hibi-space-whisper">␣ space to submit</span>
+          <span id="stats">0 / 0</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    /* ========================================================================
+       1. TSUSHIMA WEB AUDIO SYNTHESIZER (SHAKUHACHI, BONSHŌ & FŪRIN)
+       ======================================================================== */
+    class TsushimaAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.master = null;
+        this.compressor = null;
+        this.enabled = true;
+        this.volume = 0.42;
+        // Japanese Insen scale frequencies (D4, Eb4, G4, A4, C5, D5)
+        this.insenScale = [293.66, 311.13, 392.0, 440.0, 523.25, 587.33];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.value = -18;
+          this.compressor.knee.value = 18;
+          this.compressor.ratio.value = 6;
+          this.compressor.attack.value = 0.005;
+          this.compressor.release.value = 0.2;
+
+          this.master = this.ctx.createGain();
+          this.master.gain.value = this.enabled ? this.volume : 0;
+
+          this.compressor.connect(this.master);
+          this.master.connect(this.ctx.destination);
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      setEnabled(flag) {
+        this.enabled = Boolean(flag);
+        if (this.master && this.ctx) {
+          this.master.gain.setTargetAtTime(this.enabled ? this.volume : 0, this.ctx.currentTime, 0.02);
+        }
+      }
+
+      // Soft low-passed hinoki wood tap on keystroke
+      playKeyTap() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(210 + Math.random() * 25, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.022);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(480, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.024);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(now);
+        osc.stop(now + 0.028);
+      }
+
+      // Breathy Shakuhachi bamboo flute note for hits 1-4
+      playShakuhachiNote(stepIndex, streak) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const freq = this.insenScale[stepIndex % this.insenScale.length];
+
+        // Fundamental flute body
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "sine";
+        overtone.type = "triangle";
+
+        // Subtle meri/kari upward pitch scoop characteristic of shakuhachi
+        osc.frequency.setValueAtTime(freq * 0.965, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.09);
+
+        overtone.frequency.setValueAtTime(freq * 2 * 0.965, now);
+        overtone.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.09);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.value = streak >= 6 ? 0.14 : 0.08;
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1150, now);
+        filter.frequency.exponentialRampToValueAtTime(720, now + 0.42);
+
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.46);
+
+        osc.connect(filter);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 0.48);
+        overtone.stop(now + 0.48);
+      }
+
+      // Deep Buddhist Bonshō temple bronze bell + Fūrin wind chime on every 5th hit
+      playBonshoMilestone() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const partials = [
+          { freq: 73.42, amp: 0.36, dur: 2.3 },   // D2 deep bronze fundamental
+          { freq: 110.0, amp: 0.2, dur: 1.85 },   // A2 fifth
+          { freq: 146.83, amp: 0.14, dur: 1.5 },  // D3 octave
+          { freq: 293.66, amp: 0.06, dur: 0.95 }  // D4 warm shimmer
+        ];
+
+        partials.forEach((p) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(p.freq, now);
+
+          gain.gain.setValueAtTime(0.0008, now);
+          gain.gain.linearRampToValueAtTime(p.amp, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0006, now + p.dur);
+
+          osc.connect(gain);
+          gain.connect(this.compressor);
+          osc.start(now);
+          osc.stop(now + p.dur + 0.05);
+        });
+
+        // Delicate Fūrin glass wind chime sparkle 200ms after bell strike
+        [1760, 2637.02].forEach((chimeFreq, idx) => {
+          const start = now + 0.2 + idx * 0.14;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(chimeFreq, start);
+
+          gain.gain.setValueAtTime(0.0005, start);
+          gain.gain.linearRampToValueAtTime(0.045, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0004, start + 0.75);
+
+          osc.connect(gain);
+          gain.connect(this.compressor);
+          osc.start(start);
+          osc.stop(start + 0.8);
+        });
+      }
+
+      // Soft low-passed wooden thud on miss
+      playMissThud() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(135, now);
+        osc.frequency.exponentialRampToValueAtTime(64, now + 0.18);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(260, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.2);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(now);
+        osc.stop(now + 0.22);
+      }
+    }
+
+    /* ========================================================================
+       2. TSUSHIMA ZEN VISUAL CONTROLLER (ENSO, SAND, KOI & SAKURA)
+       ======================================================================== */
+    class HibiTsushimaZenController {
+      constructor() {
+        this.stageEl = document.getElementById("prompt-stage");
+        this.stageCanvas = document.getElementById("hibi-stage-zen-canvas");
+        this.stageCtx = this.stageCanvas.getContext("2d");
+        this.viewCanvas = document.getElementById("hibi-viewport-zen-canvas");
+        this.viewCtx = this.viewCanvas.getContext("2d");
+
+        this.ensoStroke = document.getElementById("hibi-enso-stroke");
+        this.hankoStamp = document.getElementById("hibi-hanko-stamp");
+        this.milestoneLabel = document.getElementById("combo-milestone");
+        this.fallbackFill = document.getElementById("fallback-fill");
+        this.fallbackProgress = document.getElementById("combo-progress");
+        this.sandRings = Array.from(document.querySelectorAll(".hibi-sand-ring"));
+
+        this.circumference = 2 * Math.PI * 66; // ~414.69
+        this.ripples = [];
+        this.kois = [];
+        this.stagePetals = [];
+        this.viewPetals = [];
+        this.stageW = 440;
+        this.stageH = 210;
+
+        this.resizeCanvases();
+        window.addEventListener("resize", () => this.resizeCanvases());
+        if (typeof ResizeObserver !== "undefined" && this.stageEl) {
+          const ro = new ResizeObserver(() => this.resizeCanvases());
+          ro.observe(this.stageEl);
+        }
+
+        this.loop = this.loop.bind(this);
+        requestAnimationFrame(this.loop);
+      }
+
+      resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (this.stageEl && this.stageCanvas) {
+          const rect = this.stageEl.getBoundingClientRect();
+          this.stageW = Math.max(200, rect.width);
+          this.stageH = Math.max(110, rect.height);
+          this.stageCanvas.width = Math.round(this.stageW * dpr);
+          this.stageCanvas.height = Math.round(this.stageH * dpr);
+          this.stageCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        if (this.viewCanvas) {
+          this.viewCanvas.width = Math.round(window.innerWidth * dpr);
+          this.viewCanvas.height = Math.round(window.innerHeight * dpr);
+          this.viewCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      isEffectsEnabled() {
+        const root = document.documentElement;
+        if (root.getAttribute("data-combo-effects") === "off") return false;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return false;
+        }
+        return true;
+      }
+
+      getStageInfo(combo) {
+        if (combo < 5) {
+          return { tier: 1, title: "I · Karesansui", stamp: "枯山水" };
+        }
+        if (combo < 10) {
+          return { tier: 2, title: "II · Koi Pond", stamp: "水紋" };
+        }
+        return { tier: 3, title: "III · Sakura", stamp: "桜満開" };
+      }
+
+      sync(combo, celebrate) {
+        const stage = this.getStageInfo(combo);
+        const isMilestone = combo > 0 && combo % 5 === 0;
+        const stepInCycle = combo === 0 ? 0 : isMilestone ? 5 : combo % 5;
+
+        // Update stage label
+        this.milestoneLabel.textContent = isMilestone ? `${stage.title} · ${stage.stamp}` : stage.title;
+        this.milestoneLabel.classList.toggle("is-milestone", isMilestone);
+
+        // Update fallback bar (for reduced-motion / FX off)
+        const capped = Math.min(combo, 15);
+        this.fallbackFill.style.width = `${(capped / 15) * 100}%`;
+        this.fallbackProgress.setAttribute("aria-valuenow", String(capped));
+
+        // Update Ensō ring stroke
+        const offset = this.circumference * (1 - stepInCycle / 5);
+        this.ensoStroke.style.strokeDashoffset = String(offset);
+        this.ensoStroke.classList.toggle("is-complete", isMilestone);
+
+        // Update Stage I Karesansui sand rings
+        const ringCount = combo >= 5 ? 4 : stepInCycle;
+        this.sandRings.forEach((ring, idx) => {
+          ring.classList.toggle("is-active", idx < ringCount);
+          ring.classList.toggle("is-complete", combo >= 5);
+        });
+
+        if (!celebrate || !this.isEffectsEnabled()) return;
+
+        // Spawn hit ripple on Stage II+
+        if (combo >= 5) {
+          this.spawnRipple(isMilestone ? 2 : 1, isMilestone);
+        }
+
+        // Spawn Sakura petals on Stage III (combo >= 10)
+        if (combo >= 10) {
+          this.spawnStagePetals(isMilestone ? 18 : 5);
+          if (isMilestone) {
+            this.spawnViewportPetals(28);
+          }
+        }
+
+        // Milestone 5-hit celebration
+        if (isMilestone) {
+          this.triggerHanko(stage.stamp);
+          if (combo >= 5) {
+            this.spawnKoiPair();
+          }
+        }
+      }
+
+      onMiss() {
+        this.kois = [];
+        this.sync(0, false);
+      }
+
+      triggerHanko(text) {
+        if (!this.hankoStamp) return;
+        this.hankoStamp.textContent = text;
+        this.hankoStamp.classList.remove("is-stamped");
+        void this.hankoStamp.offsetWidth;
+        this.hankoStamp.classList.add("is-stamped");
+      }
+
+      spawnRipple(count, golden) {
+        const cx = this.stageW / 2;
+        const cy = this.stageH / 2;
+        for (let i = 0; i < count; i++) {
+          this.ripples.push({
+            x: cx + (Math.random() - 0.5) * 26,
+            y: cy + (Math.random() - 0.5) * 18,
+            r: 28 + i * 16,
+            maxR: Math.max(this.stageW, this.stageH) * 0.62,
+            alpha: golden ? 0.52 : 0.34,
+            golden
+          });
+        }
+      }
+
+      spawnKoiPair() {
+        const cx = this.stageW / 2;
+        const cy = this.stageH / 2;
+        // Kohaku (vermilion & white) and Sumi (ink black) circling the Ensō
+        this.kois = [
+          { angle: -0.4, speed: 0.022, rx: 98, ry: 56, cx, cy, color: "#c44530", accent: "#fffdf9", life: 220, phase: 0 },
+          { angle: Math.PI - 0.4, speed: 0.022, rx: 108, ry: 62, cx, cy, color: "#3a3235", accent: "#b85a44", life: 220, phase: 2.1 }
+        ];
+      }
+
+      spawnStagePetals(count) {
+        for (let i = 0; i < count; i++) {
+          this.stagePetals.push({
+            x: Math.random() * this.stageW,
+            y: -10 - Math.random() * 30,
+            vx: -0.6 + Math.random() * 1.4,
+            vy: 0.9 + Math.random() * 1.3,
+            size: 5 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.07,
+            sway: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      spawnViewportPetals(count) {
+        const w = window.innerWidth;
+        for (let i = 0; i < count; i++) {
+          this.viewPetals.push({
+            x: Math.random() * w,
+            y: -16 - Math.random() * 120,
+            vx: -0.8 + Math.random() * 1.8,
+            vy: 1.3 + Math.random() * 1.7,
+            size: 6 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.06,
+            sway: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      drawPetal(ctx, p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.4, p.size * 0.7, p.size * 0.7, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.7, p.size * 0.7, -p.size * 0.85, -p.size * 0.4, 0, -p.size);
+        ctx.fillStyle = "rgba(244, 178, 192, 0.82)";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawKoi(ctx, k) {
+        const x = k.cx + Math.cos(k.angle) * k.rx;
+        const y = k.cy + Math.sin(k.angle) * k.ry;
+        const heading = Math.atan2(Math.cos(k.angle) * k.ry, -Math.sin(k.angle) * k.rx);
+        const fade = Math.min(1, k.life / 45);
+        const wiggle = Math.sin(k.phase) * 0.24;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(heading);
+        ctx.globalAlpha = fade * 0.72;
+
+        // Tail fin
+        ctx.save();
+        ctx.translate(-12, 0);
+        ctx.rotate(wiggle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-10, -5);
+        ctx.lineTo(-7, 0);
+        ctx.lineTo(-10, 5);
+        ctx.closePath();
+        ctx.fillStyle = k.color;
+        ctx.fill();
+        ctx.restore();
+
+        // Body
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 13, 4.6, 0, 0, Math.PI * 2);
+        ctx.fillStyle = k.color;
+        ctx.fill();
+
+        // Accent marking
+        ctx.beginPath();
+        ctx.ellipse(3, -0.5, 5.5, 2.5, 0.15, 0, Math.PI * 2);
+        ctx.fillStyle = k.accent;
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      loop() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+        // 1. Render Stage Canvas
+        this.stageCtx.clearRect(0, 0, this.stageW, this.stageH);
+
+        for (let i = this.ripples.length - 1; i >= 0; i--) {
+          const r = this.ripples[i];
+          r.r += 1.35;
+          r.alpha *= 0.978;
+          if (r.r > r.maxR || r.alpha < 0.015) {
+            this.ripples.splice(i, 1);
+            continue;
+          }
+          this.stageCtx.beginPath();
+          this.stageCtx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+          this.stageCtx.strokeStyle = r.golden
+            ? `rgba(214, 152, 74, ${r.alpha})`
+            : isDark
+              ? `rgba(164, 198, 214, ${r.alpha})`
+              : `rgba(92, 132, 148, ${r.alpha})`;
+          this.stageCtx.lineWidth = r.golden ? 1.6 : 1.2;
+          this.stageCtx.stroke();
+        }
+
+        for (let i = this.kois.length - 1; i >= 0; i--) {
+          const k = this.kois[i];
+          k.angle += k.speed;
+          k.phase += 0.18;
+          k.life -= 1;
+          if (k.life <= 0) {
+            this.kois.splice(i, 1);
+            continue;
+          }
+          this.drawKoi(this.stageCtx, k);
+        }
+
+        for (let i = this.stagePetals.length - 1; i >= 0; i--) {
+          const p = this.stagePetals[i];
+          p.sway += 0.04;
+          p.x += p.vx + Math.sin(p.sway) * 0.45;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > this.stageH + 14) {
+            this.stagePetals.splice(i, 1);
+            continue;
+          }
+          this.drawPetal(this.stageCtx, p);
+        }
+
+        // 2. Render Viewport Canvas
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        this.viewCtx.clearRect(0, 0, vw, vh);
+
+        for (let i = this.viewPetals.length - 1; i >= 0; i--) {
+          const p = this.viewPetals[i];
+          p.sway += 0.035;
+          p.x += p.vx + Math.sin(p.sway) * 0.65;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > vh + 20) {
+            this.viewPetals.splice(i, 1);
+            continue;
+          }
+          this.drawPetal(this.viewCtx, p);
+        }
+
+        requestAnimationFrame(this.loop);
+      }
+    }
+
+    /* ========================================================================
+       3. COMPLETE 92-KANA DECK (46 HIRAGANA + 46 KATAKANA)
+       ======================================================================== */
+    const KANA_DECK = [
+      // Hiragana (46)
+      ["あ", ["a"], "Hiragana"], ["い", ["i"], "Hiragana"], ["う", ["u"], "Hiragana"], ["え", ["e"], "Hiragana"], ["お", ["o"], "Hiragana"],
+      ["か", ["ka"], "Hiragana"], ["き", ["ki"], "Hiragana"], ["く", ["ku"], "Hiragana"], ["け", ["ke"], "Hiragana"], ["こ", ["ko"], "Hiragana"],
+      ["さ", ["sa"], "Hiragana"], ["し", ["shi", "si"], "Hiragana"], ["す", ["su"], "Hiragana"], ["せ", ["se"], "Hiragana"], ["そ", ["so"], "Hiragana"],
+      ["た", ["ta"], "Hiragana"], ["ち", ["chi", "ti"], "Hiragana"], ["つ", ["tsu", "tu"], "Hiragana"], ["て", ["te"], "Hiragana"], ["と", ["to"], "Hiragana"],
+      ["な", ["na"], "Hiragana"], ["に", ["ni"], "Hiragana"], ["ぬ", ["nu"], "Hiragana"], ["ね", ["ne"], "Hiragana"], ["の", ["no"], "Hiragana"],
+      ["は", ["ha"], "Hiragana"], ["ひ", ["hi"], "Hiragana"], ["ふ", ["fu", "hu"], "Hiragana"], ["へ", ["he"], "Hiragana"], ["ほ", ["ho"], "Hiragana"],
+      ["ま", ["ma"], "Hiragana"], ["み", ["mi"], "Hiragana"], ["む", ["mu"], "Hiragana"], ["め", ["me"], "Hiragana"], ["も", ["mo"], "Hiragana"],
+      ["や", ["ya"], "Hiragana"], ["ゆ", ["yu"], "Hiragana"], ["よ", ["yo"], "Hiragana"],
+      ["ら", ["ra"], "Hiragana"], ["り", ["ri"], "Hiragana"], ["る", ["ru"], "Hiragana"], ["れ", ["re"], "Hiragana"], ["ろ", ["ro"], "Hiragana"],
+      ["わ", ["wa"], "Hiragana"], ["を", ["wo", "o"], "Hiragana"], ["ん", ["n", "nn"], "Hiragana"],
+      // Katakana (46)
+      ["ア", ["a"], "Katakana"], ["イ", ["i"], "Katakana"], ["ウ", ["u"], "Katakana"], ["エ", ["e"], "Katakana"], ["オ", ["o"], "Katakana"],
+      ["カ", ["ka"], "Katakana"], ["キ", ["ki"], "Katakana"], ["ク", ["ku"], "Katakana"], ["ケ", ["ke"], "Katakana"], ["コ", ["ko"], "Katakana"],
+      ["サ", ["sa"], "Katakana"], ["シ", ["shi", "si"], "Katakana"], ["ス", ["su"], "Katakana"], ["セ", ["se"], "Katakana"], ["ソ", ["so"], "Katakana"],
+      ["タ", ["ta"], "Katakana"], ["チ", ["chi", "ti"], "Katakana"], ["ツ", ["tsu", "tu"], "Katakana"], ["テ", ["te"], "Katakana"], ["ト", ["to"], "Katakana"],
+      ["ナ", ["na"], "Katakana"], ["ニ", ["ni"], "Katakana"], ["ヌ", ["nu"], "Katakana"], ["ネ", ["ne"], "Katakana"], ["ノ", ["no"], "Katakana"],
+      ["ハ", ["ha"], "Katakana"], ["ヒ", ["hi"], "Katakana"], ["フ", ["fu", "hu"], "Katakana"], ["ヘ", ["he"], "Katakana"], ["ホ", ["ho"], "Katakana"],
+      ["マ", ["ma"], "Katakana"], ["ミ", ["mi"], "Katakana"], ["ム", ["mu"], "Katakana"], ["メ", ["me"], "Katakana"], ["モ", ["mo"], "Katakana"],
+      ["ヤ", ["ya"], "Katakana"], ["ユ", ["yu"], "Katakana"], ["ヨ", ["yo"], "Katakana"],
+      ["ラ", ["ra"], "Katakana"], ["リ", ["ri"], "Katakana"], ["ル", ["ru"], "Katakana"], ["レ", ["re"], "Katakana"], ["ロ", ["ro"], "Katakana"],
+      ["ワ", ["wa"], "Katakana"], ["ヲ", ["wo", "o"], "Katakana"], ["ン", ["n", "nn"], "Katakana"]
+    ];
+
+    /* ========================================================================
+       4. HIBI CLASSIC SESSION LOGIC & SPACEBAR SUBMISSION
+       ======================================================================== */
+    (function initHibiPracticeSession() {
+      const audio = new TsushimaAudioEngine();
+      const zen = new HibiTsushimaZenController();
+
+      const glyphEl = document.getElementById("glyph");
+      const answerForm = document.getElementById("answer-form");
+      const answerInput = document.getElementById("answer");
+      const inputShell = document.getElementById("zen-input-shell");
+      const feedbackEl = document.getElementById("feedback");
+      const comboCountEl = document.getElementById("combo-count");
+      const revealBtn = document.getElementById("reveal");
+      const statsEl = document.getElementById("stats");
+      const deckSizeEl = document.getElementById("deck-size");
+      const scriptTagContainer = document.getElementById("classic-script-tag");
+      const spaceWhisperEl = document.getElementById("hibi-space-whisper");
+      const romajiInfoBtn = document.getElementById("romaji-info");
+      const romajiDialog = document.getElementById("romaji-help");
+      const romajiCloseBtn = document.getElementById("romaji-help-close");
+
+      let activeDeck = KANA_DECK.slice();
+      let currentCard = activeDeck[0];
+      let combo = 0;
+      let correctCount = 0;
+      let totalCount = 0;
+      let submittedKanaCount = 0;
+      let answerRevealed = false;
+
+      function renderDeckScriptTags(container, cards) {
+        const names = new Set(cards.map((card) => card[2]));
+        container.replaceChildren(
+          ...["Hiragana", "Katakana", "Kanji"]
+            .filter((name) => names.has(name))
+            .map((name) => {
+              const tag = document.createElement("span");
+              tag.className = "script-tag";
+              tag.textContent = name;
+              return tag;
+            })
+        );
+      }
+
+      function updateStats() {
+        statsEl.textContent = `${correctCount} / ${totalCount}`;
+      }
+
+      function updateWhisperState() {
+        if (!spaceWhisperEl) return;
+        if (submittedKanaCount >= 3) {
+          spaceWhisperEl.classList.add("is-faded");
+          spaceWhisperEl.classList.remove("is-active");
+        } else {
+          spaceWhisperEl.classList.remove("is-faded");
+          spaceWhisperEl.classList.toggle("is-active", answerInput.value.trim().length > 0);
+        }
+      }
+
+      function nudgeWhisper() {
+        if (!spaceWhisperEl) return;
+        spaceWhisperEl.classList.remove("is-faded");
+        spaceWhisperEl.classList.add("is-nudge");
+        clearTimeout(nudgeWhisper._timer);
+        nudgeWhisper._timer = setTimeout(() => {
+          spaceWhisperEl.classList.remove("is-nudge");
+          updateWhisperState();
+        }, 900);
+      }
+
+      function clearFeedback() {
+        feedbackEl.textContent = "";
+        feedbackEl.className = "";
+        answerRevealed = false;
+      }
+
+      function nextCard() {
+        clearFeedback();
+        if (activeDeck.length === 0) return;
+        let candidate = activeDeck[Math.floor(Math.random() * activeDeck.length)];
+        if (activeDeck.length > 1) {
+          let guard = 0;
+          while (candidate[0] === currentCard[0] && guard < 8) {
+            candidate = activeDeck[Math.floor(Math.random() * activeDeck.length)];
+            guard++;
+          }
+        }
+        currentCard = candidate;
+        glyphEl.textContent = currentCard[0];
+        glyphEl.classList.remove("is-popping");
+        void glyphEl.offsetWidth;
+        glyphEl.classList.add("is-popping");
+        answerInput.value = "";
+        updateWhisperState();
+      }
+
+      function flashShellState(className) {
+        inputShell.classList.remove("is-correct", "is-wrong");
+        void inputShell.offsetWidth;
+        inputShell.classList.add(className);
+        clearTimeout(flashShellState._timer);
+        flashShellState._timer = setTimeout(() => {
+          inputShell.classList.remove(className);
+        }, 380);
+      }
+
+      function evaluateSubmission() {
+        const raw = answerInput.value.trim().toLowerCase();
+        answerInput.value = "";
+        updateWhisperState();
+
+        // Ignore empty space presses
+        if (!raw) return;
+
+        totalCount += 1;
+        submittedKanaCount += 1;
+        const accepted = currentCard[1];
+
+        if (accepted.includes(raw)) {
+          combo += 1;
+          correctCount += 1;
+          comboCountEl.textContent = String(combo);
+          updateStats();
+          flashShellState("is-correct");
+
+          const isMilestone = combo % 5 === 0;
+          if (isMilestone) {
+            audio.playBonshoMilestone();
+          } else {
+            audio.playShakuhachiNote((combo - 1) % 5, combo);
+          }
+
+          zen.sync(combo, true);
+          nextCard();
+        } else {
+          combo = 0;
+          comboCountEl.textContent = "0";
+          updateStats();
+          flashShellState("is-wrong");
+          audio.playMissThud();
+          zen.onMiss();
+
+          feedbackEl.className = "";
+          feedbackEl.textContent = `${currentCard[0]} is ${accepted[0]}`;
+          answerRevealed = true;
+        }
+      }
+
+      // Desktop Spacebar & Enter handling
+      answerInput.addEventListener("keydown", (event) => {
+        if (event.key === " " || event.code === "Space") {
+          event.preventDefault();
+          evaluateSubmission();
+          return;
+        }
+        if (event.key === "Enter") {
+          event.preventDefault();
+          nudgeWhisper();
+          return;
+        }
+        if (event.key.length === 1) {
+          audio.playKeyTap();
+        }
+      });
+
+      // Mobile / IME Spacebar detection via input event
+      answerInput.addEventListener("input", () => {
+        if (answerRevealed) {
+          clearFeedback();
+        }
+        const val = answerInput.value;
+        if (/\s/.test(val)) {
+          answerInput.value = val.replace(/\s+/g, "");
+          evaluateSubmission();
+          return;
+        }
+        updateWhisperState();
+      });
+
+      answerForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        nudgeWhisper();
+      });
+
+      // Show Answer button
+      revealBtn.addEventListener("click", () => {
+        feedbackEl.className = "";
+        feedbackEl.textContent = `Answer: ${currentCard[1][0]}`;
+        answerRevealed = true;
+        answerInput.focus();
+      });
+
+      // Floating Rōmaji Help Dialog
+      function openRomajiDialog() {
+        if (typeof romajiDialog.showModal === "function") {
+          romajiDialog.showModal();
+        } else {
+          romajiDialog.setAttribute("open", "");
+        }
+        romajiInfoBtn.setAttribute("aria-expanded", "true");
+      }
+
+      function closeRomajiDialog() {
+        if (typeof romajiDialog.close === "function" && romajiDialog.open) {
+          romajiDialog.close();
+        } else {
+          romajiDialog.removeAttribute("open");
+        }
+        romajiInfoBtn.setAttribute("aria-expanded", "false");
+        answerInput.focus();
+      }
+
+      romajiInfoBtn.addEventListener("click", openRomajiDialog);
+      romajiCloseBtn.addEventListener("click", closeRomajiDialog);
+      romajiDialog.addEventListener("click", (event) => {
+        if (event.target === romajiDialog) {
+          closeRomajiDialog();
+        }
+      });
+      romajiDialog.addEventListener("close", () => {
+        romajiInfoBtn.setAttribute("aria-expanded", "false");
+      });
+
+      // Back button resets current drill counters cleanly
+      document.getElementById("back").addEventListener("click", () => {
+        combo = 0;
+        correctCount = 0;
+        totalCount = 0;
+        comboCountEl.textContent = "0";
+        updateStats();
+        zen.onMiss();
+        nextCard();
+        answerInput.focus();
+      });
+
+      // Unlock Web Audio on first mobile/desktop tap
+      document.addEventListener("pointerdown", () => audio.init(), { once: true });
+
+      // Session Controls (Theme, Sound & Script Filter)
+      const themeBtn = document.getElementById("toggle-theme");
+      themeBtn.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "Dark" : "Light";
+        answerInput.focus();
+      });
+
+      const sfxBtn = document.getElementById("toggle-sfx");
+      sfxBtn.addEventListener("click", () => {
+        const next = !audio.enabled;
+        audio.setEnabled(next);
+        sfxBtn.textContent = next ? "Sound: On" : "Sound: Off";
+        sfxBtn.classList.toggle("active", next);
+        answerInput.focus();
+      });
+
+      function applyDeckFilter(filter) {
+        if (filter === "Both") {
+          activeDeck = KANA_DECK.slice();
+        } else {
+          activeDeck = KANA_DECK.filter((c) => c[2] === filter);
+        }
+        deckSizeEl.textContent = `${activeDeck.length} kana`;
+        renderDeckScriptTags(scriptTagContainer, activeDeck);
+        nextCard();
+      }
+
+      document.querySelectorAll("[data-script-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-script-filter]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyDeckFilter(btn.getAttribute("data-script-filter"));
+          answerInput.focus();
+        });
+      });
+
+      // Initialize session
+      applyDeckFilter("Both");
+      updateStats();
+      zen.sync(0, false);
+      answerInput.focus();
+    })();
+  </script>
+</body>
+</html>
