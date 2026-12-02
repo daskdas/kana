@@ -930,6 +930,647 @@ button.kanji-collection:hover{background:var(--soft)}
 @media(forced-colors:active){
  .zen-practice .hibi-zen-input-shell:focus-within{outline:2px solid Highlight;outline-offset:2px}
 }
+@scope (#reading-card.zen-practice) {
+    /* Practice Card Shell */
+    #drill {
+      width: 100%;
+      max-width: 488px;
+      margin: 0 auto;
+    }
+
+    .practice-card {
+      --practice-surface: #fffbf5;
+      --practice-border: #c4b6ae;
+      --practice-muted: #6b595f;
+      --practice-track: #efe5da;
+      background: var(--practice-surface);
+      border: 1px solid var(--practice-border);
+      border-radius: 18px;
+      color: #483440;
+      box-shadow: 0 10px 30px rgba(42, 30, 24, 0.06);
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    [data-theme="dark"] .practice-card {
+      --practice-surface: #302b2e;
+      --practice-border: #695b60;
+      --practice-muted: #c4b5b3;
+      --practice-track: #41383b;
+      color: #f8efe5;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Top Bar */
+    .reading-practice > .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px 8px;
+      color: var(--practice-muted);
+      font-size: 14px;
+    }
+
+    .reading-practice #back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .reading-practice #back:hover {
+      color: var(--ink);
+    }
+
+    .drill-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #trial-clock {
+      color: var(--practice-ink);
+      font-weight: 700;
+    }
+
+    /* Combo Header (Streamlined single-line counter + stage indicator) */
+    #combo-meter {
+      margin: 2px 22px 0;
+    }
+
+    .combo-copy {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 22px;
+      color: var(--practice-muted);
+      font-size: 13px;
+    }
+
+    #combo-count {
+      color: var(--ink);
+      margin-inline-start: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #combo-milestone {
+      color: var(--practice-muted);
+      font-weight: 500;
+      text-align: end;
+      transition: color 0.25s ease;
+    }
+
+    #combo-milestone.is-milestone {
+      color: var(--practice-ink);
+      font-weight: 700;
+    }
+
+    /* Minimal Fallback Progress Bar (Only shown when FX are disabled) */
+    #stamp-meter {
+      display: none;
+      margin-top: 6px;
+    }
+
+    [data-combo-effects="off"] #stamp-meter {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #stamp-meter {
+        display: block;
+      }
+    }
+
+    .fallback-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--practice-track);
+      overflow: hidden;
+    }
+
+    .fallback-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--practice-fill);
+      transition: width 0.2s ease-out;
+    }
+
+    /* Script Tags — Clean 8px vertical spacing above and below */
+    .script-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px auto 8px;
+      padding-inline: 22px;
+    }
+
+    .script-tag {
+      padding: 2px 9px;
+      border: 1px solid var(--practice-border);
+      border-radius: 999px;
+      background: var(--practice-surface);
+      color: var(--practice-muted);
+      font: 500 0.75rem/1.35 system-ui, sans-serif;
+    }
+
+    [data-script-tags="off"] .script-tag-list,
+    .script-tag-list:empty {
+      display: none;
+    }
+
+    /* Prompt Stage & Glyph */
+    .prompt-stage {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: clamp(168px, 30dvh, 224px);
+      padding-inline: clamp(26px, 8vw, 50px);
+      margin: 0;
+    }
+
+    .prompt-center {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+    }
+
+    .reading-practice #glyph {
+      font-family: var(--kana-font);
+      font-size: clamp(72px, 14dvh, 104px);
+      font-weight: 700;
+      line-height: 1.12;
+      position: relative;
+      z-index: 3;
+      user-select: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+    }
+
+    .reading-practice #glyph.is-popping {
+      transform: scale(1.07);
+    }
+
+    /* ==========================================================================
+       2. TSUSHIMA ZEN STAGE LAYERS & TANZAKU INPUT SHELL
+       ========================================================================== */
+    .hibi-karesansui-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .hibi-sand-ring {
+      fill: none;
+      stroke: var(--practice-border);
+      stroke-width: 1.1;
+      stroke-dasharray: 4 3;
+      opacity: 0;
+      transition: opacity 0.45s ease, stroke 0.45s ease;
+    }
+
+    .hibi-sand-ring.is-active {
+      opacity: 0.55;
+    }
+
+    .hibi-sand-ring.is-complete {
+      opacity: 0.72;
+      stroke-dasharray: none;
+      stroke: color-mix(in srgb, var(--practice-muted) 45%, transparent);
+    }
+
+    #hibi-stage-zen-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* SVG Ensō Brush Progress Ring */
+    .hibi-enso-wrap {
+      position: absolute;
+      width: 158px;
+      height: 158px;
+      pointer-events: none;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+    }
+
+    .hibi-enso-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-92deg);
+      overflow: visible;
+    }
+
+    .hibi-enso-track {
+      fill: none;
+      stroke: var(--practice-border);
+      stroke-width: 2.2;
+      opacity: 0.26;
+    }
+
+    .hibi-enso-stroke {
+      fill: none;
+      stroke: var(--practice-ink);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 415;
+      stroke-dashoffset: 415;
+      opacity: 0.85;
+      transition: stroke-dashoffset 0.42s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+
+    .hibi-enso-stroke.is-complete {
+      stroke: var(--rust);
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--rust) 35%, transparent));
+    }
+
+    [data-combo-effects="off"] .hibi-karesansui-svg,
+    [data-combo-effects="off"] #hibi-stage-zen-canvas,
+    [data-combo-effects="off"] .hibi-enso-wrap,
+    [data-combo-effects="off"] .stage-fx {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hibi-karesansui-svg,
+      #hibi-stage-zen-canvas,
+      .hibi-enso-wrap,
+      .stage-fx {
+        display: none;
+      }
+    }
+
+    /* Vermilion Hanko Milestone Stamp */
+    .stage-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hibi-hanko-stamp {
+      position: absolute;
+      right: 24px;
+      bottom: 14px;
+      padding: 4px 7px;
+      border: 2px solid var(--rust);
+      border-radius: 5px;
+      color: var(--rust);
+      background: color-mix(in srgb, var(--practice-surface) 86%, transparent);
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      writing-mode: vertical-rl;
+      line-height: 1.1;
+      opacity: 0;
+      transform: scale(1.45) rotate(-8deg);
+      pointer-events: none;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--rust) 18%, transparent);
+    }
+
+    .hibi-hanko-stamp.is-stamped {
+      animation: hibiHankoStamp 2.4s cubic-bezier(0.18, 0.89, 0.32, 1.15) forwards;
+    }
+
+    @keyframes hibiHankoStamp {
+      0% {
+        opacity: 0;
+        transform: scale(1.65) rotate(-10deg);
+      }
+      12% {
+        opacity: 0.96;
+        transform: scale(0.96) rotate(-4deg);
+      }
+      18% {
+        opacity: 0.94;
+        transform: scale(1) rotate(-5deg);
+      }
+      80% {
+        opacity: 0.9;
+        transform: scale(1) rotate(-5deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.98) rotate(-5deg);
+      }
+    }
+
+    /* Response Area */
+    .reading-practice .stacked-response {
+      padding: 12px 22px 18px;
+    }
+
+    .answer-label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .reading-practice .answer-label label {
+      font-size: 14px;
+      font-weight: 650;
+      color: inherit;
+    }
+
+    .reading-practice #romaji-info {
+      display: inline-grid;
+      place-items: center;
+      min-width: 22px;
+      min-height: 22px;
+      padding: 0;
+      border: 1px solid var(--practice-muted);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--practice-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reading-practice #romaji-info:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Floating Rōmaji Help Dialog (Never pushes card content) */
+    .hibi-romaji-dialog {
+      border: 1px solid var(--practice-border);
+      border-radius: 14px;
+      background: var(--practice-surface);
+      color: inherit;
+      padding: 16px 18px;
+      max-width: min(360px, calc(100vw - 32px));
+      box-shadow: 0 16px 40px rgba(32, 22, 18, 0.22);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hibi-romaji-dialog::backdrop {
+      background: rgba(24, 18, 16, 0.42);
+      backdrop-filter: blur(2px);
+    }
+
+    .hibi-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .hibi-dialog-close {
+      border: 0;
+      background: transparent;
+      color: var(--practice-muted);
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .hibi-dialog-close:hover {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    /* Tanzaku (短冊) Washi Slip Input Field */
+    .reading-practice #answer-form {
+      display: block;
+      margin: 0;
+    }
+
+    .reading-practice #answer-form button.primary {
+      display: none;
+    }
+
+    .hibi-zen-input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      border-radius: 12px;
+      background: var(--tile);
+      border: 1px solid var(--practice-border);
+      box-shadow: inset 0 0 0 3px var(--tile), inset 0 0 0 4px color-mix(in srgb, var(--practice-border) 42%, transparent);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    [data-theme="dark"] .hibi-zen-input-shell {
+      background: #252123;
+      box-shadow: inset 0 0 0 3px #252123, inset 0 0 0 4px color-mix(in srgb, var(--practice-border) 35%, transparent);
+    }
+
+    .hibi-zen-input-shell:focus-within {
+      border-color: var(--practice-muted);
+    }
+
+    .hibi-zen-input-shell.is-correct {
+      border-color: var(--moss);
+      box-shadow: inset 0 0 0 3px var(--tile), 0 0 0 3px color-mix(in srgb, var(--moss) 22%, transparent);
+    }
+
+    [data-theme="dark"] .hibi-zen-input-shell.is-correct {
+      box-shadow: inset 0 0 0 3px #252123, 0 0 0 3px color-mix(in srgb, var(--moss) 26%, transparent);
+    }
+
+    .hibi-zen-input-shell.is-wrong {
+      border-color: var(--error);
+      animation: hibiInputTremor 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes hibiInputTremor {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(2px); }
+    }
+
+    .reading-practice .stacked-response #answer.hibi-zen-input {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: inherit;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 12px 16px;
+      caret-color: var(--practice-ink);
+    }
+
+    .reading-practice .stacked-response #answer.hibi-zen-input::placeholder {
+      color: var(--practice-muted);
+      opacity: 0.65;
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .reading-practice .stacked-response #answer.hibi-zen-input:focus {
+      outline: none !important;
+    }
+
+    /* Center-outward sumi-ink focus underline */
+    .hibi-ink-stroke {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--practice-ink);
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0.75;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hibi-zen-input-shell:focus-within .hibi-ink-stroke {
+      transform: scaleX(1);
+    }
+
+    /* Feedback Line */
+    .reading-practice #feedback {
+      margin: 8px 0 0;
+      min-height: 20px;
+      text-align: center;
+      color: var(--practice-muted);
+      font-size: 14px;
+    }
+
+    .reading-practice #feedback:empty {
+      margin: 0;
+      min-height: 0;
+    }
+
+    #feedback.success {
+      color: var(--practice-ink);
+      font-weight: 650;
+    }
+
+    .correct-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 1.25em;
+      height: 1.25em;
+      margin-inline-end: 0.4em;
+      border-radius: 50%;
+      background: var(--bulk-hover);
+      line-height: 1;
+    }
+
+    /* Bottom Action Bar: Show Answer | Centered Whisper | Stats */
+    .stacked-response > .bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--practice-muted);
+      font-size: 13px;
+    }
+
+    .reading-practice #reveal {
+      justify-self: start;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      color: var(--practice-muted);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .reading-practice #reveal:hover {
+      color: var(--ink);
+    }
+
+    .hibi-space-whisper {
+      justify-self: center;
+      font-size: 11.5px;
+      color: var(--practice-muted);
+      opacity: 0.72;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      transition: opacity 0.45s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hibi-space-whisper.is-active {
+      opacity: 0.95;
+      color: var(--ink);
+    }
+
+    .hibi-space-whisper.is-faded {
+      opacity: 0;
+    }
+
+    .hibi-space-whisper.is-nudge {
+      opacity: 1 !important;
+      color: var(--practice-ink);
+      transform: scale(1.06);
+    }
+
+    #stats {
+      justify-self: end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-height: 550px) {
+      .reading-practice > .bar {
+        padding-block: 6px;
+      }
+      .reading-practice .prompt-stage {
+        min-height: 112px;
+      }
+      .reading-practice #glyph {
+        font-size: 64px;
+      }
+      .reading-practice .stacked-response {
+        padding-top: 6px;
+      }
+    }
+
+
+:scope{padding:0}
+:scope #stamp-meter{display:none!important}
+:scope .stacked-response>.bar{display:grid;grid-template-columns:1fr auto 1fr}
+:scope #stats{grid-column:auto;grid-row:auto}
+:scope #hibi-space-whisper{grid-column:auto;grid-row:auto}
+:scope #romaji-help{margin:auto}
+:scope #glyph.word-prompt{font-size:clamp(29px,8vw,60px)}
+}
 </style></head><body><canvas id="hibi-viewport-zen-canvas" aria-hidden="true" hidden></canvas><div class="app-sheet"><header><button type="button" id="home" aria-label="Hibi home"><svg class="hibi-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108.7939" height="44" viewBox="16 0 108.7939 44" role="img" aria-labelledby="badge-title">
 <title id="badge-title">Hibi — 日々</title>
 
@@ -994,13 +1635,40 @@ button.kanji-collection:hover{background:var(--soft)}
 <li><strong>Classic · Basic Hiragana</strong><span>Today · 16 of 20 correct first try</span></li>
 <li><strong>Quick Recall · Mixed kana</strong><span>Yesterday · 8 recalled, 2 to revisit (self-assessed)</span></li>
 <li><strong>Quick Recall · Hands-free Katakana</strong><span>3 days ago · 10 items seen</span></li>
-</ul></section></div><div id="settings-panel" role="tabpanel" aria-labelledby="Settings" hidden><div class="script-intro"><span class="settings-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 3v6m9 0v6M6 15v6"/></svg></span><div><h1 class="setup-title">Settings</h1><p>Adjust how you practise.</p></div></div><fieldset class="font-options" id="kana-font" aria-describedby="font-description"><legend>Kana font</legend><p class="setting-description" id="font-description">Choose how kana look in the selection cards and practice prompts.</p><div class="font-cards"><label class="font-card" data-preview="gothic"><input type="radio" name="kana-font" value="gothic"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Gothic</strong><small>Screen</small></label><label class="font-card" data-preview="textbook"><input type="radio" name="kana-font" value="textbook"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Kyōkasho</strong><small>Textbook</small></label><label class="font-card" data-preview="mincho"><input type="radio" name="kana-font" value="mincho"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Minchō</strong><small>Print</small></label></div></fieldset><fieldset class="font-options" aria-describedby="reference-description"><legend>Kana reference</legend><p class="setting-description" id="reference-description">Look up readings for your selected kana during a drill, grouped by script and category.</p><label class="reference-option"><input id="reference-enabled" type="checkbox">Show kana reference during practice</label></fieldset><fieldset class="font-options" aria-describedby="timer-description"><legend>Time Trial</legend><p class="setting-description" id="timer-description">Your finish time always appears in the recap.</p><label class="reference-option"><input id="trial-timer-enabled" type="checkbox">Show the live timer</label></fieldset><fieldset class="font-options" aria-describedby="combo-effects-description"><legend>Practice display</legend><p class="setting-description" id="combo-effects-description">Choose what to show on practice cards.</p><label class="reference-option"><input id="script-tags-enabled" type="checkbox">Show script tags</label><label class="reference-option" hidden><input id="combo-bar-enabled" type="checkbox">Show Ink Stamps bar</label><label class="reference-option"><input id="combo-effects-enabled" type="checkbox">Show sparkles and combo animations</label></fieldset><fieldset class="font-options" id="sound-settings" aria-describedby="sound-description"><legend>Sound</legend><p class="setting-description" id="sound-description">Play a short chime when you reach a combo milestone in regular practice.</p><label class="reference-option"><input id="combo-sound-enabled" type="checkbox">Play combo sounds</label></fieldset><fieldset class="font-options" aria-describedby="pronunciation-description"><legend>Pronunciation</legend><p class="setting-description" id="pronunciation-description">Hear the Japanese pronunciation after a correct answer.</p><label class="reference-option"><input id="pronunciation-enabled" type="checkbox">Read correct answers aloud</label><p class="setting-description" id="pronunciation-status" role="status" hidden></p></fieldset></div></section>
+</ul></section></div><div id="settings-panel" role="tabpanel" aria-labelledby="Settings" hidden><div class="script-intro"><span class="settings-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 3v6m9 0v6M6 15v6"/></svg></span><div><h1 class="setup-title">Settings</h1><p>Adjust how you practise.</p></div></div><fieldset class="font-options" id="kana-font" aria-describedby="font-description"><legend>Kana font</legend><p class="setting-description" id="font-description">Choose how kana look in the selection cards and practice prompts.</p><div class="font-cards"><label class="font-card" data-preview="gothic"><input type="radio" name="kana-font" value="gothic"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Gothic</strong><small>Screen</small></label><label class="font-card" data-preview="textbook"><input type="radio" name="kana-font" value="textbook"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Kyōkasho</strong><small>Textbook</small></label><label class="font-card" data-preview="mincho"><input type="radio" name="kana-font" value="mincho"><span class="font-sample" lang="ja" aria-hidden="true"></span><strong>Minchō</strong><small>Print</small></label></div></fieldset><fieldset class="font-options" aria-describedby="reference-description"><legend>Kana reference</legend><p class="setting-description" id="reference-description">Look up readings for your selected kana during a drill, grouped by script and category.</p><label class="reference-option"><input id="reference-enabled" type="checkbox">Show kana reference during practice</label></fieldset><fieldset class="font-options" aria-describedby="timer-description"><legend>Time Trial</legend><p class="setting-description" id="timer-description">Your finish time always appears in the recap.</p><label class="reference-option"><input id="trial-timer-enabled" type="checkbox">Show the live timer</label></fieldset><fieldset class="font-options" aria-describedby="combo-effects-description"><legend>Practice display</legend><p class="setting-description" id="combo-effects-description">Choose what to show on practice cards.</p><label class="reference-option"><input id="script-tags-enabled" type="checkbox">Show script tags</label><label class="reference-option" hidden><input id="combo-bar-enabled" type="checkbox">Show Ink Stamps bar</label><label class="reference-option"><input id="combo-effects-enabled" type="checkbox">Show combo animations</label></fieldset><fieldset class="font-options" id="sound-settings" aria-describedby="sound-description"><legend>Sound</legend><p class="setting-description" id="sound-description">Play a short chime when you reach a combo milestone in regular practice.</p><label class="reference-option"><input id="combo-sound-enabled" type="checkbox">Play combo sounds</label></fieldset><fieldset class="font-options" aria-describedby="pronunciation-description"><legend>Pronunciation</legend><p class="setting-description" id="pronunciation-description">Hear the Japanese pronunciation after a correct answer.</p><label class="reference-option"><input id="pronunciation-enabled" type="checkbox">Read correct answers aloud</label><p class="setting-description" id="pronunciation-status" role="status" hidden></p></fieldset></div></section>
 <section id="quick-recall" hidden aria-label="Quick Recall"><article class="practice-card"><div class="bar"><button id="qr-back">← Back</button><span>Quick Recall · <span id="qr-position"></span></span></div>
 <div id="qr-script-tag" class="script-tag-list" lang="en"></div><div id="qr-prompt" class="stage" lang="ja" tabindex="-1"></div>
 <div class="stacked-response"><p id="qr-reading" role="status"></p><div id="qr-timing"><progress id="qr-progress" aria-label="Time remaining"></progress> <span id="qr-clock" aria-hidden="true"></span></div>
 <div class="explore-controls" id="qr-controls"><button id="qr-pause">Pause</button><button id="qr-replay">Replay item</button><button id="qr-next">Reveal reading</button><button id="qr-got">Got it</button><button id="qr-missed">Needs practice</button></div>
 <div id="qr-recap" hidden><h2 tabindex="-1" id="qr-finish">Round complete</h2><p id="qr-summary"></p><button id="qr-review">Practise missed items</button></div>
-</div></article></section><section id="drill" hidden><h1 id="drill-title">Reading practice</h1><article id="reading-card" class="practice-card"><div class="bar"><button id="back" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Back</button><div class="drill-meta"><span id="deck-size"></span><span id="trial-clock" aria-label="Elapsed time" hidden></span></div></div><div id="combo-meter" hidden><div class="combo-copy"><span><span id="combo-label">Combo</span> <strong id="combo-count">0</strong></span><span id="combo-milestone" role="status"></span></div><div id="stamp-meter"><div class="aura" aria-hidden="true"></div><div id="combo-progress" role="progressbar" aria-labelledby="combo-label" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"></div><div class="bar-fx" aria-hidden="true"></div><div class="hit" aria-hidden="true"></div></div></div><div id="classic-script-tag" class="script-tag-list" lang="en"></div><div class="prompt-stage" id="prompt-stage"><svg class="hibi-karesansui-svg hibi-zen-decoration" viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+</div></article></section><section id="drill" hidden><h1 id="drill-title">Reading practice</h1><article id="reading-card" class="practice-card">
+      <div class="bar">
+        <button id="back" type="button">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5m7-7-7 7 7 7" />
+          </svg>
+          Back
+        </button>
+        <div class="drill-meta">
+          <span id="deck-size">92 kana</span>
+          <span id="trial-clock" aria-label="Elapsed time" hidden></span>
+        </div>
+      </div>
+
+      <div id="combo-meter">
+        <div class="combo-copy">
+          <span><span id="combo-label">Combo</span> <strong id="combo-count">0</strong></span>
+          <span id="combo-milestone" role="status">I · Karesansui</span>
+        </div>
+        <!-- Fallback progress bar shown only when animations/FX are turned off -->
+        <div id="stamp-meter"><div class="aura" aria-hidden="true"></div><div id="combo-progress" role="progressbar" aria-labelledby="combo-label" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"></div><div class="bar-fx" aria-hidden="true"></div><div class="hit" aria-hidden="true"></div></div>
+      </div>
+
+      <div id="classic-script-tag" class="script-tag-list" lang="en"></div>
+
+      <div class="prompt-stage" id="prompt-stage">
+        <!-- Stage I: Karesansui concentric raked sand grooves -->
+        <svg class="hibi-karesansui-svg hibi-zen-decoration" viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <ellipse class="hibi-sand-ring" data-ring="1" cx="220" cy="110" rx="96" ry="62" />
           <ellipse class="hibi-sand-ring" data-ring="2" cx="220" cy="110" rx="122" ry="78" />
           <ellipse class="hibi-sand-ring" data-ring="3" cx="220" cy="110" rx="148" ry="94" />
@@ -1018,13 +1686,57 @@ button.kanji-collection:hover{background:var(--soft)}
           </svg>
         </div>
 
-<div class="prompt-center"><div id="glyph" class="stage" lang="ja"></div><div id="prompt-burst" class="stage-fx" aria-hidden="true"></div><div class="stage-fx hibi-zen-decoration" aria-hidden="true"><div id="hibi-hanko-stamp" class="hibi-hanko-stamp" lang="ja"></div></div></div></div><div class="stacked-response"><div class="answer-label"><label for="answer">Reading in rōmaji</label><button type="button" id="romaji-info" aria-label="About rōmaji" aria-controls="romaji-help" aria-expanded="false">?</button></div><dialog id="romaji-help" class="hibi-romaji-dialog" aria-labelledby="romaji-help-title">
+        <div class="prompt-center">
+          <div id="glyph" class="stage" lang="ja">あ</div>
+        </div>
+
+        <div id="prompt-burst" class="stage-fx" aria-hidden="true">
+          <div id="hibi-hanko-stamp" class="hibi-hanko-stamp">枯山水</div>
+        </div>
+      </div>
+
+      <div class="stacked-response">
+        <div class="answer-label">
+          <label for="answer">Reading in rōmaji</label>
+          <button type="button" id="romaji-info" aria-label="About rōmaji" aria-controls="romaji-help" aria-expanded="false">?</button>
+        </div>
+
+        <dialog id="romaji-help" class="hibi-romaji-dialog" aria-labelledby="romaji-help-title">
           <div class="hibi-dialog-head">
             <span id="romaji-help-title">About rōmaji</span>
             <button type="button" id="romaji-help-close" class="hibi-dialog-close" aria-label="Close help">&times;</button>
           </div>
           <p style="margin: 0;">Rōmaji is Japanese written with Latin letters. For <b>か</b>, type <b>ka</b> and press <b>Space</b> to submit.</p>
-        </dialog><form id="answer-form"><div id="zen-input-shell" class="hibi-zen-input-shell"><input id="answer" class="input" placeholder="Type the reading" autocorrect="off" enterkeyhint="done" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="hibi-ink-stroke" aria-hidden="true"></span></div><button type="submit" class="primary">Check</button></form><p id="feedback" role="status"></p><div class="bar"><button id="reveal">Show answer</button><span id="hibi-space-whisper" class="hibi-space-whisper">Space to submit</span><span id="stats"></span></div></div></article><article id="review-recap" class="practice-card practice-recap" hidden><h2 id="review-finish" tabindex="-1"></h2><p id="review-result"></p><div class="bar"><button class="primary" type="button" id="review-retry">Retry missed kana</button><button type="button" id="review-back">Back</button></div></article><article id="trial-recap" class="practice-card practice-recap" hidden><p class="trial-caption">Time Trial · Basic Hiragana</p><h2 id="trial-finish" tabindex="-1">Round complete</h2><p id="trial-time"></p><p id="trial-result"></p><p id="trial-accuracy"></p><div class="bar"><button class="primary" id="trial-retry" type="button">Beat your best</button><button id="trial-back" type="button">Back to setup</button></div></article><details id="chart"><summary>Kana reference</summary><div id="reference"></div></details></section><footer class="notefoot"><span>Design preview · Illustrative history</span><details><summary>Design notes &amp; credits</summary><p>Home brings together the script picker and a suggested review. Progress combines weekly activity, practice history and the kana chart.</p><p>The review screens explore bounded practice and a retry for missed readings. Practice data on the report is a fixed example. Device fonts are used for this offline comparison. No account is required.</p><p>Pattern references: <a href="https://help.coinbase.com/en/trading-and-funding/watchlist">Coinbase watchlists</a>, <a href="https://blog.duolingo.com/guide-to-duolingo-practice-hub/">Duolingo Practice Hub</a>, <a href="https://knowledge.wanikani.com/getting-started/first-reviews/">WaniKani reviews</a>, <a href="https://realkana.com/">Real Kana</a>, <a href="https://www.nngroup.com/articles/progressive-disclosure/">Jakob Nielsen on progressive disclosure</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">W3C on use of colour</a>.</p><details><summary>Typeface notice for Hibi artwork</summary><pre style="white-space:pre-wrap">This Font Software is licensed under the SIL Open Font License,
+        </dialog>
+
+        <form id="answer-form" autocomplete="off">
+          <div id="zen-input-shell" class="hibi-zen-input-shell">
+            <input
+              id="answer"
+              class="input hibi-zen-input"
+              type="text"
+              inputmode="latin"
+              placeholder="Type the reading"
+              autocorrect="off"
+              enterkeyhint="done"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <span class="hibi-ink-stroke" aria-hidden="true"></span>
+          </div>
+          <button type="submit" class="primary">Check</button>
+        </form>
+
+        <p id="feedback" role="status"></p>
+
+        <div class="bar">
+          <button type="button" id="reveal">Show answer</button>
+          <span id="hibi-space-whisper" class="hibi-space-whisper">␣ space to submit</span>
+          <span id="stats">0 / 0</span>
+        </div>
+      </div>
+    </article><article id="review-recap" class="practice-card practice-recap" hidden><h2 id="review-finish" tabindex="-1"></h2><p id="review-result"></p><div class="bar"><button class="primary" type="button" id="review-retry">Retry missed kana</button><button type="button" id="review-back">Back</button></div></article><article id="trial-recap" class="practice-card practice-recap" hidden><p class="trial-caption">Time Trial · Basic Hiragana</p><h2 id="trial-finish" tabindex="-1">Round complete</h2><p id="trial-time"></p><p id="trial-result"></p><p id="trial-accuracy"></p><div class="bar"><button class="primary" id="trial-retry" type="button">Beat your best</button><button id="trial-back" type="button">Back to setup</button></div></article><details id="chart"><summary>Kana reference</summary><div id="reference"></div></details></section><footer class="notefoot"><span>Design preview · Illustrative history</span><details><summary>Design notes &amp; credits</summary><p>Home brings together the script picker and a suggested review. Progress combines weekly activity, practice history and the kana chart.</p><p>The review screens explore bounded practice and a retry for missed readings. Practice data on the report is a fixed example. Device fonts are used for this offline comparison. No account is required.</p><p>Pattern references: <a href="https://help.coinbase.com/en/trading-and-funding/watchlist">Coinbase watchlists</a>, <a href="https://blog.duolingo.com/guide-to-duolingo-practice-hub/">Duolingo Practice Hub</a>, <a href="https://knowledge.wanikani.com/getting-started/first-reviews/">WaniKani reviews</a>, <a href="https://realkana.com/">Real Kana</a>, <a href="https://www.nngroup.com/articles/progressive-disclosure/">Jakob Nielsen on progressive disclosure</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">W3C on use of colour</a>.</p><details><summary>Typeface notice for Hibi artwork</summary><pre style="white-space:pre-wrap">This Font Software is licensed under the SIL Open Font License,
 Version 1.1.
 
 This license is copied below, and is also available with a FAQ at:
@@ -1439,7 +2151,6 @@ trialTimerEnabled.checked=prefs.trialTimerEnabled!==false;
 trialTimerEnabled.onchange=save;
 const comboSoundEnabled=byId('combo-sound-enabled');
 comboSoundEnabled.checked=prefs.comboSoundEnabled===true;
-comboSoundEnabled.onchange=save;
 const scriptTagsEnabled=byId('script-tags-enabled');
 scriptTagsEnabled.checked=prefs.scriptTagsEnabled!==false;
 function syncScriptTags(){
@@ -1452,7 +2163,6 @@ const comboBarEnabled=byId('combo-bar-enabled');
 comboBarEnabled.checked=prefs.comboBarEnabled!==false;
 const comboEffectsEnabled=byId('combo-effects-enabled');
 comboEffectsEnabled.checked=prefs.comboEffectsEnabled!==false;
-byId('sound-settings').hidden=typeof AudioContext!=='function';
 const basicKanaAudio=JSON.parse(byId('basic-kana-audio').textContent);
 const savedPronunciations=Object.keys(basicKanaAudio).length>0;
 const pronunciationAudio=savedPronunciations?new Audio():null;
@@ -2158,7 +2868,7 @@ function canAnimateCombo(){
 function clearComboEffects(){
  stampSparkles.replaceChildren();
  stampHit.replaceChildren();
- promptBurst.replaceChildren();
+ for(const node of [...promptBurst.children])if(node.id!=='hibi-hanko-stamp')node.remove();
 }
 function renderStampAura(tier){
  stampAura.replaceChildren();
@@ -2176,41 +2886,219 @@ function syncComboEffects(){
 comboBarEnabled.onchange=comboEffectsEnabled.onchange=()=>{syncComboEffects();save()};
 comboReducedMotion.addEventListener('change',syncComboEffects);
 syncComboEffects();
-let comboAudio=null;
-const comboChimes=[
- [523.25,659.25],
- [523.25,659.25,783.99],
- [587.33,739.99,880],
- [659.25,783.99,1046.50],
- [659.25,783.99,1046.50,1174.66],
- [783.99,987.77,1174.66,1567.98],
- [783.99,987.77,1174.66,1567.98,2093.00]
-];
+    class TsushimaAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.master = null;
+        this.compressor = null;
+        this.enabled = false;
+        this.volume = 0.42;
+        // Japanese Insen scale frequencies (D4, Eb4, G4, A4, C5, D5)
+        this.insenScale = [293.66, 311.13, 392.0, 440.0, 523.25, 587.33];
+      }
 
-function prepareComboAudio(){
- if(!comboSoundEnabled.checked||typeof AudioContext!=='function')return;
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.value = -18;
+          this.compressor.knee.value = 18;
+          this.compressor.ratio.value = 6;
+          this.compressor.attack.value = 0.005;
+          this.compressor.release.value = 0.2;
+
+          this.master = this.ctx.createGain();
+          this.master.gain.value = this.enabled ? this.volume : 0;
+
+          this.compressor.connect(this.master);
+          this.master.connect(this.ctx.destination);
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      setEnabled(flag) {
+        this.enabled = Boolean(flag);
+        if (this.master && this.ctx) {
+          this.master.gain.setTargetAtTime(this.enabled ? this.volume : 0, this.ctx.currentTime, 0.02);
+        }
+      }
+
+      // Soft low-passed hinoki wood tap on keystroke
+      playKeyTap() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(210 + Math.random() * 25, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.022);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(480, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.024);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(now);
+        osc.stop(now + 0.028);
+      }
+
+      // Breathy Shakuhachi bamboo flute note for hits 1-4
+      playShakuhachiNote(stepIndex, streak) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const freq = this.insenScale[stepIndex % this.insenScale.length];
+
+        // Fundamental flute body
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "sine";
+        overtone.type = "triangle";
+
+        // Subtle meri/kari upward pitch scoop characteristic of shakuhachi
+        osc.frequency.setValueAtTime(freq * 0.965, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.09);
+
+        overtone.frequency.setValueAtTime(freq * 2 * 0.965, now);
+        overtone.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.09);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.value = streak >= 6 ? 0.14 : 0.08;
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1150, now);
+        filter.frequency.exponentialRampToValueAtTime(720, now + 0.42);
+
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.46);
+
+        osc.connect(filter);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 0.48);
+        overtone.stop(now + 0.48);
+      }
+
+      // Deep Buddhist Bonshō temple bronze bell + Fūrin wind chime on every 5th hit
+      playBonshoMilestone() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const partials = [
+          { freq: 73.42, amp: 0.36, dur: 2.3 },   // D2 deep bronze fundamental
+          { freq: 110.0, amp: 0.2, dur: 1.85 },   // A2 fifth
+          { freq: 146.83, amp: 0.14, dur: 1.5 },  // D3 octave
+          { freq: 293.66, amp: 0.06, dur: 0.95 }  // D4 warm shimmer
+        ];
+
+        partials.forEach((p) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(p.freq, now);
+
+          gain.gain.setValueAtTime(0.0008, now);
+          gain.gain.linearRampToValueAtTime(p.amp, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0006, now + p.dur);
+
+          osc.connect(gain);
+          gain.connect(this.compressor);
+          osc.start(now);
+          osc.stop(now + p.dur + 0.05);
+        });
+
+        // Delicate Fūrin glass wind chime sparkle 200ms after bell strike
+        [1760, 2637.02].forEach((chimeFreq, idx) => {
+          const start = now + 0.2 + idx * 0.14;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(chimeFreq, start);
+
+          gain.gain.setValueAtTime(0.0005, start);
+          gain.gain.linearRampToValueAtTime(0.045, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0004, start + 0.75);
+
+          osc.connect(gain);
+          gain.connect(this.compressor);
+          osc.start(start);
+          osc.stop(start + 0.8);
+        });
+      }
+
+      // Soft low-passed wooden thud on miss
+      playMissThud() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(135, now);
+        osc.frequency.exponentialRampToValueAtTime(64, now + 0.18);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(260, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.2);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.compressor);
+
+        osc.start(now);
+        osc.stop(now + 0.22);
+      }
+    }
+
+
+const zenAudio=new TsushimaAudioEngine();
+const zenAudioAvailable=typeof (window.AudioContext||window.webkitAudioContext)==='function';
+byId('sound-settings').hidden=!zenAudioAvailable;
+function playZenSound(method,...args){
  try{
-  comboAudio??=new AudioContext();
-  if(comboAudio.state!=='running')comboAudio.resume().catch(()=>{});
+  zenAudio.setEnabled(comboSoundEnabled.checked);
+  zenAudio[method](...args);
  }catch{}
 }
-function playComboChime(milestone){
- if(!comboSoundEnabled.checked||comboAudio?.state!=='running')return;
- const start=comboAudio.currentTime;
- comboChimes[Math.min(milestone,comboChimes.length-1)].forEach((frequency,index)=>{
-  const at=start+index*.055;
-  const tone=comboAudio.createOscillator();
-  const envelope=comboAudio.createGain();
-  tone.type='sine';
-  tone.frequency.value=frequency;
-  envelope.gain.setValueAtTime(0,at);
-  envelope.gain.linearRampToValueAtTime(.04,at+.012);
-  envelope.gain.exponentialRampToValueAtTime(.001,at+.16);
-  tone.connect(envelope).connect(comboAudio.destination);
-  tone.start(at);
-  tone.stop(at+.17);
- });
-}
+comboSoundEnabled.onchange=()=>{
+ zenAudio.setEnabled(comboSoundEnabled.checked);
+ save();
+};
 
 function layerWith(parent,className){
  const effect=document.createElement('i');
@@ -2314,10 +3202,11 @@ function updateCombo(value){
   if(!combo)zenCard.stop();
   zenCard.sync(combo,combo>previousCombo);
  }
- if(combo&&combo%comboStep===0){
-  playComboChime(tier-1);
-  if(canAnimateCombo()&&!zenCardActive())celebrateCombo(combo,tier);
+ if(combo>previousCombo&&zenCardActive()){
+  if(combo%comboStep===0)playZenSound('playBonshoMilestone');
+  else playZenSound('playShakuhachiNote',(combo-1)%comboStep,combo);
  }
+ if(combo&&combo%comboStep===0&&canAnimateCombo()&&!zenCardActive())celebrateCombo(combo,tier);
 }
 function readingFeedback(card){
  const [word,reading,,level]=card;
@@ -2355,6 +3244,7 @@ answerForm.onsubmit=event=>{
  if(revealed||!value)return;
  const matches=readings(current).includes(value);
  flashZenAnswer(matches);
+ if(!matches&&zenCardActive())playZenSound('playMissThud');
  if(matches)pronounceCard(current);
  if(review&&!matches){revealPracticeAnswer();return;}
  if(trial){
@@ -2478,7 +3368,6 @@ function renderDeckScriptTags(container,cards){
 
 function openDrill(timed=false){
  renderDeckScriptTags(byId('classic-script-tag'),deck);
- if(!timed)prepareComboAudio();
  clearInterval(clockInterval);
  trial=timed?{solved:0,firstTry:0,missed:new Set(),started:0}:null;
  byId('reading-card').hidden=false;
